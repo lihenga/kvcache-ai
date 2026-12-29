@@ -1141,6 +1141,36 @@
     syncAuthAndChatUI();
   });
 
+  $("mascotBubble").addEventListener("wheel", (e) => {
+    if (e.ctrlKey) return;
+    const thread = $("mascotThread");
+    const say = $("mascotSay");
+    const dy = e.deltaMode === 1 ? e.deltaY * 16 : (e.deltaMode === 2 ? e.deltaY * 220 : e.deltaY);
+    const overSay = say && say.contains(e.target) && say.scrollHeight > say.clientHeight;
+    const overThread = thread && !thread.hidden && thread.contains(e.target);
+
+    if (overSay) {
+      const atTop = say.scrollTop <= 0 && dy < 0;
+      const atBottom = say.scrollTop + say.clientHeight >= say.scrollHeight - 1 && dy > 0;
+      if (atTop || atBottom) e.preventDefault();
+      return;
+    }
+    if (overThread) {
+      if (thread.scrollHeight <= thread.clientHeight) {
+        e.preventDefault();
+        return;
+      }
+      const atTop = thread.scrollTop <= 0 && dy < 0;
+      const atBottom = thread.scrollTop + thread.clientHeight >= thread.scrollHeight - 1 && dy > 0;
+      if (atTop || atBottom) e.preventDefault();
+      return;
+    }
+    e.preventDefault();
+    if (thread && !thread.hidden && thread.scrollHeight > thread.clientHeight) {
+      thread.scrollTop += dy;
+    }
+  }, { passive: false });
+
   $("mascotChatClear").addEventListener("click", () => {
     mascotState.chatHistory = [];
     mascotState.unreadReply = false;
