@@ -534,7 +534,7 @@
     happy: "./assets/mascot-happy.png",
     reading: "./assets/mascot-reading.png",
     sleepy: "./assets/mascot-sleepy.png",
-    lifted: "./assets/mascot-lifted.png"
+    lifted: "./assets/mascot-lifted.png?v=waist"
   };
   const SEARCH_PICKS = ["Mooncake", "LMCache", "KTransformers", "Strata", "Dynamo"];
   let savedPos = null;
