@@ -1,4 +1,4 @@
-import { OAUTH_STATE_COOKIE, makeCookie, randomState, jsonResponse } from "../_lib.js";
+import { AFTER_AUTH_COOKIE, OAUTH_STATE_COOKIE, makeCookie, randomState, jsonResponse } from "../_lib.js";
 
 export async function onRequestGet({ request, env }) {
   if (!env.GITHUB_CLIENT_ID || !env.SESSION_SECRET) {
@@ -7,19 +7,22 @@ export async function onRequestGet({ request, env }) {
   const url = new URL(request.url);
   const redirectUri = `${url.origin}/api/auth/callback`;
   const state = randomState();
+  const intent = url.searchParams.get("intent") === "star" ? "star" : "";
 
   const authUrl = new URL("https://github.com/login/oauth/authorize");
   authUrl.searchParams.set("client_id", env.GITHUB_CLIENT_ID);
   authUrl.searchParams.set("redirect_uri", redirectUri);
-  authUrl.searchParams.set("scope", "read:user");
+  authUrl.searchParams.set("scope", "read:user public_repo");
   authUrl.searchParams.set("state", state);
 
-  return new Response(null, {
-    status: 302,
-    headers: {
-      Location: authUrl.toString(),
-      "Set-Cookie": makeCookie(OAUTH_STATE_COOKIE, state, 600, "/api/auth"),
-      "Cache-Control": "no-store",
-    },
+  const headers = new Headers({
+    Location: authUrl.toString(),
+    "Cache-Control": "no-store",
   });
+  headers.append("Set-Cookie", makeCookie(OAUTH_STATE_COOKIE, state, 600, "/api/auth"));
+  if (intent === "star") {
+    headers.append("Set-Cookie", makeCookie(AFTER_AUTH_COOKIE, "star", 600, "/api/auth"));
+  }
+
+  return new Response(null, { status: 302, headers });
 }

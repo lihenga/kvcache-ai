@@ -93,6 +93,11 @@
       </nav>
 
       <div class="header-actions">
+        <button id="repoStarBtn" class="star-btn" type="button" aria-pressed="false" aria-label="Star lihenga/kvcache-ai on GitHub">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span id="repoStarLabel" class="star-label">Star</span>
+          <span id="repoStarCount" class="star-count mono" hidden></span>
+        </button>
         <div id="authArea" class="auth-area">
           <a id="loginBtn" class="auth-btn" href="/api/auth/login" hidden data-i18n="signIn">Sign in</a>
           <button id="userBtn" class="user-btn" type="button" hidden aria-expanded="false" aria-controls="userMenu">

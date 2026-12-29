@@ -43,6 +43,12 @@
       themeToggleAria: "Toggle color theme",
       signIn: "Sign in",
       signOut: "Sign out",
+      starLabel: "Star",
+      starredLabel: "Starred",
+      starAria: "Star lihenga/kvcache-ai on GitHub",
+      starredAria: "Unstar lihenga/kvcache-ai on GitHub",
+      starThanks: "Thanks for the Star!",
+      starFailed: "Couldn't update star—please try again.",
       quotaText: (u, l) => `Today: ${u} / ${l} Q&A`,
       chatQuotaLeft: (rem, l) => `${rem}/${l} left today`,
       chatPlaceholder: "Ask about KV-cache…",
@@ -142,6 +148,12 @@
       themeToggleAria: "切换明暗主题",
       signIn: "登录",
       signOut: "退出登录",
+      starLabel: "Star",
+      starredLabel: "已 Star",
+      starAria: "在 GitHub 上给 lihenga/kvcache-ai 点 Star",
+      starredAria: "取消 lihenga/kvcache-ai 的 Star",
+      starThanks: "谢谢你的 Star！",
+      starFailed: "操作 Star 失败，请稍后重试。",
       quotaText: (u, l) => `今日问答：${u} / ${l}`,
       chatQuotaLeft: (rem, l) => `今日剩余 ${rem}/${l}`,
       chatPlaceholder: "问小鲸鱼 KV-Cache 问题…",
@@ -257,6 +269,7 @@
     content: null,
     autoFeed: null,
     auth: { loaded: false, oauthEnabled: false, chatEnabled: false, authenticated: false, user: null, quota: null },
+    star: { loaded: false, count: null, starred: false, canStar: false, needsReauth: false, busy: false },
     chatBusy: false
   };
 
@@ -299,6 +312,7 @@
     $("langToggle").textContent = dict.langToggleText;
     $("langToggle").setAttribute("aria-label", dict.langToggleAria);
     $("themeToggle").setAttribute("aria-label", dict.themeToggleAria);
+    syncStarUI();
     $("wireSearch").placeholder = dict.searchPlaceholder;
     $("wireSearch").setAttribute("aria-label", dict.searchAria);
     $("wireSearch").value = state.wireQuery;
@@ -856,6 +870,57 @@
     }
   }
 
+  function syncStarUI() {
+    const dict = I18N[state.lang];
+    const btn = $("repoStarBtn");
+    const label = $("repoStarLabel");
+    const countEl = $("repoStarCount");
+    if (!btn) return;
+    btn.classList.toggle("is-starred", Boolean(state.star.starred));
+    btn.classList.toggle("is-busy", Boolean(state.star.busy));
+    btn.setAttribute("aria-pressed", String(Boolean(state.star.starred)));
+    btn.setAttribute("aria-label", state.star.starred ? dict.starredAria : dict.starAria);
+    if (label) label.textContent = state.star.starred ? dict.starredLabel : dict.starLabel;
+    const rawCount = typeof state.star.count === "number"
+      ? state.star.count
+      : (typeof state.autoFeed?.siteRepoStars === "number" ? state.autoFeed.siteRepoStars : null);
+    if (countEl) {
+      if (typeof rawCount === "number" && rawCount >= 0) {
+        countEl.textContent = rawCount >= 1000
+          ? (rawCount / 1000).toFixed(1).replace(/\.0$/, "") + "k"
+          : String(rawCount);
+        countEl.hidden = false;
+      } else {
+        countEl.hidden = true;
+      }
+    }
+  }
+
+  async function loadStarState() {
+    try {
+      const res = await fetch("/api/star", { credentials: "same-origin", cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      state.star = {
+        ...state.star,
+        loaded: true,
+        count: typeof data.count === "number" ? data.count : state.star.count,
+        starred: Boolean(data.starred),
+        canStar: Boolean(data.canStar),
+        needsReauth: Boolean(data.needsReauth)
+      };
+      syncStarUI();
+    } catch (e) {}
+  }
+
+  function popStarBtn() {
+    const btn = $("repoStarBtn");
+    if (!btn) return;
+    btn.classList.remove("is-pop");
+    void btn.offsetWidth;
+    btn.classList.add("is-pop");
+  }
+
   async function loadAuthState() {
     try {
       const res = await fetch("/api/me", { credentials: "same-origin", cache: "no-store" });
@@ -1125,6 +1190,48 @@
     }
   });
 
+  $("repoStarBtn").addEventListener("click", async () => {
+    if (state.star.busy) return;
+    const dict = I18N[state.lang];
+    // If signed out or signed in with an older read:user-only session, run OAuth with star intent
+    if (!state.auth.authenticated || state.star.needsReauth || !state.star.canStar) {
+      window.location.href = "/api/auth/login?intent=star";
+      return;
+    }
+    state.star.busy = true;
+    syncStarUI();
+    try {
+      const res = await fetch("/api/star", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: state.star.starred ? "unstar" : "star" })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 401 || (res.status === 403 && data.error === "reauth_required")) {
+        window.location.href = data.loginUrl || "/api/auth/login?intent=star";
+        return;
+      }
+      if (!res.ok) {
+        mascotSay(dict.starFailed, "idle", 2200);
+        return;
+      }
+      state.star.starred = Boolean(data.starred);
+      if (typeof data.count === "number") state.star.count = data.count;
+      popStarBtn();
+      if (state.star.starred && !mascotState.hidden) {
+        spawnMascotFx("✦");
+        triggerMascotHop();
+        mascotSay(dict.starThanks, "happy", 2200);
+      }
+    } catch (e) {
+      mascotSay(dict.starFailed, "idle", 2200);
+    } finally {
+      state.star.busy = false;
+      syncStarUI();
+    }
+  });
+
   $("userBtn").addEventListener("click", () => {
     const open = $("userMenu").hidden;
     $("userMenu").hidden = !open;
@@ -1136,9 +1243,11 @@
       await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" });
     } catch (e) {}
     state.auth = { ...state.auth, authenticated: false, user: null, quota: null };
+    state.star = { ...state.star, starred: false, canStar: false, needsReauth: false };
     $("userMenu").hidden = true;
     $("userBtn").setAttribute("aria-expanded", "false");
     syncAuthAndChatUI();
+    syncStarUI();
   });
 
   $("mascotBubble").addEventListener("wheel", (e) => {
@@ -1411,6 +1520,25 @@
       renderAll();
       requestAnimationFrame(jumpToHashWire);
       loadAuthState();
+      loadStarState();
+      // Handle post-OAuth ?starred=1 feedback cleanly
+      const initParams = new URLSearchParams(window.location.search);
+      if (initParams.get("starred") === "1") {
+        popStarBtn();
+        if (!mascotState.hidden) {
+          spawnMascotFx("✦");
+          triggerMascotHop();
+          mascotSay(I18N[state.lang].starThanks, "happy", 2600);
+        }
+      }
+      if (initParams.has("auth") || initParams.has("starred")) {
+        try {
+          const cleanUrl = new URL(window.location.href);
+          cleanUrl.searchParams.delete("auth");
+          cleanUrl.searchParams.delete("starred");
+          history.replaceState(null, "", cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
+        } catch (e) {}
+      }
       setTimeout(preloadMascotPoses, 600);
     } catch (err) {
       console.error(err);

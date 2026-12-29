@@ -1,7 +1,9 @@
 const SESSION_COOKIE = "kvai_session";
 const OAUTH_STATE_COOKIE = "kvai_oauth_state";
+const AFTER_AUTH_COOKIE = "kvai_after_auth";
 const SESSION_TTL_SEC = 7 * 24 * 3600;
 const MIN_ACCOUNT_AGE_DAYS = 7;
+export const STAR_REPO = "lihenga/kvcache-ai";
 
 export const ALLOWED_ORIGINS = new Set([
   "https://kvcache-ai.com",
@@ -38,6 +40,49 @@ export async function signToken(payloadObj, secret) {
   const key = await importHmacKey(secret);
   const sig = new Uint8Array(await crypto.subtle.sign("HMAC", key, enc.encode(payload)));
   return `${payload}.${b64urlEncode(sig)}`;
+}
+
+async function importAesKey(secret) {
+  const enc = new TextEncoder();
+  const digest = await crypto.subtle.digest("SHA-256", enc.encode(`kvai-gh-token:${secret}`));
+  return crypto.subtle.importKey("raw", digest, { name: "AES-GCM" }, false, ["encrypt", "decrypt"]);
+}
+
+export async function storeGithubToken(env, userId, token) {
+  if (!env.KVCACHE_KV || !env.SESSION_SECRET || !userId || !token) return false;
+  const iv = new Uint8Array(12);
+  crypto.getRandomValues(iv);
+  const key = await importAesKey(env.SESSION_SECRET);
+  const cipher = new Uint8Array(
+    await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(token))
+  );
+  const packed = `${b64urlEncode(iv)}.${b64urlEncode(cipher)}`;
+  await env.KVCACHE_KV.put(`gh_token:u:${userId}`, packed, { expirationTtl: SESSION_TTL_SEC });
+  return true;
+}
+
+export async function loadGithubToken(env, userId) {
+  if (!env.KVCACHE_KV || !env.SESSION_SECRET || !userId) return null;
+  const packed = await env.KVCACHE_KV.get(`gh_token:u:${userId}`);
+  if (!packed || typeof packed !== "string") return null;
+  const dot = packed.indexOf(".");
+  if (dot <= 0) return null;
+  try {
+    const iv = b64urlDecode(packed.slice(0, dot));
+    const cipher = b64urlDecode(packed.slice(dot + 1));
+    const key = await importAesKey(env.SESSION_SECRET);
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, cipher);
+    return new TextDecoder().decode(plain);
+  } catch {
+    return null;
+  }
+}
+
+export async function deleteGithubToken(env, userId) {
+  if (!env.KVCACHE_KV || !userId) return;
+  try {
+    await env.KVCACHE_KV.delete(`gh_token:u:${userId}`);
+  } catch {}
 }
 
 export async function verifyToken(token, secret) {
@@ -169,6 +214,7 @@ export async function getSessionUser(request, env) {
     avatarUrl: String(data.avatarUrl || ""),
     isAdmin,
     chatAllowed,
+    canStar: Boolean(data.canStar),
   };
 }
 
@@ -178,4 +224,4 @@ export function randomState() {
   return b64urlEncode(buf);
 }
 
-export { SESSION_COOKIE, OAUTH_STATE_COOKIE, SESSION_TTL_SEC };
+export { SESSION_COOKIE, OAUTH_STATE_COOKIE, AFTER_AUTH_COOKIE, SESSION_TTL_SEC };

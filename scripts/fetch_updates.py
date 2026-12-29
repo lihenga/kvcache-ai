@@ -425,6 +425,20 @@ def generate_sitemap(build_dt: dt.datetime) -> str:
     )
 
 
+def fetch_repo_stars(slug: str) -> int | None:
+    headers = {"Accept": "application/vnd.github+json"}
+    if GITHUB_TOKEN:
+        headers["Authorization"] = f"Bearer {GITHUB_TOKEN}"
+    try:
+        raw = http_get(f"https://api.github.com/repos/{slug}", headers=headers)
+        meta = json.loads(raw.decode("utf-8"))
+        stars = meta.get("stargazers_count")
+        return int(stars) if isinstance(stars, int) else None
+    except Exception as exc:
+        print(f"[warn] GitHub stars failed for {slug}: {exc}", file=sys.stderr)
+        return None
+
+
 def main() -> int:
     now = dt.datetime.now(dt.timezone.utc)
     content = json.loads(CONTENT_PATH.read_text(encoding="utf-8"))
@@ -484,8 +498,13 @@ def main() -> int:
             ),
         }
 
+    site_stars = fetch_repo_stars("lihenga/kvcache-ai")
+    if site_stars is None and isinstance(prev.get("siteRepoStars"), int):
+        site_stars = prev["siteRepoStars"]
+
     auto_feed = {
         "updatedAt": now.replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+        "siteRepoStars": site_stars,
         "repos": repos_public,
         "arxiv": arxiv_new,
     }
