@@ -6,7 +6,7 @@
     <atom:link href="https://kvcache-ai.com/rss.xml" rel="self" type="application/rss+xml" />
     <description>Notes on memory, routing, and throughput in LLM serving — curated by Zhang Hengyuan.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 29 Dec 2026 02:32:06 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 02:33:30 +0000</lastBuildDate>
     <item>
       <title>Who Moved My Decode Memory? Recovering Lost KV Cache in Disaggregated LLM Serving</title>
       <link>https://kvcache-ai.com/#wire-auto-arxiv-2612-41918</link>
