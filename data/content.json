@@ -23,6 +23,87 @@
   },
   "wire": [
     {
+      "id": "auto-vllm-v0-36-0",
+      "date": "2026.12",
+      "category": "opensource",
+      "badge": "vllm v0.36.0",
+      "source": "auto",
+      "title": {
+        "en": "vLLM v0.36.0",
+        "zh": "vLLM v0.36.0"
+      },
+      "summary": {
+        "en": "vLLM v0.36.0 ships 1,055 commits from 427 contributors, adding Qwen4 MoE support across NVIDIA, AMD ROCm and Intel XPU plus Amazon-FMR Ergo with fused QK-norm/RoPE/KV-insert and specialized decode.",
+        "zh": "vLLM v0.36.0 包含 427 位贡献者的 1,055 次提交，新增 Qwen4 MoE 对 NVIDIA、AMD ROCm 与 Intel XPU 的支持，以及带融合 QK-norm/RoPE/KV-insert 与专用 decode 的 Amazon-FMR Ergo。"
+      },
+      "curatorNote": {
+        "en": "The fused QK-norm/RoPE/KV-insert path and broad MoE backend coverage are the serving-relevant additions; the long model list is secondary.",
+        "zh": "融合 QK-norm/RoPE/KV-insert 路径与更广的 MoE 后端覆盖是与服务更相关的增量，长模型清单次之。"
+      },
+      "tags": [
+        "vllm",
+        "moe",
+        "kv-cache",
+        "inference-engine"
+      ],
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+      "sourceLabel": "Release ↗"
+    },
+    {
+      "id": "auto-flashinfer-v0-7-8",
+      "date": "2026.12",
+      "category": "opensource",
+      "badge": "flashinfer v0.7.8",
+      "source": "auto",
+      "title": {
+        "en": "FlashInfer v0.7.8",
+        "zh": "FlashInfer v0.7.8"
+      },
+      "summary": {
+        "en": "FlashInfer v0.7.8 adds a block-sparse attention indexer, experimental NVFP4 MoE and DeCo-Attention on Rubin, and specialized sparse MLA prefill/decode plus MoE kernels on Hopper, Blackwell and SM103.",
+        "zh": "FlashInfer v0.7.8 新增块稀疏注意力索引器、面向 Rubin 的实验性 NVFP4 MoE 与 DeCo-Attention，并在 Hopper、Blackwell 与 SM103 上提供专用稀疏 MLA prefill/decode 及 MoE 内核。"
+      },
+      "curatorNote": {
+        "en": "The block-sparse indexer and Hopper sparse MLA decode are the pieces to watch for long-context KV retrieval; the rest is backend breadth.",
+        "zh": "块稀疏索引器与 Hopper 稀疏 MLA decode 是长上下文 KV 检索中值得关注的部分，其余主要是后端覆盖扩展。"
+      },
+      "tags": [
+        "flashinfer",
+        "sparse-attention",
+        "mla",
+        "moe"
+      ],
+      "url": "https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.7.8",
+      "sourceLabel": "Release ↗"
+    },
+    {
+      "id": "auto-arxiv-2612-41824",
+      "date": "2026.12",
+      "category": "paper",
+      "badge": "arXiv:2612.41824",
+      "source": "auto",
+      "title": {
+        "en": "SourceKV: Efficient KV Retrieval for Long-Context LLM Inference via Head-Level Index Sharing",
+        "zh": "SourceKV：通过头级索引共享实现长上下文 LLM 推理的高效 KV 检索"
+      },
+      "summary": {
+        "en": "SourceKV shares indexes at the head level to cut full-history KV scoring cost while avoiding page-level ranking that discards individual token positions.",
+        "zh": "SourceKV 通过头级索引共享降低全历史 KV 打分开销，同时避免页级排序丢失单 token 位置信息。"
+      },
+      "curatorNote": {
+        "en": "Head-level index sharing is a pragmatic middle ground between page-granular retrieval and per-token scoring; test recall across heads with heterogeneous attention patterns before adopting it.",
+        "zh": "头级索引共享是页粒度检索与逐 token 打分之间的务实折中；采用前应在注意力模式异质的各头之间验证召回率。"
+      },
+      "tags": [
+        "kv-retrieval",
+        "long-context",
+        "indexing",
+        "inference"
+      ],
+      "url": "https://arxiv.org/abs/2612.41824",
+      "sourceLabel": "arXiv ↗"
+    },
+    {
       "id": "auto-lmcache-v0-5-9",
       "date": "2026.12",
       "category": "opensource",
@@ -703,6 +784,24 @@
     }
   ],
   "papers": [
+    {
+      "id": "2612-40477",
+      "year": "2026.12",
+      "venue": "arXiv '26",
+      "track": "compression",
+      "name": "KVSteer",
+      "ref": "2612.40477",
+      "url": "https://arxiv.org/abs/2612.40477",
+      "source": "auto",
+      "takeaway": {
+        "en": "In sparse MoE models, lower local KV reconstruction error does not reliably translate into better end-to-end quality because precision changes can shift downstream expert selection.",
+        "zh": "在稀疏 MoE 模型中，更低的局部 KV 重建误差并不必然转化为更好的端到端质量，因为精度变化会改变下游专家选择。"
+      },
+      "detail": {
+        "en": "KVSteer performs configuration-aware mixed-precision KV cache allocation across layers, accounting for expert-selection feedback instead of ranking layers only by local reconstruction error or static sensitivity.",
+        "zh": "KVSteer 以配置感知方式跨层分配混合精度 KV 缓存预算，将专家选择反馈纳入考量，而不是仅按局部重建误差或静态敏感度给层排序。"
+      }
+    },
     {
       "id": "2612-40502",
       "year": "2026.12",

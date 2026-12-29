@@ -6,7 +6,31 @@
     <atom:link href="https://kvcache-ai.com/rss.xml" rel="self" type="application/rss+xml" />
     <description>Notes on memory, routing, and throughput in LLM serving — curated by Zhang Hengyuan.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 29 Dec 2026 02:59:23 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 03:10:46 +0000</lastBuildDate>
+    <item>
+      <title>vLLM v0.36.0</title>
+      <link>https://kvcache-ai.com/#wire-auto-vllm-v0-36-0</link>
+      <guid isPermaLink="true">https://kvcache-ai.com/#wire-auto-vllm-v0-36-0</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <category>opensource</category>
+      <description>[vllm v0.36.0] vLLM v0.36.0 ships 1,055 commits from 427 contributors, adding Qwen4 MoE support across NVIDIA, AMD ROCm and Intel XPU plus Amazon-FMR Ergo with fused QK-norm/RoPE/KV-insert and specialized decode. — Note: The fused QK-norm/RoPE/KV-insert path and broad MoE backend coverage are the serving-relevant additions; the long model list is secondary. Source: https://github.com/vllm-project/vllm/releases/tag/v0.36.0</description>
+    </item>
+    <item>
+      <title>FlashInfer v0.7.8</title>
+      <link>https://kvcache-ai.com/#wire-auto-flashinfer-v0-7-8</link>
+      <guid isPermaLink="true">https://kvcache-ai.com/#wire-auto-flashinfer-v0-7-8</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <category>opensource</category>
+      <description>[flashinfer v0.7.8] FlashInfer v0.7.8 adds a block-sparse attention indexer, experimental NVFP4 MoE and DeCo-Attention on Rubin, and specialized sparse MLA prefill/decode plus MoE kernels on Hopper, Blackwell and SM103. — Note: The block-sparse indexer and Hopper sparse MLA decode are the pieces to watch for long-context KV retrieval; the rest is backend breadth. Source: https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.7.8</description>
+    </item>
+    <item>
+      <title>SourceKV: Efficient KV Retrieval for Long-Context LLM Inference via Head-Level Index Sharing</title>
+      <link>https://kvcache-ai.com/#wire-auto-arxiv-2612-41824</link>
+      <guid isPermaLink="true">https://kvcache-ai.com/#wire-auto-arxiv-2612-41824</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <category>paper</category>
+      <description>[arXiv:2612.41824] SourceKV shares indexes at the head level to cut full-history KV scoring cost while avoiding page-level ranking that discards individual token positions. — Note: Head-level index sharing is a pragmatic middle ground between page-granular retrieval and per-token scoring; test recall across heads with heterogeneous attention patterns before adopting it. Source: https://arxiv.org/abs/2612.41824</description>
+    </item>
     <item>
       <title>LMCache v0.5.9: gRPC Default Multiprocess Transport and Multi-Chunk-Size Support</title>
       <link>https://kvcache-ai.com/#wire-auto-lmcache-v0-5-9</link>

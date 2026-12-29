@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T02:59:23Z",
+  "updatedAt": "2026-12-29T03:10:46Z",
   "repos": {
     "kvcache-ai/Mooncake": {
       "slug": "kvcache-ai/Mooncake",
@@ -36,7 +36,7 @@
     },
     "vllm-project/vllm": {
       "slug": "vllm-project/vllm",
-      "stars": 99787,
+      "stars": 99788,
       "pushedAt": "2026-12-29T02:57:43Z",
       "latestRelease": {
         "tag": "v0.36.0",
@@ -47,8 +47,8 @@
     },
     "sgl-project/sglang": {
       "slug": "sgl-project/sglang",
-      "stars": 40280,
-      "pushedAt": "2026-12-29T02:47:50Z",
+      "stars": 40281,
+      "pushedAt": "2026-12-29T03:03:10Z",
       "latestRelease": {
         "tag": "v1.0.1",
         "name": "v1.0.1",
@@ -59,7 +59,7 @@
     "ai-dynamo/dynamo": {
       "slug": "ai-dynamo/dynamo",
       "stars": 8784,
-      "pushedAt": "2026-12-29T01:38:53Z",
+      "pushedAt": "2026-12-29T03:05:51Z",
       "latestRelease": {
         "tag": "v1.8.0",
         "name": "Dynamo v1.8.0",
