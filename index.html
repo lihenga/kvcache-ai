@@ -93,6 +93,17 @@
       </nav>
 
       <div class="header-actions">
+        <div id="authArea" class="auth-area">
+          <a id="loginBtn" class="auth-btn" href="/api/auth/login" hidden data-i18n="signIn">Sign in</a>
+          <button id="userBtn" class="user-btn" type="button" hidden aria-expanded="false" aria-controls="userMenu">
+            <img id="userAvatar" src="" alt="" width="20" height="20" />
+            <span id="userLogin" class="mono"></span>
+          </button>
+          <div id="userMenu" class="user-menu" hidden>
+            <div id="userQuota" class="user-quota mono"></div>
+            <button id="logoutBtn" class="user-menu-item" type="button" data-i18n="signOut">Sign out</button>
+          </div>
+        </div>
         <button id="langToggle" class="icon-btn mono" type="button" aria-label="切换为中文">中文</button>
         <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle color theme" aria-pressed="false">
           <svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -241,6 +252,14 @@
         <button type="button" data-mascot-act="random" id="mascotActRandom">Random paper</button>
         <button type="button" data-mascot-act="search" id="mascotActSearch">Search Mooncake</button>
         <button type="button" data-mascot-act="top" id="mascotActTop">Back to top</button>
+      </div>
+      <div id="mascotChat" class="mascot-chat" hidden>
+        <a id="mascotLoginLink" class="mascot-login-btn" href="/api/auth/login" hidden>Sign in with GitHub to ask</a>
+        <form id="mascotChatForm" class="mascot-chat-form" hidden>
+          <input id="mascotChatInput" type="text" maxlength="300" autocomplete="off" placeholder="Ask about KV-cache…" aria-label="Ask Whale-chan about KV-cache" />
+          <button id="mascotChatSend" type="submit" aria-label="Send">→</button>
+        </form>
+        <div id="mascotChatQuota" class="mascot-chat-quota mono" hidden></div>
       </div>
     </div>
 

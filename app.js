@@ -41,6 +41,15 @@
       langToggleText: "中文",
       langToggleAria: "切换为中文",
       themeToggleAria: "Toggle color theme",
+      signIn: "Sign in",
+      signOut: "Sign out",
+      quotaText: (u, l) => `Today: ${u} / ${l} Q&A`,
+      chatQuotaLeft: (rem, l) => `${rem}/${l} left today`,
+      chatPlaceholder: "Ask about KV-cache…",
+      chatLoginPrompt: "Sign in with GitHub to ask",
+      chatThinking: "Thinking…",
+      chatYoungAccount: "GitHub account must be 7+ days old to ask.",
+      chatError: "Request failed—please try again.",
       mascotLatest: "Latest update",
       mascotRandom: "Random paper",
       mascotSearch: (kw) => `Find ${kw}`,
@@ -129,6 +138,15 @@
       langToggleText: "EN",
       langToggleAria: "Switch language to English",
       themeToggleAria: "切换明暗主题",
+      signIn: "登录",
+      signOut: "退出登录",
+      quotaText: (u, l) => `今日问答：${u} / ${l}`,
+      chatQuotaLeft: (rem, l) => `今日剩余 ${rem}/${l}`,
+      chatPlaceholder: "问小鲸鱼 KV-Cache 问题…",
+      chatLoginPrompt: "GitHub 登录后可提问",
+      chatThinking: "思考中…",
+      chatYoungAccount: "GitHub 账号需注册满 7 天才能使用问答。",
+      chatError: "请求失败，请稍后再试。",
       mascotLatest: "今日更新",
       mascotRandom: "随机翻论文",
       mascotSearch: (kw) => `查 ${kw}`,
@@ -233,7 +251,9 @@
     openPapers: new Set(),
     autoFeedOpen: false,
     content: null,
-    autoFeed: null
+    autoFeed: null,
+    auth: { loaded: false, oauthEnabled: false, chatEnabled: false, authenticated: false, user: null, quota: null },
+    chatBusy: false
   };
 
   function syncUrl() {
@@ -679,12 +699,102 @@
       mascotState.sayText = timeGreeting();
     }
     $("mascotSay").textContent = mascotState.sayText;
-    if (mascotState.pos && !mascotState.hidden) {
+    // Note: when hidden, keep mascot-restore pinned bottom-right (CSS fixed), do NOT move root.style
+    if (mascotState.hidden) {
+      root.style.left = "";
+      root.style.top = "";
+      root.style.right = "";
+      root.style.bottom = "";
+    } else if (mascotState.pos) {
       applyMascotPos(mascotState.pos.left, mascotState.pos.top);
     } else {
       updateBubbleAnchor();
     }
     setMascotPose(defaultMascotPose(), 0);
+    syncAuthAndChatUI();
+  }
+
+  function syncAuthAndChatUI() {
+    const dict = I18N[state.lang];
+    const auth = state.auth;
+    const loginBtn = $("loginBtn");
+    const userBtn = $("userBtn");
+    const userMenu = $("userMenu");
+
+    if (!auth.oauthEnabled) {
+      loginBtn.hidden = true;
+      userBtn.hidden = true;
+      userMenu.hidden = true;
+    } else if (auth.authenticated && auth.user) {
+      loginBtn.hidden = true;
+      userBtn.hidden = false;
+      $("userLogin").textContent = `@${auth.user.login}`;
+      const avatar = $("userAvatar");
+      if (auth.user.avatarUrl) {
+        avatar.src = auth.user.avatarUrl;
+        avatar.hidden = false;
+      } else {
+        avatar.hidden = true;
+      }
+      if (auth.quota) {
+        $("userQuota").textContent = dict.quotaText(auth.quota.used, auth.quota.limit);
+      } else {
+        $("userQuota").textContent = `@${auth.user.login}`;
+      }
+    } else {
+      loginBtn.hidden = false;
+      loginBtn.textContent = dict.signIn;
+      userBtn.hidden = true;
+      userMenu.hidden = true;
+    }
+
+    const chatWrap = $("mascotChat");
+    const loginLink = $("mascotLoginLink");
+    const chatForm = $("mascotChatForm");
+    const chatQuota = $("mascotChatQuota");
+    if (!auth.oauthEnabled) {
+      chatWrap.hidden = true;
+      return;
+    }
+    chatWrap.hidden = false;
+    if (!auth.authenticated) {
+      loginLink.hidden = false;
+      loginLink.textContent = dict.chatLoginPrompt;
+      chatForm.hidden = true;
+      chatQuota.hidden = true;
+    } else if (!auth.user?.chatAllowed) {
+      loginLink.hidden = true;
+      chatForm.hidden = true;
+      chatQuota.hidden = false;
+      chatQuota.textContent = dict.chatYoungAccount;
+    } else if (auth.chatEnabled) {
+      loginLink.hidden = true;
+      chatForm.hidden = false;
+      $("mascotChatInput").placeholder = dict.chatPlaceholder;
+      $("mascotChatInput").disabled = state.chatBusy;
+      $("mascotChatSend").disabled = state.chatBusy;
+      if (auth.quota) {
+        const rem = Math.max(0, auth.quota.limit - auth.quota.used);
+        chatQuota.hidden = false;
+        chatQuota.textContent = dict.chatQuotaLeft(rem, auth.quota.limit);
+      } else {
+        chatQuota.hidden = true;
+      }
+    } else {
+      loginLink.hidden = true;
+      chatForm.hidden = true;
+      chatQuota.hidden = true;
+    }
+  }
+
+  async function loadAuthState() {
+    try {
+      const res = await fetch("/api/me", { credentials: "same-origin", cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      state.auth = { loaded: true, ...data };
+      syncAuthAndChatUI();
+    } catch (e) {}
   }
 
   function mascotSay(text, pose, revertMs) {
@@ -917,14 +1027,67 @@
     });
   }
 
-  // Close speech bubble when clicking outside
+  // Close speech bubble / user menu when clicking outside
   document.addEventListener("click", (e) => {
-    if (!mascotState.open) return;
-    if (!$("mascot").contains(e.target)) {
+    if (mascotState.open && !$("mascot").contains(e.target)) {
       mascotState.open = false;
       $("mascotBubble").hidden = true;
       $("mascotBtn").setAttribute("aria-expanded", "false");
       setMascotPose(defaultMascotPose(), 0);
+    }
+    if (!$("authArea").contains(e.target)) {
+      $("userMenu").hidden = true;
+      $("userBtn").setAttribute("aria-expanded", "false");
+    }
+  });
+
+  $("userBtn").addEventListener("click", () => {
+    const open = $("userMenu").hidden;
+    $("userMenu").hidden = !open;
+    $("userBtn").setAttribute("aria-expanded", String(open));
+  });
+
+  $("logoutBtn").addEventListener("click", async () => {
+    try {
+      await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" });
+    } catch (e) {}
+    state.auth = { ...state.auth, authenticated: false, user: null, quota: null };
+    $("userMenu").hidden = true;
+    $("userBtn").setAttribute("aria-expanded", "false");
+    syncAuthAndChatUI();
+  });
+
+  $("mascotChatForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (state.chatBusy) return;
+    const input = $("mascotChatInput");
+    const msg = input.value.trim();
+    if (!msg) return;
+    const dict = I18N[state.lang];
+    state.chatBusy = true;
+    syncAuthAndChatUI();
+    mascotSay(dict.chatThinking, "reading", 0);
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: msg, lang: state.lang })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (data.quota) state.auth.quota = data.quota;
+      if (!res.ok) {
+        mascotSay(data.error || dict.chatError, "idle", 0);
+      } else {
+        input.value = "";
+        mascotSay(data.reply, "happy", 2400);
+        spawnMascotFx("✦");
+      }
+    } catch (err) {
+      mascotSay(dict.chatError, "idle", 0);
+    } finally {
+      state.chatBusy = false;
+      syncAuthAndChatUI();
     }
   });
 
@@ -1100,6 +1263,7 @@
       }
       renderAll();
       requestAnimationFrame(jumpToHashWire);
+      loadAuthState();
       setTimeout(preloadMascotPoses, 600);
     } catch (err) {
       console.error(err);
