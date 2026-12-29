@@ -247,6 +247,7 @@
     <div id="mascotBubble" class="mascot-bubble" role="dialog" aria-live="polite" hidden>
       <button type="button" id="mascotHide" class="mascot-hide" aria-label="Hide assistant" title="Hide">×</button>
       <p id="mascotSay" class="mascot-say"></p>
+      <div id="mascotThread" class="mascot-thread" hidden aria-live="polite"></div>
       <div class="mascot-actions">
         <button type="button" data-mascot-act="latest" id="mascotActLatest">Latest update</button>
         <button type="button" data-mascot-act="random" id="mascotActRandom">Random paper</button>
@@ -259,11 +260,15 @@
           <input id="mascotChatInput" type="text" maxlength="300" autocomplete="off" placeholder="Ask about KV-cache…" aria-label="Ask Whale-chan about KV-cache" />
           <button id="mascotChatSend" type="submit" aria-label="Send">→</button>
         </form>
-        <div id="mascotChatQuota" class="mascot-chat-quota mono" hidden></div>
+        <div class="mascot-chat-foot">
+          <button type="button" id="mascotChatClear" class="mascot-chat-clear" hidden>Clear</button>
+          <div id="mascotChatQuota" class="mascot-chat-quota mono" hidden></div>
+        </div>
       </div>
     </div>
 
     <div class="mascot-stage">
+      <span id="mascotBadge" class="mascot-badge" hidden aria-hidden="true"></span>
       <span id="mascotZzz" class="mascot-zzz mono" aria-hidden="true">zZz</span>
       <button type="button" id="mascotBtn" class="mascot-btn" aria-expanded="false" aria-controls="mascotBubble" aria-label="Open assistant menu">
         <img id="mascotImg" src="./assets/mascot-idle.png" alt="Whale-chan chibi mascot" width="136" height="136" decoding="async" />
@@ -271,6 +276,7 @@
     </div>
 
     <button type="button" id="mascotRestore" class="mascot-restore" hidden aria-label="Show Whale-chan assistant" title="Show assistant">
+      <span id="mascotRestoreBadge" class="mascot-badge mascot-restore-badge" hidden aria-hidden="true"></span>
       <img src="./assets/mascot-idle.png" alt="" width="28" height="28" />
     </button>
   </aside>

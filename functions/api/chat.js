@@ -66,6 +66,15 @@ export async function onRequestPost({ request, env }) {
     return jsonResponse({ error: `Message must be <= ${MAX_QUESTION_LEN} characters.` }, 400);
   }
 
+  // Optional sanitized short conversation history (max 4 prior messages, each <= 300 chars)
+  const rawHist = Array.isArray(body?.history) ? body.history.slice(-4) : [];
+  const safeHistory = [];
+  for (const h of rawHist) {
+    if (!h || (h.role !== "user" && h.role !== "assistant")) continue;
+    const text = String(h.content || "").trim().slice(0, MAX_QUESTION_LEN);
+    if (text) safeHistory.push({ role: h.role, content: text });
+  }
+
   // Burst cooldown per user (KV min expirationTtl is 60s, so check timestamp delta)
   const coolKey = `cool:u:${user.id}`;
   const inCool = await env.KVCACHE_KV.get(coolKey);
@@ -144,11 +153,12 @@ export async function onRequestPost({ request, env }) {
         model,
         messages: [
           { role: "system", content: systemPrompt },
+          ...safeHistory,
           { role: "user", content: message },
         ],
         reasoning_effort: effort,
         temperature: 0.3,
-        max_tokens: 700,
+        max_tokens: 1000,
       }),
     });
 

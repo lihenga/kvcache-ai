@@ -48,6 +48,8 @@
       chatPlaceholder: "Ask about KV-cache…",
       chatLoginPrompt: "Sign in with GitHub to ask",
       chatThinking: "Thinking…",
+      chatClear: "Clear history",
+      chatReadyHint: "Reply ready below.",
       chatYoungAccount: "GitHub account must be 7+ days old to ask.",
       chatError: "Request failed—please try again.",
       mascotLatest: "Latest update",
@@ -145,6 +147,8 @@
       chatPlaceholder: "问小鲸鱼 KV-Cache 问题…",
       chatLoginPrompt: "GitHub 登录后可提问",
       chatThinking: "思考中…",
+      chatClear: "清空记录",
+      chatReadyHint: "回答好啦～",
       chatYoungAccount: "GitHub 账号需注册满 7 天才能使用问答。",
       chatError: "请求失败，请稍后再试。",
       mascotLatest: "今日更新",
@@ -565,6 +569,15 @@
       if (typeof parsed?.left === "number" && typeof parsed?.top === "number") savedPos = parsed;
     }
   } catch (e) {}
+  let savedChat = [];
+  try {
+    const rawChat = readStorage("kvai_chat_history");
+    if (rawChat) {
+      const arr = JSON.parse(rawChat);
+      if (Array.isArray(arr)) savedChat = arr.slice(-20);
+    }
+  } catch (e) {}
+
   const mascotState = {
     open: false,
     hidden: readStorage("kvai_mascot_hidden") === "1",
@@ -580,10 +593,63 @@
     dragging: false,
     suppressClick: false,
     pos: savedPos,
+    chatHistory: savedChat,
+    unreadReply: false,
     idleTimer: null,
     revertTimer: null,
     sayText: ""
   };
+
+  function persistChat() {
+    try {
+      writeStorage("kvai_chat_history", JSON.stringify(mascotState.chatHistory.slice(-20)));
+    } catch (e) {}
+  }
+
+  function renderChatThread() {
+    const thread = $("mascotThread");
+    const clearBtn = $("mascotChatClear");
+    if (!thread) return;
+    const hasHistory = mascotState.chatHistory.length > 0 || state.chatBusy;
+    thread.hidden = !hasHistory;
+    if (clearBtn) {
+      clearBtn.hidden = !mascotState.chatHistory.length || state.chatBusy;
+      clearBtn.textContent = I18N[state.lang].chatClear;
+    }
+    if (!hasHistory) {
+      thread.innerHTML = "";
+      return;
+    }
+    const items = mascotState.chatHistory.map((m) => {
+      const cls = m.role === "user"
+        ? "chat-msg chat-msg-user"
+        : (m.error ? "chat-msg chat-msg-error" : "chat-msg chat-msg-assistant");
+      return `<div class="${cls}">${esc(m.content)}</div>`;
+    });
+    if (state.chatBusy) {
+      items.push(`<div class="chat-msg chat-msg-pending">${esc(I18N[state.lang].chatThinking)}</div>`);
+    }
+    thread.innerHTML = items.join("");
+    thread.scrollTop = thread.scrollHeight;
+  }
+
+  function syncMascotBadge() {
+    const badges = [$("mascotBadge"), $("mascotRestoreBadge")].filter(Boolean);
+    const pending = state.chatBusy;
+    const unread = !pending && mascotState.unreadReply && !mascotState.open;
+    for (const badge of badges) {
+      if (pending) {
+        badge.hidden = false;
+        badge.classList.add("is-pending");
+      } else if (unread) {
+        badge.hidden = false;
+        badge.classList.remove("is-pending");
+      } else {
+        badge.hidden = true;
+        badge.classList.remove("is-pending");
+      }
+    }
+  }
 
   function timeGreeting() {
     const dict = I18N[state.lang];
@@ -598,6 +664,7 @@
   }
 
   function defaultMascotPose() {
+    if (state.chatBusy) return "reading";
     if (mascotState.dozing) return "sleepy";
     if (document.activeElement === $("wireSearch") || state.autoFeedOpen || state.openPapers.size > 0 || mascotState.inPapers) return "reading";
     return state.theme === "dark" ? "sleepy" : "idle";
@@ -711,6 +778,8 @@
       updateBubbleAnchor();
     }
     setMascotPose(defaultMascotPose(), 0);
+    renderChatThread();
+    syncMascotBadge();
     syncAuthAndChatUI();
   }
 
@@ -801,9 +870,12 @@
     updateBubbleAnchor();
     mascotState.sayText = text;
     mascotState.open = true;
+    mascotState.unreadReply = false;
     $("mascotSay").textContent = text;
     $("mascotBubble").hidden = false;
     $("mascotBtn").setAttribute("aria-expanded", "true");
+    renderChatThread();
+    syncMascotBadge();
     if (pose) setMascotPose(pose, revertMs || 0);
   }
 
@@ -928,12 +1000,18 @@
       mascotState.open = false;
       $("mascotBubble").hidden = true;
       $("mascotBtn").setAttribute("aria-expanded", "false");
+      syncMascotBadge();
       setMascotPose(defaultMascotPose(), 0);
     } else {
-      const line = mascotState.hopIdx === 0
-        ? timeGreeting()
-        : dict.mascotHopLines[(mascotState.hopIdx - 1) % dict.mascotHopLines.length];
-      mascotState.hopIdx += 1;
+      const wasUnread = mascotState.unreadReply;
+      mascotState.unreadReply = false;
+      syncMascotBadge();
+      const line = wasUnread
+        ? dict.chatReadyHint
+        : (mascotState.hopIdx === 0
+            ? timeGreeting()
+            : dict.mascotHopLines[(mascotState.hopIdx - 1) % dict.mascotHopLines.length]);
+      if (!wasUnread) mascotState.hopIdx += 1;
       mascotSay(line, "happy", 2200);
     }
   });
@@ -947,9 +1025,14 @@
   });
 
   $("mascotRestore").addEventListener("click", () => {
+    const shouldOpen = mascotState.unreadReply || state.chatBusy;
     mascotState.hidden = false;
     writeStorage("kvai_mascot_hidden", "0");
-    mascotState.sayText = "";
+    mascotState.sayText = shouldOpen && !state.chatBusy ? I18N[state.lang].chatReadyHint : "";
+    if (shouldOpen) {
+      mascotState.open = true;
+      mascotState.unreadReply = false;
+    }
     syncMascotUI();
     triggerMascotHop();
   });
@@ -1033,6 +1116,7 @@
       mascotState.open = false;
       $("mascotBubble").hidden = true;
       $("mascotBtn").setAttribute("aria-expanded", "false");
+      syncMascotBadge();
       setMascotPose(defaultMascotPose(), 0);
     }
     if (!$("authArea").contains(e.target)) {
@@ -1057,6 +1141,14 @@
     syncAuthAndChatUI();
   });
 
+  $("mascotChatClear").addEventListener("click", () => {
+    mascotState.chatHistory = [];
+    mascotState.unreadReply = false;
+    persistChat();
+    renderChatThread();
+    syncMascotBadge();
+  });
+
   $("mascotChatForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     if (state.chatBusy) return;
@@ -1064,30 +1156,55 @@
     const msg = input.value.trim();
     if (!msg) return;
     const dict = I18N[state.lang];
+    const priorHistory = mascotState.chatHistory
+      .filter((m) => !m.error && (m.role === "user" || m.role === "assistant"))
+      .slice(-4)
+      .map((m) => ({ role: m.role, content: m.content.slice(0, 300) }));
+
+    input.value = "";
+    mascotState.chatHistory.push({ role: "user", content: msg });
+    mascotState.chatHistory = mascotState.chatHistory.slice(-20);
+    persistChat();
     state.chatBusy = true;
+    mascotState.unreadReply = false;
     syncAuthAndChatUI();
-    mascotSay(dict.chatThinking, "reading", 0);
+    renderChatThread();
+    syncMascotBadge();
+    setMascotPose("reading", 0);
+
     try {
       const res = await fetch("/api/chat", {
         method: "POST",
         credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: msg, lang: state.lang })
+        body: JSON.stringify({ message: msg, lang: state.lang, history: priorHistory })
       });
       const data = await res.json().catch(() => ({}));
       if (data.quota) state.auth.quota = data.quota;
       if (!res.ok) {
-        mascotSay(data.error || dict.chatError, "idle", 0);
+        mascotState.chatHistory.push({ role: "assistant", content: data.error || dict.chatError, error: true });
       } else {
-        input.value = "";
-        mascotSay(data.reply, "happy", 2400);
+        mascotState.chatHistory.push({ role: "assistant", content: data.reply });
         spawnMascotFx("✦");
       }
+      persistChat();
+      if (!mascotState.open || mascotState.hidden) {
+        mascotState.unreadReply = true;
+      } else {
+        setMascotPose("happy", 2200);
+      }
     } catch (err) {
-      mascotSay(dict.chatError, "idle", 0);
+      mascotState.chatHistory.push({ role: "assistant", content: dict.chatError, error: true });
+      persistChat();
+      if (!mascotState.open || mascotState.hidden) mascotState.unreadReply = true;
     } finally {
       state.chatBusy = false;
+      renderChatThread();
+      syncMascotBadge();
       syncAuthAndChatUI();
+      if (!mascotState.open && !mascotState.hidden) {
+        setMascotPose(defaultMascotPose(), 0);
+      }
     }
   });
 
