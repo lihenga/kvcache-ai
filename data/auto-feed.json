@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T02:33:30Z",
+  "updatedAt": "2026-12-29T02:53:33Z",
   "repos": {
     "kvcache-ai/Mooncake": {
       "slug": "kvcache-ai/Mooncake",
@@ -14,7 +14,7 @@
     },
     "LMCache/LMCache": {
       "slug": "LMCache/LMCache",
-      "stars": 12709,
+      "stars": 12710,
       "pushedAt": "2026-12-29T02:12:05Z",
       "latestRelease": {
         "tag": "v0.5.9",
@@ -48,7 +48,7 @@
     "sgl-project/sglang": {
       "slug": "sgl-project/sglang",
       "stars": 40279,
-      "pushedAt": "2026-12-29T02:31:25Z",
+      "pushedAt": "2026-12-29T02:47:50Z",
       "latestRelease": {
         "tag": "v1.0.1",
         "name": "v1.0.1",
@@ -58,7 +58,7 @@
     },
     "ai-dynamo/dynamo": {
       "slug": "ai-dynamo/dynamo",
-      "stars": 8783,
+      "stars": 8784,
       "pushedAt": "2026-12-29T01:38:53Z",
       "latestRelease": {
         "tag": "v1.8.0",
@@ -69,7 +69,7 @@
     },
     "llm-d/llm-d": {
       "slug": "llm-d/llm-d",
-      "stars": 5559,
+      "stars": 5558,
       "pushedAt": "2026-12-28T17:57:35Z",
       "latestRelease": {
         "tag": "v1.1.0",
@@ -92,7 +92,7 @@
     "NVIDIA/TensorRT-LLM": {
       "slug": "NVIDIA/TensorRT-LLM",
       "stars": 15415,
-      "pushedAt": "2026-12-29T02:27:26Z",
+      "pushedAt": "2026-12-29T02:52:27Z",
       "latestRelease": {
         "tag": "v1.3.0",
         "name": "v1.3.0",

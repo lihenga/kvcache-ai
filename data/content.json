@@ -23,6 +23,87 @@
   },
   "wire": [
     {
+      "id": "auto-lmcache-v0-5-9",
+      "date": "2026.12",
+      "category": "opensource",
+      "badge": "LMCache v0.5.9",
+      "source": "auto",
+      "title": {
+        "en": "LMCache v0.5.9: gRPC Default Multiprocess Transport and Multi-Chunk-Size Support",
+        "zh": "LMCache v0.5.9：gRPC 成为默认多进程传输并支持多 chunk 尺寸"
+      },
+      "summary": {
+        "en": "LMCache v0.5.9 switches the default multiprocess transport from ZMQ to gRPC and extends multi-chunk-size support across the core registration and integration paths. The release focuses on cache scalability and CI coverage for multiprocess deployments.",
+        "zh": "LMCache v0.5.9 将默认多进程传输由 ZMQ 切换为 gRPC，并把多 chunk 尺寸支持贯穿到核心注册与集成路径。此次发布重点提升缓存可扩展性与多进程部署的 CI 覆盖。"
+      },
+      "curatorNote": {
+        "en": "The transport default change matters more than the version bump: operators should audit latency and failure behavior for gRPC cache links before production rollout.",
+        "zh": "值得关注的是传输默认值的切换而非版本号：生产上线前应核验 gRPC 缓存链路的时延与故障行为。"
+      },
+      "tags": [
+        "LMCache",
+        "KV cache",
+        "multiprocess transport",
+        "gRPC"
+      ],
+      "url": "https://github.com/LMCache/LMCache/releases/tag/v0.5.9",
+      "sourceLabel": "Release ↗"
+    },
+    {
+      "id": "auto-ktransformers-v0-7-3",
+      "date": "2026.12",
+      "category": "opensource",
+      "badge": "ktransformers v0.7.3",
+      "source": "auto",
+      "title": {
+        "en": "KTransformers v0.7.3 Adds On-Demand Expert Loading and Qwen4-35B-A3B Support",
+        "zh": "KTransformers v0.7.3 增加专家按需加载与 Qwen4-35B-A3B 支持"
+      },
+      "summary": {
+        "en": "KTransformers v0.7.3 enables on-demand expert loading by default for eligible BF16 jobs, moving busy experts to GPUs when transfer cost is justified while keeping master weights and optimizer state on CPU. It also supports single-GPU Qwen4-35B-A3B inference with CPU-resident routed experts.",
+        "zh": "KTransformers v0.7.3 对符合条件的 BF16 任务默认启用专家按需加载：当收益覆盖传输成本时将繁忙专家移至 GPU，同时把主权重与优化器状态保留在 CPU。该版本还支持单 GPU 运行 Qwen4-35B-A3B，路由专家驻留 CPU。"
+      },
+      "curatorNote": {
+        "en": "The scheduling heuristic—GPU placement only when saved compute exceeds transfer cost—is the key MoE serving trade-off to benchmark, especially under fine-tuning and decode workloads.",
+        "zh": "关键工程取舍是按节省算力是否覆盖传输成本决定专家上 GPU，需在微调与解码负载下重点基准测试这一 MoE 调度启发式。"
+      },
+      "tags": [
+        "KTransformers",
+        "MoE",
+        "expert offload",
+        "Qwen4"
+      ],
+      "url": "https://github.com/kvcache-ai/ktransformers/releases/tag/v0.7.3",
+      "sourceLabel": "Release ↗"
+    },
+    {
+      "id": "auto-arxiv-2612-40458",
+      "date": "2026.12",
+      "category": "paper",
+      "badge": "arXiv:2612.40458",
+      "source": "auto",
+      "title": {
+        "en": "Rivus: Serving Infinite Remote CPU KV Cache at Local GPU Speed",
+        "zh": "Rivus：以接近本地 GPU 的速度服务远端 CPU KV 缓存"
+      },
+      "summary": {
+        "en": "Rivus is a distributed KV caching framework that serves remote CPU-resident KV cache at 95.4–99.7% of local-GPU speed by avoiding PagedAttention RDMA fragmentation and overlapping layer-wise transfers with prefill. It also minimizes interference with GPU forward execution when the full cache resides in remote CPU memory.",
+        "zh": "Rivus 是分布式 KV 缓存框架，通过消除 PagedAttention 导致的 RDMA 传输碎片、将逐层远端传输与 prefill 重叠，使远端 CPU KV 缓存达到本地 GPU 速度的 95.4–99.7%。当完整缓存位于远端 CPU 内存时，它还尽量降低对 GPU 前向执行的干扰。"
+      },
+      "curatorNote": {
+        "en": "The result targets a real tiering bottleneck: fragmentation-aware RDMA plus layer-wise pipelining can make remote CPU memory a viable capacity tier without collapsing decode throughput.",
+        "zh": "该结果切中分层缓存的真实瓶颈：面向碎片的 RDMA 与逐层流水线可使远端 CPU 内存成为可行容量层，而不显著拖垮解码吞吐。"
+      },
+      "tags": [
+        "Rivus",
+        "KV offload",
+        "remote CPU memory",
+        "RDMA"
+      ],
+      "url": "https://arxiv.org/abs/2612.40458",
+      "sourceLabel": "arXiv ↗"
+    },
+    {
       "id": "auto-arxiv-2612-41918",
       "date": "2026.12",
       "category": "paper",
@@ -622,6 +703,24 @@
     }
   ],
   "papers": [
+    {
+      "id": "2612-40502",
+      "year": "2026.12",
+      "venue": "arXiv '26",
+      "track": "compression",
+      "name": "2KB Token",
+      "ref": "2612.40502",
+      "url": "https://arxiv.org/abs/2612.40502",
+      "source": "auto",
+      "takeaway": {
+        "en": "The paper compresses all-layer keys and values for one token into a shared 2 KB int4 code and attends to it directly with a fused Triton kernel. The reported 64–72x reduction is the main signal; kernel support and accuracy across models still need validation.",
+        "zh": "论文将单个 token 的全部层 key/value 压缩为共享的 2 KB int4 编码，并用融合 Triton kernel 直接对其注意力。64–72x 的压缩比是主要信号；内核支持与跨模型精度仍需验证。"
+      },
+      "detail": {
+        "en": "On Qwen3-4B, bf16 KV is reported at 147 KB per token; each layer reads a depth-local cyclic slice of the shared code instead of unpacking to bf16. This targets HBM capacity and long-context concurrency, but implies a custom kernel path and raises per-token quality trade-offs.",
+        "zh": "论文报告 Qwen3-4B 上每 token 的 bf16 KV 为 147 KB；每层读取共享编码中与深度相关的循环切片，而非解包回 bf16。该设计面向 HBM 容量与长上下文并发，但需要自定义 kernel 路径，并引入单 token 质量取舍。"
+      }
+    },
     {
       "id": "2612-41702",
       "year": "2026.12",

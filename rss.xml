@@ -6,7 +6,31 @@
     <atom:link href="https://kvcache-ai.com/rss.xml" rel="self" type="application/rss+xml" />
     <description>Notes on memory, routing, and throughput in LLM serving — curated by Zhang Hengyuan.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 29 Dec 2026 02:33:30 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 02:53:33 +0000</lastBuildDate>
+    <item>
+      <title>LMCache v0.5.9: gRPC Default Multiprocess Transport and Multi-Chunk-Size Support</title>
+      <link>https://kvcache-ai.com/#wire-auto-lmcache-v0-5-9</link>
+      <guid isPermaLink="true">https://kvcache-ai.com/#wire-auto-lmcache-v0-5-9</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <category>opensource</category>
+      <description>[LMCache v0.5.9] LMCache v0.5.9 switches the default multiprocess transport from ZMQ to gRPC and extends multi-chunk-size support across the core registration and integration paths. The release focuses on cache scalability and CI coverage for multiprocess deployments. — Note: The transport default change matters more than the version bump: operators should audit latency and failure behavior for gRPC cache links before production rollout. Source: https://github.com/LMCache/LMCache/releases/tag/v0.5.9</description>
+    </item>
+    <item>
+      <title>KTransformers v0.7.3 Adds On-Demand Expert Loading and Qwen4-35B-A3B Support</title>
+      <link>https://kvcache-ai.com/#wire-auto-ktransformers-v0-7-3</link>
+      <guid isPermaLink="true">https://kvcache-ai.com/#wire-auto-ktransformers-v0-7-3</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <category>opensource</category>
+      <description>[ktransformers v0.7.3] KTransformers v0.7.3 enables on-demand expert loading by default for eligible BF16 jobs, moving busy experts to GPUs when transfer cost is justified while keeping master weights and optimizer state on CPU. It also supports single-GPU Qwen4-35B-A3B inference with CPU-resident routed experts. — Note: The scheduling heuristic—GPU placement only when saved compute exceeds transfer cost—is the key MoE serving trade-off to benchmark, especially under fine-tuning and decode workloads. Source: https://github.com/kvcache-ai/ktransformers/releases/tag/v0.7.3</description>
+    </item>
+    <item>
+      <title>Rivus: Serving Infinite Remote CPU KV Cache at Local GPU Speed</title>
+      <link>https://kvcache-ai.com/#wire-auto-arxiv-2612-40458</link>
+      <guid isPermaLink="true">https://kvcache-ai.com/#wire-auto-arxiv-2612-40458</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <category>paper</category>
+      <description>[arXiv:2612.40458] Rivus is a distributed KV caching framework that serves remote CPU-resident KV cache at 95.4–99.7% of local-GPU speed by avoiding PagedAttention RDMA fragmentation and overlapping layer-wise transfers with prefill. It also minimizes interference with GPU forward execution when the full cache resides in remote CPU memory. — Note: The result targets a real tiering bottleneck: fragmentation-aware RDMA plus layer-wise pipelining can make remote CPU memory a viable capacity tier without collapsing decode throughput. Source: https://arxiv.org/abs/2612.40458</description>
+    </item>
     <item>
       <title>Who Moved My Decode Memory? Recovering Lost KV Cache in Disaggregated LLM Serving</title>
       <link>https://kvcache-ai.com/#wire-auto-arxiv-2612-41918</link>
