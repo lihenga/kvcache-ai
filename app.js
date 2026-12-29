@@ -379,7 +379,7 @@
       const tabAttr = active ? "" : ' tabindex="-1"';
       return `
         <div class="stack-pane ${active ? "active" : ""}"${active ? "" : ' aria-hidden="true"'}>
-          <div class="stack-panel-eyebrow mono">${esc(l.code)} · ${esc(l.sub[state.lang])}</div>
+          <div class="stack-panel-eyebrow"><span class="mono">${esc(l.code)}</span> · ${esc(l.sub[state.lang])}</div>
           <h3>${esc(l.name[state.lang])}</h3>
           <p>${esc(l.desc[state.lang])}</p>
           <div class="stack-cols">
