@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>KVCACHE.AI — KV-Cache Frontier Dispatch</title>
+    <link>https://kvcache-ai.com/</link>
+    <atom:link href="https://kvcache-ai.com/rss.xml" rel="self" type="application/rss+xml" />
+    <description>Independent frontier dispatch, open-source radar, and verified paper briefs for KV-cache systems — curated by Zhang Hengyuan.</description>
+    <language>en</language>
+    <lastBuildDate>Tue, 29 Dec 2026 02:09:07 +0000</lastBuildDate>
+    <item>
+      <title>Understanding &amp; Preventing KV Capacity-Driven Metastability in Agentic Serving (RampMeter)</title>
+      <link>https://kvcache-ai.com/#wire-rampmeter</link>
+      <guid isPermaLink="true">https://kvcache-ai.com/#wire-rampmeter</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <category>paper</category>
+      <description>[arXiv:2612.38927] Identifies a severe failure mode in agentic workloads: a brief burst exhausting KV capacity triggers prefix evictions and repeated re-prefills, locking the server in a self-sustaining collapse even after traffic subsides. RampMeter regulates session admission using expected KV demand. — Take: A deeply realistic production failure mode—in multi-turn agents, uncontrolled admission causes re-prefill amplification far worse than simple queueing. Source: https://arxiv.org/abs/2612.38927</description>
+    </item>
+    <item>
+      <title>SARP: An On-SSD Index for KVCache with Fast Prefix Matching and 77.5× Faster Recovery</title>
+      <link>https://kvcache-ai.com/#wire-sarp</link>
+      <guid isPermaLink="true">https://kvcache-ai.com/#wire-sarp</guid>
+      <pubDate>Thu, 01 Oct 2026 00:00:00 +0000</pubDate>
+      <category>paper</category>
+      <description>[arXiv:2610.26849] Resolves the trade-off between slow snapshot-backed RAM recovery and I/O-heavy SSD lookups via a compact sparse RAM directory paired with packed SSD multi-block segments—delivering 8×–77.5× faster recovery and up to 66.6× higher throughput. — Take: Once external KV pools reach TB/PB scale, index durability and cold-restart recovery become first-class storage systems problems. Source: https://arxiv.org/abs/2610.26849</description>
+    </item>
+    <item>
+      <title>Strata (OSDI &#x27;26): GPU-Assisted I/O &amp; Cache-Aware Scheduling for Hierarchical Context Caching</title>
+      <link>https://kvcache-ai.com/#wire-strata</link>
+      <guid isPermaLink="true">https://kvcache-ai.com/#wire-strata</guid>
+      <pubDate>Wed, 01 Jul 2026 00:00:00 +0000</pubDate>
+      <category>paper</category>
+      <description>[OSDI &#x27;26] Implemented natively in SGLang, Strata decouples GPU/Host layouts using massively parallel GPU kernels instead of fragmented cudaMemcpy calls and overlaps cache-loading stalls in the scheduler—cutting long-context TTFT by up to 5× vs. vLLM+LMCache. — Take: Nails a core offloading reality: PCIe bandwidth often underperforms not because of hardware limits, but because fragmented page layouts shatter I/O. Source: https://arxiv.org/abs/2508.18572</description>
+    </item>
+    <item>
+      <title>LMCache Publishes Enterprise KV-Cache Layer Paper &amp; Deepens Mooncake / NIXL / vLLM V1 Integration</title>
+      <link>https://kvcache-ai.com/#wire-lmcache-wire</link>
+      <guid isPermaLink="true">https://kvcache-ai.com/#wire-lmcache-wire</guid>
+      <pubDate>Wed, 01 Oct 2025 00:00:00 +0000</pubDate>
+      <category>opensource</category>
+      <description>[LMCache] LMCache (arXiv:2510.09665) formalizes an engine-agnostic enterprise KV cache layer with decoupled control APIs (pin, lookup, move, compress), tiered GPU/CPU/SSD/Mooncake backends, and plug-and-play vLLM V1 disaggregated serving. — Take: One of the most active KV middleware layers in the community—cleanly decoupling fast-moving serving engines from transport fabrics like NIXL and Mooncake. Source: https://github.com/LMCache/LMCache</description>
+    </item>
+    <item>
+      <title>KTransformers at SOSP &#x27;25: AMX Kernels &amp; Expert Deferral Unlock CPU/GPU Hybrid MoE Serving</title>
+      <link>https://kvcache-ai.com/#wire-ktransformers-wire</link>
+      <guid isPermaLink="true">https://kvcache-ai.com/#wire-ktransformers-wire</guid>
+      <pubDate>Wed, 01 Oct 2025 00:00:00 +0000</pubDate>
+      <category>opensource</category>
+      <description>[SOSP &#x27;25] Published at SOSP &#x27;25, KTransformers keeps dense attention and KV hot paths on GPU while offloading sparse routed experts to host DRAM, pairing Intel AMX/AVX-512 tiling kernels with Expert Deferral to serve 671B MoE models on a single 24GB GPU. — Take: Proves that in the MoE era, layout-aware CPU kernels and async scheduling turn strict VRAM walls into solvable heterogeneity problems. Source: https://github.com/kvcache-ai/ktransformers</description>
+    </item>
+    <item>
+      <title>NVIDIA Dynamo / NIXL &amp; llm-d Standardize KV-Aware Routing and Disaggregation in Datacenters</title>
+      <link>https://kvcache-ai.com/#wire-llmd-dynamo</link>
+      <guid isPermaLink="true">https://kvcache-ai.com/#wire-llmd-dynamo</guid>
+      <pubDate>Thu, 01 May 2025 00:00:00 +0000</pubDate>
+      <category>industry</category>
+      <description>[K8s &amp; Datacenter] Following NVIDIA&#x27;s open-source launch of Dynamo and NIXL at GTC 2025, Red Hat, Google Cloud, IBM, and NVIDIA launched Kubernetes-native llm-d—subscribing to real-time KV-Events for global prefix indexing, KV-aware routing, and P2P CPU-to-CPU pulling. — Take: Inference gateways are no longer stateless L7 load balancers—global KV residency awareness now directly governs hit rate and tail TTFT. Source: https://github.com/ai-dynamo/dynamo</description>
+    </item>
+    <item>
+      <title>Mooncake Wins USENIX FAST &#x27;25 Best Paper Award; Transfer Engine Adopted Across Serving Stacks</title>
+      <link>https://kvcache-ai.com/#wire-mooncake-fast25</link>
+      <guid isPermaLink="true">https://kvcache-ai.com/#wire-mooncake-fast25</guid>
+      <pubDate>Sat, 01 Feb 2025 00:00:00 +0000</pubDate>
+      <category>opensource</category>
+      <description>[FAST &#x27;25 Best Paper] Moonshot AI &amp; Tsinghua MADSys&#x27;s Mooncake won the Erik Riedel Best Paper Award at FAST &#x27;25, formalizing KVCache-centric PD disaggregation. Mooncake Transfer Engine and Store now integrate with vLLM, SGLang, LMCache, and TensorRT-LLM. — Take: Battle-tested on Kimi&#x27;s massive long-context traffic and contributed back to OSS—Mooncake Transfer Engine is essential reading for RDMA KV movement. Source: https://github.com/kvcache-ai/Mooncake</description>
+    </item>
+    <item>
+      <title>DeepSeek Introduces Native Sparse Attention (NSA): Hardware-Aligned &amp; Natively Trainable</title>
+      <link>https://kvcache-ai.com/#wire-deepseek-nsa</link>
+      <guid isPermaLink="true">https://kvcache-ai.com/#wire-deepseek-nsa</guid>
+      <pubDate>Sat, 01 Feb 2025 00:00:00 +0000</pubDate>
+      <category>industry</category>
+      <description>[ACL &#x27;25] Building on DeepSeek-V2 MLA&#x27;s ~93% KV footprint cut, NSA (arXiv:2502.11089) brings coarse block compression, fine-grained selection, and sliding windows directly into pretraining—aligned with FlashInfer, vLLM V1, and TensorRT-LLM sparse kernels. — Take: True algorithm-system co-design: post-hoc eviction hits accuracy ceilings, whereas hardware-aligned native sparsity fixes the bottleneck at pretraining. Source: https://arxiv.org/abs/2502.11089</description>
+    </item>
+  </channel>
+</rss>

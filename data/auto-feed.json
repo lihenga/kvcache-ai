@@ -1,0 +1,234 @@
+{
+  "updatedAt": "2026-12-29T02:09:07Z",
+  "repos": {
+    "kvcache-ai/Mooncake": {
+      "slug": "kvcache-ai/Mooncake",
+      "stars": 7383,
+      "pushedAt": "2026-12-29T01:40:05Z",
+      "latestRelease": {
+        "tag": "v0.3.14",
+        "name": "v0.3.14",
+        "publishedAt": "2026-11-03T11:15:55Z",
+        "url": "https://github.com/kvcache-ai/Mooncake/releases/tag/v0.3.14"
+      }
+    },
+    "LMCache/LMCache": {
+      "slug": "LMCache/LMCache",
+      "stars": 12709,
+      "pushedAt": "2026-12-29T01:35:30Z",
+      "latestRelease": {
+        "tag": "v0.5.9",
+        "name": "v0.5.9",
+        "publishedAt": "2026-12-02T12:05:42Z",
+        "url": "https://github.com/LMCache/LMCache/releases/tag/v0.5.9"
+      }
+    },
+    "kvcache-ai/ktransformers": {
+      "slug": "kvcache-ai/ktransformers",
+      "stars": 19828,
+      "pushedAt": "2026-12-22T08:09:17Z",
+      "latestRelease": {
+        "tag": "v0.7.3",
+        "name": "KTransformers v0.7.3 ",
+        "publishedAt": "2026-12-22T06:57:58Z",
+        "url": "https://github.com/kvcache-ai/ktransformers/releases/tag/v0.7.3"
+      }
+    },
+    "vllm-project/vllm": {
+      "slug": "vllm-project/vllm",
+      "stars": 99787,
+      "pushedAt": "2026-12-29T02:07:41Z",
+      "latestRelease": {
+        "tag": "v0.36.0",
+        "name": "v0.36.0",
+        "publishedAt": "2026-12-25T10:21:27Z",
+        "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0"
+      }
+    },
+    "sgl-project/sglang": {
+      "slug": "sgl-project/sglang",
+      "stars": 40279,
+      "pushedAt": "2026-12-29T02:03:44Z",
+      "latestRelease": {
+        "tag": "v1.0.1",
+        "name": "v1.0.1",
+        "publishedAt": "2026-12-22T05:08:06Z",
+        "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.1"
+      }
+    },
+    "ai-dynamo/dynamo": {
+      "slug": "ai-dynamo/dynamo",
+      "stars": 8783,
+      "pushedAt": "2026-12-29T01:38:53Z",
+      "latestRelease": {
+        "tag": "v1.8.0",
+        "name": "Dynamo v1.8.0",
+        "publishedAt": "2026-12-18T06:50:11Z",
+        "url": "https://github.com/ai-dynamo/dynamo/releases/tag/v1.8.0"
+      }
+    },
+    "llm-d/llm-d": {
+      "slug": "llm-d/llm-d",
+      "stars": 5559,
+      "pushedAt": "2026-12-28T17:57:35Z",
+      "latestRelease": {
+        "tag": "v1.1.0",
+        "name": "Release v1.1.0",
+        "publishedAt": "2026-12-07T15:10:38Z",
+        "url": "https://github.com/llm-d/llm-d/releases/tag/v1.1.0"
+      }
+    },
+    "flashinfer-ai/flashinfer": {
+      "slug": "flashinfer-ai/flashinfer",
+      "stars": 7190,
+      "pushedAt": "2026-12-29T01:43:12Z",
+      "latestRelease": {
+        "tag": "v0.7.8",
+        "name": "Release v0.7.8",
+        "publishedAt": "2026-12-16T19:04:09Z",
+        "url": "https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.7.8"
+      }
+    },
+    "NVIDIA/TensorRT-LLM": {
+      "slug": "NVIDIA/TensorRT-LLM",
+      "stars": 15413,
+      "pushedAt": "2026-12-29T01:57:38Z",
+      "latestRelease": {
+        "tag": "v1.3.0",
+        "name": "v1.3.0",
+        "publishedAt": "2026-11-20T02:45:00Z",
+        "url": "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.3.0"
+      }
+    }
+  },
+  "arxiv": [
+    {
+      "id": "2612.41967",
+      "title": "ReFrame: Elastic Expert-KV Memory Sharing for Mixture-of-Experts Serving",
+      "authors": [
+        "Bo Liu",
+        "Zhaozong wang",
+        "Yu Zhang",
+        "pengfei gao"
+      ],
+      "publishedAt": "2026-12-25T09:02:38Z",
+      "categories": [
+        "cs.AI"
+      ],
+      "summary": "In large mixture-of-experts serving systems with limited GPU memory, expert weights and key-value (KV) state compete for capacity, yet most existing systems statically partition this memory between them. Since only a subset of resident experts is activated per...",
+      "url": "https://arxiv.org/abs/2612.41967"
+    },
+    {
+      "id": "2612.41954",
+      "title": "CacheWhisper: Efficient Latent Communication for Multi-LLM Collaboration via Cache Sketch Sharing",
+      "authors": [
+        "Yibin Wang",
+        "Hongcheng Li",
+        "Xiaoyan Gu",
+        "Rong Yin"
+      ],
+      "publishedAt": "2026-12-25T08:46:06Z",
+      "categories": [
+        "cs.AI",
+        "cs.MA"
+      ],
+      "summary": "Multi-LLM collaboration has emerged as a promising paradigm for solving complex tasks with complementary model capabilities. Existing collaborative systems predominantly rely on text-based communication, which suffers from decoding latency, semantic loss, and ...",
+      "url": "https://arxiv.org/abs/2612.41954"
+    },
+    {
+      "id": "2612.41918",
+      "title": "Who Moved My Decode Memory? Recovering Lost KV Cache in Disaggregated LLM Serving",
+      "authors": [
+        "Qize Yang",
+        "Siran Liu",
+        "Donghua Jiang",
+        "Chuwen Zhang"
+      ],
+      "publishedAt": "2026-12-25T08:09:53Z",
+      "categories": [
+        "cs.DC"
+      ],
+      "summary": "In prefill-decode disaggregated LLM serving, decode-side KV memory limits batch size and throughput, particularly for agentic workloads. During the prefill-to-decode handoff, this capacity is wasted both before and after allocation. Before allocation, first-in...",
+      "url": "https://arxiv.org/abs/2612.41918"
+    },
+    {
+      "id": "2612.41824",
+      "title": "SourceKV: Efficient KV Retrieval for Long-Context LLM Inference via Head-Level Index Sharing",
+      "authors": [
+        "Chengwu Long",
+        "Weizhong Huang",
+        "Yue Zhang",
+        "Zhipiao Liu"
+      ],
+      "publishedAt": "2026-12-25T06:17:58Z",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "summary": "Long-context LLM inference is increasingly constrained by the KV cache, whose memory footprint and per-step access cost grow with context length. To mitigate this bottleneck, KV retrieval preserves the complete historical cache for later access and dynamically...",
+      "url": "https://arxiv.org/abs/2612.41824"
+    },
+    {
+      "id": "2612.41702",
+      "title": "Beyond the PCIe Bottleneck: Attaching a KV Cache Memory Pool to the Scale-Up Fabric",
+      "authors": [
+        "Yuxiang Wang",
+        "Zhongliang Zhou",
+        "Yueji Liu",
+        "Lixin Niu"
+      ],
+      "publishedAt": "2026-12-25T03:18:04Z",
+      "categories": [
+        "cs.DC"
+      ],
+      "summary": "Offloading KV cache to a capacity tier is standard for long-context LLM serving, but the realized gain depends on data-path bandwidth. For prefix reuse, concurrent reloads contend for a shared host path; for sparse decode, an HBM hot buffer reduces retrieval t...",
+      "url": "https://arxiv.org/abs/2612.41702"
+    },
+    {
+      "id": "2612.41283",
+      "title": "HyLin: Modality-Aware Hybrid Attention for Efficient Long-Context Vision-Language Models",
+      "authors": [
+        "Xuerui Qiu",
+        "FangZhi Zhong",
+        "Shaowei Gu",
+        "Jianing Liu"
+      ],
+      "publishedAt": "2026-12-24T17:16:04Z",
+      "categories": [
+        "cs.AI"
+      ],
+      "summary": "While large vision-language models scale to ultra-long sequences, the quadratic complexity of softmax attention becomes a severe bottleneck for both multimodal understanding and video generation. Existing inter-layer hybrids retain expensive full-attention lay...",
+      "url": "https://arxiv.org/abs/2612.41283"
+    },
+    {
+      "id": "2612.41143",
+      "title": "Good Readers Can Be Poor Writers: KV Cache Reuse in Looped Language Models",
+      "authors": [
+        "Mengqi Li",
+        "Xiao Li"
+      ],
+      "publishedAt": "2026-12-24T15:39:52Z",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "summary": "A looped Transformer reuses its layers across $R$ passes per token, writing new keys and values (KV) each pass. As each pass reads earlier KV and forwards its hidden state, even a discarded pass reshapes later writes, coupling how well a policy reads a cache w...",
+      "url": "https://arxiv.org/abs/2612.41143"
+    },
+    {
+      "id": "2612.41054",
+      "title": "DualGate: Early Stopping for Reasoning Language Models via Selective KV Cache Probing",
+      "authors": [
+        "Deyu Kong",
+        "Ping Yu"
+      ],
+      "publishedAt": "2026-12-24T14:30:06Z",
+      "categories": [
+        "cs.CL"
+      ],
+      "summary": "Reasoning language models often continue thinking after their answers have stabilized, yet convergence does not guarantee correctness, and generating trial answers to check whether to stop adds decoding overhead and complicates state restoration in hybrid recu...",
+      "url": "https://arxiv.org/abs/2612.41054"
+    }
+  ]
+}

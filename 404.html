@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Not Found | KVCACHE.AI</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23141413'/%3E%3Crect x='6' y='6' width='9' height='9' rx='1.5' fill='%23B83A24'/%3E%3Crect x='17' y='6' width='9' height='9' rx='1.5' fill='%23FAF9F6' opacity='0.9'/%3E%3Crect x='6' y='17' width='9' height='9' rx='1.5' fill='%23FAF9F6' opacity='0.35'/%3E%3Crect x='17' y='17' width='9' height='9' rx='1.5' fill='%23FAF9F6' opacity='0.65'/%3E%3C/svg%3E" />
+  <script>
+    try {
+      var t = localStorage.getItem("kvai_theme");
+      var theme = (t === "dark" || t === "light")
+        ? t
+        : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .nf-wrap { min-height: 100vh; display: grid; place-items: center; padding: 32px 24px; }
+    .nf-card { max-width: 480px; width: 100%; }
+    .nf-code { font-size: 12px; color: var(--accent); font-weight: 600; margin-bottom: 10px; }
+    .nf-card h1 { margin: 0 0 12px; font-size: 28px; letter-spacing: -0.025em; line-height: 1.2; }
+    .nf-card p { margin: 0 0 24px; color: var(--ink-2); font-size: 14.5px; }
+    .nf-links { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13.5px; }
+    .nf-links a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: 3px; }
+    .nf-links a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main class="nf-wrap">
+    <div class="nf-card">
+      <div class="nf-code mono">404 · CACHE MISS</div>
+      <h1>Page not found.</h1>
+      <p>This route does not exist. Return to the dispatch index, repository radar, or verified paper archive.</p>
+      <div class="nf-links">
+        <a href="/">Home</a>
+        <a href="/#dispatch">Dispatch</a>
+        <a href="/#repos">Repositories</a>
+        <a href="/#papers">Papers</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

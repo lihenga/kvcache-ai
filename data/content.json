@@ -1,0 +1,970 @@
+{
+  "meta": {
+    "siteName": "KVCACHE.AI",
+    "siteUrl": "https://kvcache-ai.com",
+    "edition": {
+      "zh": "2026 年 12 月",
+      "en": "December 2026"
+    },
+    "curator": {
+      "name": {
+        "zh": "张恒远",
+        "en": "Zhang Hengyuan"
+      },
+      "github": "https://github.com/lihenga",
+      "githubHandle": "@lihenga",
+      "x": "https://x.com/yonghengbit",
+      "xHandle": "@yonghengbit",
+      "site": "https://lihenga.cv",
+      "siteLabel": "lihenga.cv",
+      "altSite": "https://lihenga.com",
+      "altSiteLabel": "lihenga.com"
+    }
+  },
+  "wire": [
+    {
+      "id": "rampmeter",
+      "date": "2026.12",
+      "category": "paper",
+      "badge": "arXiv:2612.38927",
+      "title": {
+        "zh": "揭示 Agentic 推理的「KV 容量亚稳态雪崩」并提出 RampMeter 准入控制",
+        "en": "Understanding & Preventing KV Capacity-Driven Metastability in Agentic Serving (RampMeter)"
+      },
+      "summary": {
+        "zh": "论文发现：多轮 Agent 突发流量一旦打满 GPU KV 容量，会诱发“前缀驱逐 → 下一轮重算 Prefill → 占用时长飙升 → 更多驱逐”的正反馈死循环，即使外部流量回落也无法自愈。RampMeter 通过估算活跃会话未来 KV 需求实施准入控制，阻断性能雪崩。",
+        "en": "Identifies a severe failure mode in agentic workloads: a brief burst exhausting KV capacity triggers prefix evictions and repeated re-prefills, locking the server in a self-sustaining collapse even after traffic subsides. RampMeter regulates session admission using expected KV demand."
+      },
+      "curatorNote": {
+        "zh": "非常真实的线上痛点——多轮 Agent 场景里，盲目放行新会话带来的重算放大效应，往往比队列排队本身致命得多。",
+        "en": "A deeply realistic production failure mode—in multi-turn agents, uncontrolled admission causes re-prefill amplification far worse than simple queueing."
+      },
+      "tags": [
+        "Agentic",
+        "Metastability",
+        "Admission Control"
+      ],
+      "url": "https://arxiv.org/abs/2612.38927",
+      "sourceLabel": "arXiv ↗"
+    },
+    {
+      "id": "sarp",
+      "date": "2026.10",
+      "category": "paper",
+      "badge": "arXiv:2610.26849",
+      "title": {
+        "zh": "SARP：面向分布式 KVCache 的 On-SSD 持久前缀索引，故障恢复提速最高 77.5×",
+        "en": "SARP: An On-SSD Index for KVCache with Fast Prefix Matching and 77.5× Faster Recovery"
+      },
+      "summary": {
+        "zh": "针对分布式 KV 缓存全局索引“内存快照恢复太慢、纯 SSD 索引查询太慢”的两难，SARP 采用稀疏内存路由目录 + SSD 多块段打包（Segment Packing），在近乎零漏匹配（0.003%–0.029%）下将吞吐较传统 SSD 索引提升最高 66.6×。",
+        "en": "Resolves the trade-off between slow snapshot-backed RAM recovery and I/O-heavy SSD lookups via a compact sparse RAM directory paired with packed SSD multi-block segments—delivering 8×–77.5× faster recovery and up to 66.6× higher throughput."
+      },
+      "curatorNote": {
+        "zh": "当集群外置 KV 池做到 TB/PB 级之后，索引的持久化与冷重启恢复速度本身就变成了独立的一级存储系统难题。",
+        "en": "Once external KV pools reach TB/PB scale, index durability and cold-restart recovery become first-class storage systems problems."
+      },
+      "tags": [
+        "SSD Index",
+        "Prefix Matching",
+        "Recovery"
+      ],
+      "url": "https://arxiv.org/abs/2610.26849",
+      "sourceLabel": "arXiv ↗"
+    },
+    {
+      "id": "strata",
+      "date": "2026.07",
+      "category": "paper",
+      "badge": "OSDI '26",
+      "title": {
+        "zh": "Strata 入选 OSDI '26：GPU 辅助 I/O 与缓存感知调度，破解分页 KV 卸载碎片瓶颈",
+        "en": "Strata (OSDI '26): GPU-Assisted I/O & Cache-Aware Scheduling for Hierarchical Context Caching"
+      },
+      "summary": {
+        "zh": "Stanford、SJTU、CMU 与 NVIDIA 联合工作（原生落地 SGLang）。解耦 GPU 与 Host 内存布局，用并行 GPU 内核替代零散小块 cudaMemcpy，并让调度器感知加载时延消除 Delay Hits——长上下文 TTFT 较 vLLM+LMCache 最高降 5×。",
+        "en": "Implemented natively in SGLang, Strata decouples GPU/Host layouts using massively parallel GPU kernels instead of fragmented cudaMemcpy calls and overlaps cache-loading stalls in the scheduler—cutting long-context TTFT by up to 5× vs. vLLM+LMCache."
+      },
+      "curatorNote": {
+        "zh": "一针见血指出了分页卸载的工程真相：带宽跑不满往往不是 PCIe 不够快，而是 Page 布局碎片化与同步打包把 I/O 切碎了。",
+        "en": "Nails a core offloading reality: PCIe bandwidth often underperforms not because of hardware limits, but because fragmented page layouts shatter I/O."
+      },
+      "tags": [
+        "OSDI '26",
+        "SGLang",
+        "GPU-Assisted I/O"
+      ],
+      "url": "https://arxiv.org/abs/2508.18572",
+      "sourceLabel": "arXiv:2508.18572 ↗"
+    },
+    {
+      "id": "lmcache-wire",
+      "date": "2025.10",
+      "category": "opensource",
+      "badge": "LMCache",
+      "title": {
+        "zh": "LMCache 发布企业级架构论文并深度整合 Mooncake / NIXL / vLLM V1",
+        "en": "LMCache Publishes Enterprise KV-Cache Layer Paper & Deepens Mooncake / NIXL / vLLM V1 Integration"
+      },
+      "summary": {
+        "zh": "LMCache（arXiv:2510.09665）正式确立跨推理引擎的解耦 KV 缓存层抽象，提供 pin / lookup / move / compress 控制原语，支持 GPU→CPU→NVMe→远端 Mooncake Store 多级分层，并与 vLLM V1 无缝衔接实现 PD 分离与跨实例复用。",
+        "en": "LMCache (arXiv:2510.09665) formalizes an engine-agnostic enterprise KV cache layer with decoupled control APIs (pin, lookup, move, compress), tiered GPU/CPU/SSD/Mooncake backends, and plug-and-play vLLM V1 disaggregated serving."
+      },
+      "curatorNote": {
+        "zh": "目前社区最活跃的 KV 缓存中间件生态之一，将上层引擎与底层传输（Mooncake TE / NIXL）解耦得非常干净。",
+        "en": "One of the most active KV middleware layers in the community—cleanly decoupling fast-moving serving engines from transport fabrics like NIXL and Mooncake."
+      },
+      "tags": [
+        "LMCache",
+        "vLLM V1",
+        "Tiered Offload"
+      ],
+      "url": "https://github.com/LMCache/LMCache",
+      "sourceLabel": "GitHub ↗"
+    },
+    {
+      "id": "ktransformers-wire",
+      "date": "2025.10",
+      "category": "opensource",
+      "badge": "SOSP '25",
+      "title": {
+        "zh": "KTransformers 登陆 SOSP '25：AMX 内核与 Expert Deferral 释放 MoE 异构推理极限",
+        "en": "KTransformers at SOSP '25: AMX Kernels & Expert Deferral Unlock CPU/GPU Hybrid MoE Serving"
+      },
+      "summary": {
+        "zh": "清华 MADSys 与 kvcache-ai 社区的 KTransformers 论文发表于 SOSP '25。通过将 Attention 与热点状态驻留 GPU、稀疏路由专家卸载至大内存 CPU，并结合 AMX/AVX-512 动态切换与异步延迟调度，实现单卡 24GB 显存流畅运行 671B DeepSeek-V3/R1。",
+        "en": "Published at SOSP '25, KTransformers keeps dense attention and KV hot paths on GPU while offloading sparse routed experts to host DRAM, pairing Intel AMX/AVX-512 tiling kernels with Expert Deferral to serve 671B MoE models on a single 24GB GPU."
+      },
+      "curatorNote": {
+        "zh": "证明了在 MoE 时代，“异构内存协同 + 硬件指令级排布”可以把显存约束改写成一道工程调度题。",
+        "en": "Proves that in the MoE era, layout-aware CPU kernels and async scheduling turn strict VRAM walls into solvable heterogeneity problems."
+      },
+      "tags": [
+        "KTransformers",
+        "MoE",
+        "SOSP '25",
+        "AMX"
+      ],
+      "url": "https://github.com/kvcache-ai/ktransformers",
+      "sourceLabel": "GitHub ↗"
+    },
+    {
+      "id": "llmd-dynamo",
+      "date": "2025.05",
+      "category": "industry",
+      "badge": "K8s & Datacenter",
+      "title": {
+        "zh": "NVIDIA Dynamo / NIXL 与 CNCF llm-d 接连落地：KV-Aware 路由步入云原生标准栈",
+        "en": "NVIDIA Dynamo / NIXL & llm-d Standardize KV-Aware Routing and Disaggregation in Datacenters"
+      },
+      "summary": {
+        "zh": "NVIDIA 于 GTC 2025 开源 Dynamo 编排框架与 NIXL 异步点对点传输库；随后 Red Hat、Google Cloud、IBM 与 NVIDIA 联合推出 Kubernetes 原生项目 llm-d，通过实时订阅引擎 KV-Events 维护全局块索引，实现精准前缀路由与 P2P 跨节点拉取。",
+        "en": "Following NVIDIA's open-source launch of Dynamo and NIXL at GTC 2025, Red Hat, Google Cloud, IBM, and NVIDIA launched Kubernetes-native llm-d—subscribing to real-time KV-Events for global prefix indexing, KV-aware routing, and P2P CPU-to-CPU pulling."
+      },
+      "curatorNote": {
+        "zh": "推理网关从此不再是“无状态七层负载均衡”，是否感知集群 KV 分布直接决定了多机前缀命中率与 TTFT 尾延迟。",
+        "en": "Inference gateways are no longer stateless L7 load balancers—global KV residency awareness now directly governs hit rate and tail TTFT."
+      },
+      "tags": [
+        "NVIDIA Dynamo",
+        "NIXL",
+        "llm-d",
+        "KV Router"
+      ],
+      "url": "https://github.com/ai-dynamo/dynamo",
+      "sourceLabel": "Dynamo ↗"
+    },
+    {
+      "id": "mooncake-fast25",
+      "date": "2025.02",
+      "category": "opensource",
+      "badge": "FAST '25 Best Paper",
+      "title": {
+        "zh": "Mooncake 斩获 USENIX FAST '25 最佳论文奖，Transfer Engine 成跨引擎 RDMA 传输标杆",
+        "en": "Mooncake Wins USENIX FAST '25 Best Paper Award; Transfer Engine Adopted Across Serving Stacks"
+      },
+      "summary": {
+        "zh": "月之暗面与清华 MADSys 开源的 Mooncake 提出“以更多集群存储换取更少重复计算”的 KVCache-centric PD 分离架构。其 Transfer Engine 与 Mooncake Store 已广泛接入 vLLM、SGLang、LMCache 与 TensorRT-LLM。",
+        "en": "Moonshot AI & Tsinghua MADSys's Mooncake won the Erik Riedel Best Paper Award at FAST '25, formalizing KVCache-centric PD disaggregation. Mooncake Transfer Engine and Store now integrate with vLLM, SGLang, LMCache, and TensorRT-LLM."
+      },
+      "curatorNote": {
+        "zh": "把学术界想法在超大规模 Kimi 生产流量里跑通并反哺开源，Mooncake Transfer Engine 已是业界 RDMA KV 传输的必看代码库。",
+        "en": "Battle-tested on Kimi's massive long-context traffic and contributed back to OSS—Mooncake Transfer Engine is essential reading for RDMA KV movement."
+      },
+      "tags": [
+        "Mooncake",
+        "FAST '25",
+        "RDMA",
+        "PD Disaggregation"
+      ],
+      "url": "https://github.com/kvcache-ai/Mooncake",
+      "sourceLabel": "GitHub ↗"
+    },
+    {
+      "id": "deepseek-nsa",
+      "date": "2025.02",
+      "category": "industry",
+      "badge": "ACL '25",
+      "title": {
+        "zh": "DeepSeek 发布 Native Sparse Attention (NSA)：原生可训练、硬件对齐的分层稀疏注意力",
+        "en": "DeepSeek Introduces Native Sparse Attention (NSA): Hardware-Aligned & Natively Trainable"
+      },
+      "summary": {
+        "zh": "继 DeepSeek-V2 MLA 将 KV 体积压低 ~93% 后，NSA（arXiv:2502.11089）进一步把“粗粒度块压缩 + 细粒度关键块选择 + 局部滑窗”直接融入预训练，并与 FlashInfer / vLLM V1 / TensorRT-LLM 硬件分块内核对齐。",
+        "en": "Building on DeepSeek-V2 MLA's ~93% KV footprint cut, NSA (arXiv:2502.11089) brings coarse block compression, fine-grained selection, and sliding windows directly into pretraining—aligned with FlashInfer, vLLM V1, and TensorRT-LLM sparse kernels."
+      },
+      "curatorNote": {
+        "zh": "算法与系统真正的双向奔赴：事后硬裁 KV 总有精度上限，把硬件块粒度写进预训练目标才是长上下文的终局解法之一。",
+        "en": "True algorithm-system co-design: post-hoc eviction hits accuracy ceilings, whereas hardware-aligned native sparsity fixes the bottleneck at pretraining."
+      },
+      "tags": [
+        "DeepSeek",
+        "NSA",
+        "MLA",
+        "FlashInfer"
+      ],
+      "url": "https://arxiv.org/abs/2502.11089",
+      "sourceLabel": "arXiv ↗"
+    }
+  ],
+  "repos": [
+    {
+      "id": "mooncake",
+      "tier": "flagship",
+      "name": "Mooncake",
+      "slug": "kvcache-ai/Mooncake",
+      "layer": "PD Disaggregation & KV Pool",
+      "milestone": "FAST '25 Best Paper",
+      "tagline": {
+        "zh": "源自 Kimi 生产实践的 KVCache-centric PD 分离架构与高性能分布式 KV 存储传输平台。",
+        "en": "KVCache-centric disaggregated serving platform and high-speed distributed KV pool pioneered for Kimi."
+      },
+      "highlights": {
+        "zh": [
+          "Mooncake Transfer Engine：支持 RDMA / TCP / EFA 零拷贝跨节点 KV 传输，已对接 vLLM / SGLang / TRT-LLM",
+          "Mooncake Store：聚合 GPU 集群闲置 CPU DRAM 与 SSD 构建全局分布式 KV 池",
+          "预测式早期拒绝调度（Conductor）：在长上下文过载时严守 TTFT / TBT SLO"
+        ],
+        "en": [
+          "Mooncake Transfer Engine: zero-copy RDMA / TCP / EFA KV transport adopted by vLLM, SGLang & TRT-LLM",
+          "Mooncake Store: pools underutilized cluster CPU DRAM and SSDs into a global KV tier",
+          "Predictive early-rejection scheduling to uphold TTFT & TBT SLOs under overload"
+        ]
+      },
+      "takeaway": {
+        "zh": "把集群里沉睡的 CPU 内存与磁盘编织成统一 KV 池，以存储和 RDMA 带宽正面击穿长上下文算力墙。",
+        "en": "Turns idle cluster DRAM and SSDs into a unified KV fabric—trading cheap storage for expensive prefill FLOPs."
+      },
+      "githubUrl": "https://github.com/kvcache-ai/Mooncake",
+      "paperUrl": "https://arxiv.org/abs/2407.00079",
+      "paperLabel": "arXiv:2407.00079"
+    },
+    {
+      "id": "lmcache",
+      "tier": "flagship",
+      "name": "LMCache",
+      "slug": "LMCache/LMCache",
+      "layer": "Cross-Engine KV Middleware",
+      "milestone": "arXiv:2510.09665",
+      "tagline": {
+        "zh": "面向企业级大模型推理的跨引擎 KV-Cache 缓存层，无缝接入 vLLM 与 SGLang 实现多级卸载与跨机共享。",
+        "en": "Engine-agnostic enterprise KV cache layer plugging into vLLM and SGLang for tiered offloading and cross-instance reuse."
+      },
+      "highlights": {
+        "zh": [
+          "统一抽象 GPU HBM、Host DRAM、本地 NVMe SSD 及 Mooncake Store / NIXL 远端后端",
+          "支持非前缀 RAG 块复用（融合 CacheBlend 思想）与 vLLM V1 PD 分离连接器",
+          "解耦控制平面 API（pin / lookup / move / compress），隔离推理引擎快速演进"
+        ],
+        "en": [
+          "Unifies GPU HBM, host DRAM, local NVMe SSD, and remote Mooncake / NIXL backends",
+          "Supports non-prefix RAG chunk reuse (CacheBlend) and vLLM V1 disaggregated connectors",
+          "Decoupled control plane (pin / lookup / move / compress) insulated from engine churn"
+        ]
+      },
+      "takeaway": {
+        "zh": "推理引擎之上的标准 KV 缓存中间件，让任意文本块的 KV 状态能在显存、内存、磁盘与多机间自由流转。",
+        "en": "The modular KV cache middleware above serving engines, letting computed KV states flow across memory tiers and replicas."
+      },
+      "githubUrl": "https://github.com/LMCache/LMCache",
+      "paperUrl": "https://arxiv.org/abs/2510.09665",
+      "paperLabel": "arXiv:2510.09665"
+    },
+    {
+      "id": "ktransformers",
+      "tier": "flagship",
+      "name": "KTransformers",
+      "slug": "kvcache-ai/ktransformers",
+      "layer": "CPU/GPU Hybrid MoE Inference",
+      "milestone": "ACM SOSP '25",
+      "tagline": {
+        "zh": "清华 MADSys 与社区打造的灵活 CPU/GPU 异构推理框架，让单卡 24GB 显存流畅跑起 671B DeepSeek-V3/R1。",
+        "en": "Flexible CPU/GPU hybrid inference & fine-tuning framework from Tsinghua MADSys enabling 671B MoE models on a single 24GB GPU."
+      },
+      "highlights": {
+        "zh": [
+          "Attention 与热路径驻留 GPU，稀疏激活 Routed Experts 卸载至大容量 Host DRAM",
+          "Intel AMX / AVX-512 硬件感知分块内核，在 Prefill 与 Decode 间动态切换执行路径",
+          "异步调度与 Expert Deferral 机制深度重叠 CPU/GPU 计算，榨干异构吞吐"
+        ],
+        "en": [
+          "Pins dense attention & hot states on GPU while offloading sparse routed experts to host DRAM",
+          "Tiling-aware Intel AMX (prefill) and AVX-512 (decode) kernels with dynamic runtime switching",
+          "Asynchronous task scheduling & Expert Deferral to overlap CPU and GPU execution"
+        ]
+      },
+      "takeaway": {
+        "zh": "通过硬件感知的 AMX 内核与异构延迟调度，让显存容量不再是运行超大规模 MoE 模型的硬天花板。",
+        "en": "Layout-aware AMX kernels and async deferral break the single-GPU VRAM wall for trillion-scale MoE models."
+      },
+      "githubUrl": "https://github.com/kvcache-ai/ktransformers",
+      "paperUrl": "https://doi.org/10.1145/3731569.3764843",
+      "paperLabel": "SOSP '25 DOI"
+    },
+    {
+      "id": "vllm",
+      "tier": "ecosystem",
+      "name": "vLLM",
+      "slug": "vllm-project/vllm",
+      "layer": "Engine · PagedAttention",
+      "tagline": {
+        "zh": "以操作系统虚拟内存分页思想奠定 Paged KV-Cache 行业标准；V1 架构全面支持自动前缀缓存、稀疏 MLA 与可插拔 KV Connector（LMCache / NIXL）。",
+        "en": "Defined PagedAttention for near-zero KV fragmentation; V1 engine adds automatic prefix caching, sparse MLA, and pluggable LMCache/NIXL connectors."
+      },
+      "githubUrl": "https://github.com/vllm-project/vllm",
+      "paperUrl": "https://arxiv.org/abs/2309.06180",
+      "paperLabel": "SOSP '23"
+    },
+    {
+      "id": "sglang",
+      "tier": "ecosystem",
+      "name": "SGLang (HiCache)",
+      "slug": "sgl-project/sglang",
+      "layer": "Engine · Radix & Tiered Cache",
+      "tagline": {
+        "zh": "首创 RadixAttention 用基数树实现跨请求自动前缀共享；原生演进出 HiCache，打通 GPU→Host CPU→外存（如 Mooncake）多级分层缓存与选择性写回。",
+        "en": "Pioneered RadixAttention (radix tree + LRU prefix sharing) and evolved native HiCache for multi-tier GPU→CPU→external KV caching."
+      },
+      "githubUrl": "https://github.com/sgl-project/sglang",
+      "paperUrl": "https://arxiv.org/abs/2312.07104",
+      "paperLabel": "NeurIPS '24"
+    },
+    {
+      "id": "dynamo",
+      "tier": "ecosystem",
+      "name": "NVIDIA Dynamo & NIXL",
+      "slug": "ai-dynamo/dynamo",
+      "layer": "Orchestration · Transfer",
+      "tagline": {
+        "zh": "GTC 2025 开源的数据中心级推理编排框架：Dynamo 负责全局 KV-Aware 路由（KVCR）与 PD 分离，底层 NIXL 统一抽象 RDMA / NVLink / 存储异步传输。",
+        "en": "Datacenter-scale orchestration (KV-aware routing & PD disaggregation) backed by NIXL's unified async point-to-point RDMA/NVLink/storage transfer library."
+      },
+      "githubUrl": "https://github.com/ai-dynamo/dynamo",
+      "paperUrl": "https://github.com/ai-dynamo/nixl",
+      "paperLabel": "NIXL Repo"
+    },
+    {
+      "id": "llm-d",
+      "tier": "ecosystem",
+      "name": "llm-d",
+      "slug": "llm-d/llm-d",
+      "layer": "K8s · Global KV Indexer",
+      "tagline": {
+        "zh": "Red Hat、Google Cloud、IBM、NVIDIA 等共建的云原生分布式推理栈（CNCF Sandbox），通过 llm-d-kv-cache 订阅引擎 KV-Events 驱动全局精准路由与 P2P 拉取。",
+        "en": "Kubernetes-native distributed inference stack (CNCF Sandbox) with llm-d-kv-cache indexing real-time KV-Events for prefix-aware routing and P2P sharing."
+      },
+      "githubUrl": "https://github.com/llm-d/llm-d",
+      "paperUrl": "https://github.com/llm-d/llm-d-kv-cache",
+      "paperLabel": "KV Indexer"
+    },
+    {
+      "id": "flashinfer",
+      "tier": "ecosystem",
+      "name": "FlashInfer",
+      "slug": "flashinfer-ai/flashinfer",
+      "layer": "Kernel · Sparse & Paged Attn",
+      "tagline": {
+        "zh": "vLLM 与 TensorRT-LLM 的核心注意力 CUDA 引擎，统一支持 Paged / Ragged KV 布局、DeepSeek 稀疏 MLA 及 Hopper/Blackwell 上的 FP8/FP4 量化解码。",
+        "en": "Customizable CUDA attention engine powering vLLM & TRT-LLM—supporting paged/ragged KV layouts, sparse MLA, and NVFP4/FP8 decode kernels."
+      },
+      "githubUrl": "https://github.com/flashinfer-ai/flashinfer",
+      "paperUrl": "https://arxiv.org/abs/2501.01005",
+      "paperLabel": "arXiv:2501.01005"
+    },
+    {
+      "id": "tensorrt-llm",
+      "tier": "ecosystem",
+      "name": "TensorRT-LLM",
+      "slug": "NVIDIA/TensorRT-LLM",
+      "layer": "Runtime · Hopper / Blackwell",
+      "tagline": {
+        "zh": "NVIDIA 官方极致编译执行后端，原生集成 NIXL 跨节点 KV 传输，并将稀疏 Token 选择与硬件执行内核解耦，充分压榨 SM90/SM100 访存带宽。",
+        "en": "NVIDIA's compiled inference runtime with native NIXL disaggregated KV transfer and hardware-specialized sparse/MLA kernels for Hopper & Blackwell."
+      },
+      "githubUrl": "https://github.com/NVIDIA/TensorRT-LLM",
+      "paperUrl": "https://github.com/ai-dynamo/nixl",
+      "paperLabel": "NIXL Stack"
+    }
+  ],
+  "stack": [
+    {
+      "code": "L1",
+      "key": "model-kernel",
+      "name": {
+        "zh": "注意力架构压缩与底层算子",
+        "en": "Attention Architecture, Quant & Kernels"
+      },
+      "sub": {
+        "zh": "从源头缩小单 Token KV 字节数并榨干 HBM 带宽",
+        "en": "Shrink bytes/token at the math layer & saturate HBM"
+      },
+      "desc": {
+        "zh": "这一层决定“每个 Token 到底要占多少字节、解码读一次有多快”。从 DeepSeek-V2 MLA 的低秩联合投影、NSA 的原生块稀疏，到 KIVI/KVQuant 的 2–4 bit 量化与 FlashInfer 的定制 Paged/Sparse CUDA 内核，直接决定了单卡可承载的上下文上限。",
+        "en": "Determines how many bytes each token consumes and how fast HBM delivers them. Spans low-rank latent attention (MLA), natively trainable sparsity (NSA), asymmetric 2–4 bit quantization (KIVI/KVQuant), and paged/sparse CUDA kernels (FlashInfer)."
+      },
+      "repoIds": [
+        "flashinfer",
+        "tensorrt-llm",
+        "ktransformers"
+      ],
+      "paperRefs": [
+        "2405.04434",
+        "2502.11089",
+        "2402.02750",
+        "2401.18079"
+      ]
+    },
+    {
+      "code": "L2",
+      "key": "engine",
+      "name": {
+        "zh": "显存分页、前缀树与动态淘汰",
+        "en": "GPU Paging, Prefix Trees & Eviction"
+      },
+      "sub": {
+        "zh": "消除显存碎片、复用共享前缀并按头裁剪冗余上下文",
+        "en": "Eliminate VRAM fragmentation & maximize local prefix hits"
+      },
+      "desc": {
+        "zh": "在单节点 GPU 显存内解决空间管理与逻辑复用：PagedAttention 消除物理碎片，RadixAttention 通过基数树实现多轮/Agent 共享前缀零重算，CacheBlend 打破严格前缀限制，而 StreamingLLM / SnapKV / Quest / DuoAttention 则在显存吃紧时按头或按页做稀疏保留。",
+        "en": "Governs physical allocation and logical reuse inside GPU VRAM: PagedAttention eliminates fragmentation, RadixAttention indexes shared prefixes via radix trees, CacheBlend enables non-prefix RAG fusion, and DuoAttention/Quest cut memory per head or page."
+      },
+      "repoIds": [
+        "vllm",
+        "sglang"
+      ],
+      "paperRefs": [
+        "2309.06180",
+        "2312.07104",
+        "2405.16444",
+        "2410.10819",
+        "2406.10774"
+      ]
+    },
+    {
+      "code": "L3",
+      "key": "offload-transfer",
+      "name": {
+        "zh": "多级卸载、零拷贝 I/O 与 RDMA 传输",
+        "en": "Tiered Offloading, Zero-Copy I/O & RDMA"
+      },
+      "sub": {
+        "zh": "GPU HBM ↔ Host DRAM ↔ NVMe SSD ↔ 跨节点网络",
+        "en": "Move KV blocks across HBM, CPU RAM, SSD & RDMA fabrics"
+      },
+      "desc": {
+        "zh": "当百万上下文与高频多轮对话击穿单机显存，KV 必须下沉到更廉价的 DRAM/SSD 并在 P/D 节点间高速流动。瓶颈在于零散 Page 的 PCIe/RDMA 碎片化开销与传输延迟掩盖——Mooncake Transfer Engine、LMCache、NIXL、SGLang HiCache 与 OSDI '26 Strata 均集中发力于此。",
+        "en": "Once long contexts overflow HBM, KV states spill into DRAM/SSD and cross nodes between prefill and decode pools. The core challenge is avoiding fragmented small-block I/O and overlapping transfers—addressed by Mooncake, LMCache, NIXL, HiCache, and Strata."
+      },
+      "repoIds": [
+        "mooncake",
+        "lmcache",
+        "dynamo"
+      ],
+      "paperRefs": [
+        "2508.18572",
+        "2410.21465",
+        "2406.19707",
+        "2310.07240"
+      ]
+    },
+    {
+      "code": "L4",
+      "key": "cluster-routing",
+      "name": {
+        "zh": "PD 分离与全局 KV-Aware 路由",
+        "en": "PD Disaggregation & Global KV-Aware Routing"
+      },
+      "sub": {
+        "zh": "解耦算力与访存阶段，把请求路由到已有热 KV 的副本",
+        "en": "Separate prefill/decode pools & route requests to warm KV"
+      },
+      "desc": {
+        "zh": "多机集群下，既要拆分 Prefill 与 Decode 避免阶段干扰，又要让携带相同系统提示词或对话历史的请求命中同一副本，同时避免单节点热点打爆。DistServe、Preble、NVIDIA Dynamo KVCR 与 llm-d 共同塑造了现代集群路由控制面。",
+        "en": "At cluster scale, systems decouple compute-bound prefill from bandwidth-bound decode while steering prompts toward replicas already holding matching prefixes—without creating hot spots. Anchored by DistServe, Preble, Dynamo KVCR, and llm-d."
+      },
+      "repoIds": [
+        "dynamo",
+        "llm-d",
+        "mooncake"
+      ],
+      "paperRefs": [
+        "2401.09670",
+        "2407.00079",
+        "2407.00023"
+      ]
+    },
+    {
+      "code": "L5",
+      "key": "storage-stability",
+      "name": {
+        "zh": "持久化全局索引与 Agentic 稳定性控制",
+        "en": "Durable KV Indexing & Agentic Stability"
+      },
+      "sub": {
+        "zh": "2026 最前沿：TB 级磁盘索引秒级恢复与防亚稳态雪崩",
+        "en": "2026 frontier: persistent SSD indexes & metastability guards"
+      },
+      "desc": {
+        "zh": "进入 2026 年，KV-Cache 基础设施开始直面大型分布式存储系统的经典深水区：节点重启后如何秒级恢复海量磁盘 KV 索引（SARP）、突发多轮 Agent 流量下如何防止 KV 驱逐引发不可逆的重算雪崩（RampMeter），以及大规模在线容量规划。",
+        "en": "In 2026, KV infrastructure confronts deep distributed systems challenges: fast crash recovery of massive on-SSD prefix indexes (SARP) and session admission control to prevent capacity-driven metastability collapse in agentic serving (RampMeter)."
+      },
+      "repoIds": [
+        "llm-d",
+        "mooncake"
+      ],
+      "paperRefs": [
+        "2612.38927",
+        "2610.26849",
+        "2403.19708"
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "id": "2612-38927",
+      "year": "2026.12",
+      "venue": "arXiv '26",
+      "track": "offload",
+      "name": "RampMeter (Agentic KV Metastability)",
+      "ref": "2612.38927",
+      "url": "https://arxiv.org/abs/2612.38927",
+      "takeaway": {
+        "zh": "首次刻画 Agentic 服务中 KV 容量耗尽引发的正反馈重算雪崩，提出预测会话 KV 需求的准入控制器。",
+        "en": "Characterizes self-sustaining re-prefill collapse triggered by KV exhaustion in agentic serving and introduces admission control."
+      },
+      "detail": {
+        "zh": "突发流量耗尽显存 KV → 旧前缀被驱逐 → 多轮 Agent 后续调用被迫重算 Prefill → 服务驻留时间变长并触发更多驱逐。RampMeter 通过动态估算活跃会话 KV 需求限制准入，从源头阻断亚稳态。",
+        "en": "A temporary burst fills KV capacity, causing evictions that force subsequent agent turns to re-prefill, lengthening occupancy and cascading further evictions. RampMeter bounds admission using predicted active-session KV demand."
+      }
+    },
+    {
+      "id": "2610-26849",
+      "year": "2026.10",
+      "venue": "arXiv '26",
+      "track": "offload",
+      "name": "SARP: On-SSD KVCache Index",
+      "ref": "2610.26849",
+      "url": "https://arxiv.org/abs/2610.26849",
+      "takeaway": {
+        "zh": "稀疏内存路由目录 + SSD 多块段打包，实现 8×–77.5× 更快重启恢复与最高 66.6× 吞吐提升。",
+        "en": "Pairs a sparse RAM routing directory with packed SSD segments for 8×–77.5× faster recovery and up to 66.6× throughput."
+      },
+      "detail": {
+        "zh": "利用前缀短窗分支稀疏性在内存仅维护紧凑路由目录，并在 SSD 侧将连续块元数据打包为多块段，兼顾持久化秒级恢复与近似精确前缀匹配（漏匹配率仅 0.003%–0.029%）。",
+        "en": "Exploits low short-window prefix branching to keep a lightweight sparse directory in RAM while packing consecutive block metadata into SSD segments, preserving near-exact reuse (0.003%–0.029% miss)."
+      }
+    },
+    {
+      "id": "2508-18572",
+      "year": "2026.07",
+      "venue": "OSDI '26",
+      "track": "offload",
+      "name": "Strata",
+      "ref": "2508.18572",
+      "url": "https://arxiv.org/abs/2508.18572",
+      "takeaway": {
+        "zh": "解耦 GPU/Host 布局 + 并行 GPU 辅助 I/O + 缓存感知调度，长上下文 TTFT 最高降低 5×。",
+        "en": "Decoupled GPU/Host layouts, GPU-assisted parallel I/O, and cache-aware scheduling cut long-context TTFT up to 5×."
+      },
+      "detail": {
+        "zh": "原生实现于 SGLang；针对 PagedAttention 导致的小块 cudaMemcpy 碎片化与 Delay Hits 阻塞，用高并行 GPU 内核打满带宽，并在调度层重叠加载与计算。",
+        "en": "Built natively in SGLang; replaces fragmented paged cudaMemcpy calls with custom parallel GPU kernels and explicitly models cache-load latency in the request scheduler."
+      }
+    },
+    {
+      "id": "2510-09665",
+      "year": "2025.10",
+      "venue": "arXiv '25",
+      "track": "offload",
+      "name": "LMCache",
+      "ref": "2510.09665",
+      "url": "https://arxiv.org/abs/2510.09665",
+      "takeaway": {
+        "zh": "提出跨引擎解耦的企业级 KV-Cache 缓存层与控制面原语，打通多级存储与跨节点共享。",
+        "en": "Defines an engine-agnostic enterprise KV cache layer with decoupled control APIs across GPU, CPU, SSD, and network tiers."
+      },
+      "detail": {
+        "zh": "以模块化 Connector 形式接入 vLLM/SGLang，提供 pin/lookup/move/compress 等控制原语，支持与 Mooncake Store、NIXL 等异构存储和传输后端灵活组合。",
+        "en": "Integrates via modular connectors into vLLM and SGLang, decoupling cache lifecycle primitives from fast-evolving inference engines."
+      }
+    },
+    {
+      "id": "sosp-25-doi",
+      "year": "2025.10",
+      "venue": "SOSP '25",
+      "track": "offload",
+      "name": "KTransformers",
+      "ref": "SOSP '25 DOI",
+      "url": "https://doi.org/10.1145/3731569.3764843",
+      "takeaway": {
+        "zh": "通过 AMX 分块内核与 Expert Deferral 异构调度，释放 MoE 模型 CPU/GPU 混合推理潜能。",
+        "en": "Unleashes CPU/GPU hybrid MoE inference via tiling-aware AMX/AVX-512 kernels and asynchronous Expert Deferral."
+      },
+      "detail": {
+        "zh": "将高算密 Attention 留 GPU、稀疏激活专家留大容量 Host DRAM，在 Prefill/Decode 阶段动态切换 AMX 与 AVX-512 并重叠 CPU/GPU 流水线。",
+        "en": "Keeps dense attention on GPU while offloading sparse routed experts to host RAM, dynamically switching AMX/AVX-512 kernels and overlapping execution."
+      }
+    },
+    {
+      "id": "2410-21465",
+      "year": "2025.07",
+      "venue": "ICML '25 Spotlight",
+      "track": "offload",
+      "name": "ShadowKV",
+      "ref": "2410.21465",
+      "url": "https://arxiv.org/abs/2410.21465",
+      "takeaway": {
+        "zh": "GPU 留低秩 Key、CPU 存完整 Value，解码按需稀疏重建，无损放大长上下文 Batch 最高 6×。",
+        "en": "Stores low-rank keys on GPU and offloads values to CPU for sparse on-the-fly reconstruction—up to 6× larger batch sizes."
+      },
+      "detail": {
+        "zh": "利用 Key 的低秩特性在显存保留紧凑地标索引，仅把命中的稀疏 Value 跨 PCIe 拉回重建，在 RULER / LongBench 上几乎零精度损失。",
+        "en": "Exploits low-rank key structure to keep compact landmarks in VRAM and selectively reconstruct sparse KV pairs from CPU RAM without hurting RULER or LongBench."
+      }
+    },
+    {
+      "id": "2502-11089",
+      "year": "2025.07",
+      "venue": "ACL '25",
+      "track": "compression",
+      "name": "DeepSeek NSA",
+      "ref": "2502.11089",
+      "url": "https://arxiv.org/abs/2502.11089",
+      "takeaway": {
+        "zh": "原生可训练、硬件对齐的分层稀疏注意力（块压缩 + 关键块选择 + 滑窗），从训练期压缩长文访存。",
+        "en": "Hardware-aligned, natively trainable hierarchical sparse attention combining block compression, selection, and sliding windows."
+      },
+      "detail": {
+        "zh": "摒弃推理期硬剪枝掉精度的老路，让模型在预训练阶段即对齐 GPU 分块读取模式，在 64K+ 长上下文解码中大幅降低有效 KV 带宽消耗。",
+        "en": "Aligns sparsity patterns with GPU block reads from pretraining onward, slashing active KV memory traffic at 64K+ lengths without post-hoc accuracy drops."
+      }
+    },
+    {
+      "id": "2410-10819",
+      "year": "2025.05",
+      "venue": "ICLR '25",
+      "track": "eviction",
+      "name": "DuoAttention",
+      "ref": "2410.10819",
+      "url": "https://arxiv.org/abs/2410.10819",
+      "takeaway": {
+        "zh": "区分 Retrieval Heads（全量 KV）与 Streaming Heads（仅留 Sink+滑窗），无损砍掉大部分长文显存。",
+        "en": "Separates Retrieval Heads (full KV) from Streaming Heads (sinks + local window) to slash long-context memory losslessly."
+      },
+      "detail": {
+        "zh": "发现模型中只有少数注意力头承担长程信息检索职责；对其余流式头施加常数级缓存，大海捞针任务保持高精度的同时大幅压低解码延迟与显存。",
+        "en": "Shows only a small subset of heads perform long-range retrieval; applying constant-size caches to all streaming heads preserves needle-in-a-haystack accuracy."
+      }
+    },
+    {
+      "id": "2407-00023",
+      "year": "2025.05",
+      "venue": "ICLR '25",
+      "track": "serving",
+      "name": "Preble",
+      "ref": "2407.00023",
+      "url": "https://arxiv.org/abs/2407.00023",
+      "takeaway": {
+        "zh": "首个面向多 GPU 集群的分布式前缀共享调度平台，联合优化缓存命中率与负载均衡。",
+        "en": "Distributed prompt scheduling platform co-optimizing cluster-wide prefix cache reuse and load balancing."
+      },
+      "detail": {
+        "zh": "提出分层前缀感知调度器，根据共享前缀收益与节点当前计算负载权衡路由，防止热门前缀把单一 GPU 节点打成热点瓶颈。",
+        "en": "Uses hierarchical prefix-aware scheduling to balance cache affinity against worker load, avoiding hot-spot saturation on shared prompts."
+      }
+    },
+    {
+      "id": "2405-16444",
+      "year": "2025.04",
+      "venue": "EuroSys '25 Best",
+      "track": "serving",
+      "name": "CacheBlend",
+      "ref": "2405.16444",
+      "url": "https://arxiv.org/abs/2405.16444",
+      "takeaway": {
+        "zh": "突破严格前缀限制，仅重算极少关键 Token 即可把乱序 RAG 文档块 KV 安全融合复用。",
+        "en": "Enables non-prefix RAG KV reuse by selectively recomputing a tiny fraction of cross-attention-sensitive tokens."
+      },
+      "detail": {
+        "zh": "针对 RAG 多段文档拼接顺序变化导致传统 Prefix Caching 失效的痛点，将少量 Token 的选择性重算与慢速存储读取流水线重叠，极大降低 RAG TTFT。",
+        "en": "Pipelines selective recomputation of high-deviation tokens with slow-tier KV retrieval, unlocking fast cached knowledge fusion for arbitrary RAG chunk orders."
+      }
+    },
+    {
+      "id": "2407-00079",
+      "year": "2025.02",
+      "venue": "FAST '25 Best",
+      "track": "serving",
+      "name": "Mooncake",
+      "ref": "2407.00079",
+      "url": "https://arxiv.org/abs/2407.00079",
+      "takeaway": {
+        "zh": "以 KVCache 为中心的 PD 分离与分布式 DRAM/SSD 池化架构，确立长上下文生产服务范式。",
+        "en": "KVCache-centric disaggregated architecture pooling cluster CPU/DRAM/SSD to trade storage for prefill computation."
+      },
+      "detail": {
+        "zh": "获 USENIX FAST '25 Erik Riedel Best Paper Award。结合全局 KV 池、RDMA Transfer Engine 与预测式早期拒绝调度，支撑 Kimi 真实大规模长上下文流量。",
+        "en": "Winner of the FAST '25 Erik Riedel Best Paper Award; combines global DRAM/SSD KV pooling, RDMA transfer, and predictive overload rejection."
+      }
+    },
+    {
+      "id": "2501-01005",
+      "year": "2025.01",
+      "venue": "arXiv '25",
+      "track": "compression",
+      "name": "FlashInfer",
+      "ref": "2501.01005",
+      "url": "https://arxiv.org/abs/2501.01005",
+      "takeaway": {
+        "zh": "统一可定制注意力引擎，用块稀疏格式与 JIT 内核打通 Paged/Radix/压缩 KV 的底层执行效率。",
+        "en": "Customizable attention kernel engine unifying paged, ragged, sparse, and quantized KV-cache execution."
+      },
+      "detail": {
+        "zh": "将不同 KV 缓存布局抽象为统一块稀疏表示并动态负载均衡调度，成为 vLLM、SGLang 与 TensorRT-LLM 的底层算子中枢。",
+        "en": "Unifies heterogeneous KV layouts via block-sparse abstractions and load-balanced scheduling across prefill and decode."
+      }
+    },
+    {
+      "id": "2312-07104",
+      "year": "2024.12",
+      "venue": "NeurIPS '24",
+      "track": "serving",
+      "name": "SGLang (RadixAttention)",
+      "ref": "2312.07104",
+      "url": "https://arxiv.org/abs/2312.07104",
+      "takeaway": {
+        "zh": "用 Radix Tree + LRU 自动索引并复用跨请求共享前缀，极大加速多轮对话与 Agent 程序。",
+        "en": "Manages KV caches in an LRU radix tree for automatic cross-request prefix reuse in agentic & structured LLM programs."
+      },
+      "detail": {
+        "zh": "将前缀缓存从手动指定升级为运行时自动匹配，并协同缓存感知调度顺序最大化命中率。",
+        "en": "Automates prefix matching across multi-turn chats, few-shot prompts, and tree-of-thought branches paired with cache-aware scheduling."
+      }
+    },
+    {
+      "id": "2401-18079",
+      "year": "2024.12",
+      "venue": "NeurIPS '24",
+      "track": "compression",
+      "name": "KVQuant",
+      "ref": "2401.18079",
+      "url": "https://arxiv.org/abs/2401.18079",
+      "takeaway": {
+        "zh": "Pre-RoPE Key 量化 + 非均匀码本 + 稠密稀疏离群值隔离，推动亚 4-bit 千万级上下文推理。",
+        "en": "Pre-RoPE key quantization, non-uniform codebooks, and dense-and-sparse outlier isolation for sub-4-bit 10M contexts."
+      },
+      "detail": {
+        "zh": "指出在 RoPE 旋转后再量化 Key 会破坏通道一致性；改为旋转前按通道量化并对极少数离群激活单独稀疏存储，显著保住 2/3-bit 精度。",
+        "en": "Quantizes keys per-channel before RoPE distortion and isolates extreme outliers in a sparse format, enabling accurate 2–3 bit long-context inference."
+      }
+    },
+    {
+      "id": "2404-14469",
+      "year": "2024.12",
+      "venue": "NeurIPS '24",
+      "track": "eviction",
+      "name": "SnapKV",
+      "ref": "2404.14469",
+      "url": "https://arxiv.org/abs/2404.14469",
+      "takeaway": {
+        "zh": "利用 Prompt 尾部观测窗口为每个注意力头聚类锁定关键 KV，一次性低开销压缩长上下文。",
+        "en": "Uses a prompt-end observation window to cluster and retain head-specific critical KV positions in one shot."
+      },
+      "detail": {
+        "zh": "证明不同注意力头在 Prefill 结束时已展现稳定关注模式，按头池化筛选显著优于全局统一打分淘汰。",
+        "en": "Demonstrates consistent head-level attention patterns at the end of prefill, outperforming noisy global-score eviction."
+      }
+    },
+    {
+      "id": "2310-07240",
+      "year": "2024.08",
+      "venue": "SIGCOMM '24",
+      "track": "compression",
+      "name": "CacheGen",
+      "ref": "2310.07240",
+      "url": "https://arxiv.org/abs/2310.07240",
+      "takeaway": {
+        "zh": "像视频流自适应码率一样把 KV 编成紧凑比特流跨网传输，体积压缩 3.5×–4.3×。",
+        "en": "Encodes KV tensors into compact bitstreams with bandwidth-adaptive streaming, shrinking transfer size by 3.5×–4.3×."
+      },
+      "detail": {
+        "zh": "利用 KV 张量的层间与邻近 Token 分布相关性进行自定义熵编码，根据实时网络带宽动态调节压缩档位以最小化加载时延。",
+        "en": "Exploits token-locality and layer-wise distributional structure to adaptively stream KV caches across network links."
+      }
+    },
+    {
+      "id": "2401-09670",
+      "year": "2024.07",
+      "venue": "OSDI '24",
+      "track": "serving",
+      "name": "DistServe",
+      "ref": "2401.09670",
+      "url": "https://arxiv.org/abs/2401.09670",
+      "takeaway": {
+        "zh": "将算力密集型 Prefill 与访存密集型 Decode 拆至独立 GPU 池，消除阶段干扰并最大化 Goodput。",
+        "en": "Disaggregates compute-bound prefill and bandwidth-bound decode onto separate GPUs to eliminate interference."
+      },
+      "detail": {
+        "zh": "首次系统性论证 PD 分离对同时满足严苛 TTFT 与 TPOT SLO 的决定性收益，开启后续全行业 PD 分离浪潮。",
+        "en": "Allows independent parallelism strategies for each phase, laying the theoretical blueprint for modern disaggregated LLM clusters."
+      }
+    },
+    {
+      "id": "2402-02750",
+      "year": "2024.07",
+      "venue": "ICML '24",
+      "track": "compression",
+      "name": "KIVI",
+      "ref": "2402.02750",
+      "url": "https://arxiv.org/abs/2402.02750",
+      "takeaway": {
+        "zh": "洞察 K/V 离群分布差异，提出免微调“Key 按通道、Value 按 Token”非对称 2-bit 量化。",
+        "en": "Tuning-free asymmetric 2-bit quantization—per-channel for keys and per-token for values—matching their outlier geometry."
+      },
+      "detail": {
+        "zh": "结合小型全精度残差缓冲区，无需重新训练即可将 KV 显存压至 2-bit 并大幅扩大并发吞吐。",
+        "en": "Combines asymmetric grouping with a tiny full-precision residual buffer to compress KV caches to 2-bit with minimal perplexity drift."
+      }
+    },
+    {
+      "id": "2406-10774",
+      "year": "2024.07",
+      "venue": "ICML '24",
+      "track": "eviction",
+      "name": "Quest",
+      "ref": "2406.10774",
+      "url": "https://arxiv.org/abs/2406.10774",
+      "takeaway": {
+        "zh": "查询感知的页级稀疏 KV 检索——不永久扔掉历史 Token，按当前 Query 动态翻页跳过无关块。",
+        "en": "Query-aware, page-level sparse KV retrieval that skips irrelevant pages dynamically without permanent eviction."
+      },
+      "detail": {
+        "zh": "为每个 KV Page 维护极值包络元数据，每步解码快速估计页级最大注意力上界，只加载 Top-K 关键页，兼顾召回与硬件效率。",
+        "en": "Tracks min/max key bounds per KV page to estimate page-level criticality for each query, loading only Top-K pages."
+      }
+    },
+    {
+      "id": "2406-19707",
+      "year": "2024.07",
+      "venue": "OSDI '24",
+      "track": "offload",
+      "name": "InfiniGen",
+      "ref": "2406.19707",
+      "url": "https://arxiv.org/abs/2406.19707",
+      "takeaway": {
+        "zh": "通过轻量预演（Rehearsal）提前预测下一层关键 KV 并按需跨 PCIe 预取，化解卸载带宽墙。",
+        "en": "Uses lightweight rehearsal to speculate and prefetch only critical offloaded KV entries over PCIe."
+      },
+      "detail": {
+        "zh": "在当前层计算时利用部分权重前瞻下一层注意力分布，仅回迁必要条目，避免全量 KV 跨 PCIe 搬运拖垮解码速度。",
+        "en": "Speculates next-layer attention using partial weights to overlap selective PCIe fetches with current-layer compute."
+      }
+    },
+    {
+      "id": "2403-19708",
+      "year": "2024.07",
+      "venue": "USENIX ATC '24",
+      "track": "offload",
+      "name": "CachedAttention",
+      "ref": "2403.19708",
+      "url": "https://arxiv.org/abs/2403.19708",
+      "takeaway": {
+        "zh": "多轮对话分层 KV 缓存（DRAM/SSD）+ 逐层预加载与位置编码解耦截断，TTFT 最高降 87%。",
+        "en": "Hierarchical DRAM/SSD multi-turn KV caching with layer-wise preloading and position-decoupled truncation (up to 87% TTFT cut)."
+      },
+      "detail": {
+        "zh": "通过逐层异步读写把 I/O 藏进 Transformer 逐层计算间隙，并解决超长对话截断导致的位置编码失效问题。",
+        "en": "Overlaps layer-by-layer loading/saving with GPU execution and prevents KV invalidation when truncating long multi-turn histories."
+      }
+    },
+    {
+      "id": "2405-04434",
+      "year": "2024.05",
+      "venue": "DeepSeek Tech",
+      "track": "compression",
+      "name": "DeepSeek-V2 MLA",
+      "ref": "2405.04434",
+      "url": "https://arxiv.org/abs/2405.04434",
+      "takeaway": {
+        "zh": "多头潜在注意力（MLA）以联合低秩压缩 + 矩阵吸收将 KV-Cache 显存砍掉 ~93%，改写模型架构范式。",
+        "en": "Multi-Head Latent Attention compresses K/V into a shared latent vector with weight absorption—cutting KV size by ~93%."
+      },
+      "detail": {
+        "zh": "解码期将上投影矩阵吸收进 Query 权重，无需显式还原完整 K/V 即可计算注意力，直接引领 2025–2026 推理框架适配浪潮。",
+        "en": "Absorbs up-projection matrices into query weights during decode so attention runs directly on compact latents."
+      }
+    },
+    {
+      "id": "2309-17453",
+      "year": "2024.05",
+      "venue": "ICLR '24",
+      "track": "eviction",
+      "name": "StreamingLLM",
+      "ref": "2309.17453",
+      "url": "https://arxiv.org/abs/2309.17453",
+      "takeaway": {
+        "zh": "发现 Attention Sink 现象，保留起始锚点 + 局部滑窗即可免训练稳定无限流式生成。",
+        "en": "Discovers Attention Sinks—retaining initial anchor tokens plus a rolling window stabilizes infinite streaming."
+      },
+      "detail": {
+        "zh": "揭示 Softmax 归一化迫使模型将多余注意力倾倒在起始 Token，丢弃它们会导致困惑度崩塌；至今仍是流式/混合头设计的基础原语。",
+        "en": "Explains why dropping initial tokens collapses perplexity and provides a simple training-free primitive reused across modern hybrid-head methods."
+      }
+    },
+    {
+      "id": "2306-14048",
+      "year": "2023.12",
+      "venue": "NeurIPS '23",
+      "track": "eviction",
+      "name": "H2O (Heavy-Hitter Oracle)",
+      "ref": "2306.14048",
+      "url": "https://arxiv.org/abs/2306.14048",
+      "takeaway": {
+        "zh": "确立注意力幂律分布直觉，动态保留少数高累积权重“Heavy Hitters”与近期 Token。",
+        "en": "Dynamic KV eviction retaining high-cumulative-attention 'Heavy Hitters' alongside recent tokens."
+      },
+      "detail": {
+        "zh": "将 KV 淘汰建模为次模优化问题，用累积注意力分值识别核心历史 Token，开启后续一系列稀疏淘汰算法研究。",
+        "en": "Frames cache eviction via dynamic cumulative attention tracking, launching the wave of dynamic KV eviction research."
+      }
+    },
+    {
+      "id": "2309-06180",
+      "year": "2023.10",
+      "venue": "SOSP '23",
+      "track": "serving",
+      "name": "vLLM / PagedAttention",
+      "ref": "2309.06180",
+      "url": "https://arxiv.org/abs/2309.06180",
+      "takeaway": {
+        "zh": "把操作系统虚拟内存分页引入大模型推理，将 KV 显存碎片率降至近零，奠定现代推理引擎基石。",
+        "en": "Brings OS virtual-memory paging to LLM serving, cutting KV fragmentation to near-zero and enabling flexible sharing."
+      },
+      "detail": {
+        "zh": "通过逻辑块到非连续物理块的 Block Table 映射彻底告别按最大长度预分配显存的浪费，大幅提升批处理并发度。",
+        "en": "Maps logical KV tokens to non-contiguous physical blocks via a block table, eliminating 20%–60% pre-allocation memory waste."
+      }
+    }
+  ]
+}
