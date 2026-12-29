@@ -61,6 +61,11 @@
         "Eep—stop poking my fin, I'm not a fat whale!",
         "Hey! Keep patting and I'll evict your KV blocks!"
       ],
+      mascotDropped: [
+        "Whoa—gentle landing, please!",
+        "Okay, I'll stay right here.",
+        "Eep, a little dizzy… put me down gently next time!"
+      ],
       mascotHopLines: [
         "No token burn—100% local static guide.",
         "Daily briefings sync at 02:00 UTC.",
@@ -143,6 +148,11 @@
       mascotOverpat: [
         "呜——别戳鱼鳍啦，我才不是大肥鱼！",
         "再连续摸下去，就要把你的 KV 块全部驱逐咯！"
+      ],
+      mascotDropped: [
+        "呜哇，轻点放呀！",
+        "好哒，我就乖乖蹲这儿～",
+        "有点晕乎乎的，下次温柔点拎嘛！"
       ],
       mascotHopLines: [
         "不用担心额度，我是零成本纯本地版～",
@@ -523,9 +533,18 @@
     idle: "./assets/mascot-idle.png",
     happy: "./assets/mascot-happy.png",
     reading: "./assets/mascot-reading.png",
-    sleepy: "./assets/mascot-sleepy.png"
+    sleepy: "./assets/mascot-sleepy.png",
+    lifted: "./assets/mascot-lifted.png"
   };
   const SEARCH_PICKS = ["Mooncake", "LMCache", "KTransformers", "Strata", "Dynamo"];
+  let savedPos = null;
+  try {
+    const raw = readStorage("kvai_mascot_pos");
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (typeof parsed?.left === "number" && typeof parsed?.top === "number") savedPos = parsed;
+    }
+  } catch (e) {}
   const mascotState = {
     open: false,
     hidden: readStorage("kvai_mascot_hidden") === "1",
@@ -534,9 +553,13 @@
     hopIdx: 0,
     patTimes: [],
     overpatIdx: 0,
+    dropIdx: 0,
     inPapers: false,
     seenFooter: false,
     dozing: false,
+    dragging: false,
+    suppressClick: false,
+    pos: savedPos,
     idleTimer: null,
     revertTimer: null,
     sayText: ""
@@ -573,9 +596,35 @@
 
   function animateMascot(cls) {
     const btn = $("mascotBtn");
-    btn.classList.remove("hop", "shake", "stretch");
+    btn.classList.remove("hop", "land", "shake", "stretch");
     void btn.offsetWidth;
     btn.classList.add(cls);
+  }
+
+  function applyMascotPos(left, top) {
+    const root = $("mascot");
+    const btn = $("mascotBtn");
+    const bw = btn.offsetWidth || 136;
+    const bh = btn.offsetHeight || 136;
+    const pad = 10;
+    const maxL = Math.max(pad, window.innerWidth - bw - pad);
+    const maxT = Math.max(pad, window.innerHeight - bh - pad);
+    const cl = Math.min(maxL, Math.max(pad, Math.round(left)));
+    const ct = Math.min(maxT, Math.max(pad, Math.round(top)));
+    mascotState.pos = { left: cl, top: ct };
+    root.style.right = "auto";
+    root.style.bottom = "auto";
+    root.style.left = `${cl}px`;
+    root.style.top = `${ct}px`;
+    updateBubbleAnchor();
+  }
+
+  function updateBubbleAnchor() {
+    const root = $("mascot");
+    const r = $("mascotBtn").getBoundingClientRect();
+    const cx = r.left + r.width / 2;
+    root.classList.toggle("is-left", cx < window.innerWidth / 2);
+    root.classList.toggle("is-below", r.top < 220);
   }
 
   function resetIdleTimer() {
@@ -630,10 +679,16 @@
       mascotState.sayText = timeGreeting();
     }
     $("mascotSay").textContent = mascotState.sayText;
+    if (mascotState.pos && !mascotState.hidden) {
+      applyMascotPos(mascotState.pos.left, mascotState.pos.top);
+    } else {
+      updateBubbleAnchor();
+    }
     setMascotPose(defaultMascotPose(), 0);
   }
 
   function mascotSay(text, pose, revertMs) {
+    updateBubbleAnchor();
     mascotState.sayText = text;
     mascotState.open = true;
     $("mascotSay").textContent = text;
@@ -642,7 +697,100 @@
     if (pose) setMascotPose(pose, revertMs || 0);
   }
 
+  // Dragging with collar-lifted pose & spring pendulum sway
+  let dragStart = null;
+  let lastX = 0;
+  let sway = 0;
+  let swayRaf = 0;
+
+  function settleSway() {
+    if (!mascotState.dragging) {
+      sway = 0;
+      $("mascotBtn").style.setProperty("--sway", "0deg");
+      swayRaf = 0;
+      return;
+    }
+    sway *= 0.84;
+    $("mascotBtn").style.setProperty("--sway", `${sway.toFixed(1)}deg`);
+    swayRaf = requestAnimationFrame(settleSway);
+  }
+
+  $("mascotBtn").addEventListener("pointerdown", (e) => {
+    if (e.button !== 0 && e.pointerType === "mouse") return;
+    const btnRect = $("mascotBtn").getBoundingClientRect();
+    dragStart = {
+      pointerId: e.pointerId,
+      sx: e.clientX,
+      sy: e.clientY,
+      ox: e.clientX - btnRect.left,
+      oy: e.clientY - btnRect.top,
+      moved: false
+    };
+    lastX = e.clientX;
+    $("mascotBtn").setPointerCapture(e.pointerId);
+  });
+
+  $("mascotBtn").addEventListener("pointermove", (e) => {
+    if (!dragStart || e.pointerId !== dragStart.pointerId) return;
+    const dist = Math.hypot(e.clientX - dragStart.sx, e.clientY - dragStart.sy);
+    if (!dragStart.moved && dist >= 6) {
+      dragStart.moved = true;
+      mascotState.dragging = true;
+      mascotState.dozing = false;
+      mascotState.open = false;
+      $("mascotBubble").hidden = true;
+      $("mascotBtn").setAttribute("aria-expanded", "false");
+      $("mascot").classList.add("is-dragging");
+      setMascotPose("lifted", 0);
+      spawnMascotFx("!");
+      if (!swayRaf) swayRaf = requestAnimationFrame(settleSway);
+    }
+    if (!dragStart.moved) return;
+    const vx = e.clientX - lastX;
+    lastX = e.clientX;
+    sway = Math.max(-22, Math.min(22, sway - vx * 0.9));
+    $("mascotBtn").style.setProperty("--sway", `${sway.toFixed(1)}deg`);
+    applyMascotPos(e.clientX - dragStart.ox, e.clientY - dragStart.oy);
+  });
+
+  function finishDrag(e) {
+    if (!dragStart || (e && e.pointerId !== dragStart.pointerId)) return;
+    const wasMoved = dragStart.moved;
+    const pid = dragStart.pointerId;
+    dragStart = null;
+    try { $("mascotBtn").releasePointerCapture(pid); } catch (err) {}
+    if (!wasMoved) return;
+
+    mascotState.dragging = false;
+    mascotState.suppressClick = true;
+    $("mascot").classList.remove("is-dragging");
+    $("mascotBtn").style.setProperty("--sway", "0deg");
+    if (mascotState.pos) writeStorage("kvai_mascot_pos", JSON.stringify(mascotState.pos));
+    animateMascot("land");
+    spawnMascotFx("~");
+    const lines = I18N[state.lang].mascotDropped;
+    const line = lines[mascotState.dropIdx % lines.length];
+    mascotState.dropIdx += 1;
+    mascotSay(line, "happy", 1800);
+    resetIdleTimer();
+  }
+
+  $("mascotBtn").addEventListener("pointerup", finishDrag);
+  $("mascotBtn").addEventListener("pointercancel", finishDrag);
+
+  window.addEventListener("resize", () => {
+    if (mascotState.pos && !mascotState.hidden) {
+      applyMascotPos(mascotState.pos.left, mascotState.pos.top);
+    } else {
+      updateBubbleAnchor();
+    }
+  });
+
   $("mascotBtn").addEventListener("click", () => {
+    if (mascotState.suppressClick) {
+      mascotState.suppressClick = false;
+      return;
+    }
     const dict = I18N[state.lang];
     const now = Date.now();
     mascotState.dozing = false;

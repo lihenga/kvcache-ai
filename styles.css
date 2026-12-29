@@ -889,18 +889,24 @@ button { font-family: inherit; cursor: pointer; }
 /* ============ MASCOT COMPANION ============ */
 .mascot {
   position: fixed;
-  right: 22px;
-  bottom: 16px;
+  right: 26px;
+  bottom: 20px;
   z-index: 60;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: 8px;
   pointer-events: none;
+  user-select: none;
 }
+.mascot.is-left { align-items: flex-start; }
+.mascot.is-below { flex-direction: column-reverse; }
 .mascot > * { pointer-events: auto; }
 
 .mascot-bubble {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
   width: 256px;
   padding: 13px 14px 12px;
   border: 1px solid var(--rule-strong);
@@ -910,9 +916,21 @@ button { font-family: inherit; cursor: pointer; }
   -webkit-backdrop-filter: blur(10px);
   color: var(--ink);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
-  position: relative;
   transform-origin: bottom right;
   animation: bubble-in 0.18s ease-out;
+}
+.mascot.is-left .mascot-bubble {
+  right: auto;
+  left: 0;
+  transform-origin: bottom left;
+}
+.mascot.is-below .mascot-bubble {
+  bottom: auto;
+  top: calc(100% + 10px);
+  transform-origin: top right;
+}
+.mascot.is-left.is-below .mascot-bubble {
+  transform-origin: top left;
 }
 html[data-theme="dark"] .mascot-bubble {
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
@@ -920,7 +938,7 @@ html[data-theme="dark"] .mascot-bubble {
 .mascot-bubble::after {
   content: "";
   position: absolute;
-  right: 34px;
+  right: 52px;
   bottom: -6px;
   width: 10px;
   height: 10px;
@@ -928,6 +946,15 @@ html[data-theme="dark"] .mascot-bubble {
   border-right: 1px solid var(--rule-strong);
   border-bottom: 1px solid var(--rule-strong);
   transform: rotate(45deg);
+}
+.mascot.is-left .mascot-bubble::after { right: auto; left: 52px; }
+.mascot.is-below .mascot-bubble::after {
+  bottom: auto;
+  top: -6px;
+  border-right: 0;
+  border-bottom: 0;
+  border-left: 1px solid var(--rule-strong);
+  border-top: 1px solid var(--rule-strong);
 }
 @keyframes bubble-in {
   from { opacity: 0; transform: translateY(6px) scale(0.96); }
@@ -971,39 +998,62 @@ html[data-theme="dark"] .mascot-bubble {
   justify-content: center;
 }
 .mascot-btn {
-  width: 96px;
-  height: 96px;
+  width: 136px;
+  height: 136px;
   padding: 0;
   border: 0;
   background: transparent;
   display: grid;
   place-items: end center;
-  border-radius: 12px;
+  border-radius: 14px;
+  cursor: grab;
+  touch-action: none;
 }
+.mascot.is-dragging .mascot-btn { cursor: grabbing; }
 .mascot-btn img {
-  width: 96px;
-  height: 96px;
+  width: 136px;
+  height: 136px;
   object-fit: contain;
   user-select: none;
   -webkit-user-drag: none;
   pointer-events: none;
   transform-origin: bottom center;
   animation: mascot-float 3.8s ease-in-out infinite;
-  transition: transform 0.2s ease, filter 0.2s ease;
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.1));
+  transition: filter 0.2s ease;
+  filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.12));
 }
 html[data-theme="dark"] .mascot-btn img {
-  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.48));
+  filter: drop-shadow(0 7px 16px rgba(0, 0, 0, 0.5));
 }
 .mascot-btn:hover img { animation: mascot-wiggle 0.9s ease-in-out infinite; }
+.mascot.is-dragging .mascot-btn img,
+.mascot.is-dragging .mascot-btn:hover img {
+  animation: none;
+  transform-origin: 50% 8%;
+  transform: rotate(var(--sway, 0deg)) scale(1.03);
+  transition: transform 0.08s ease-out, filter 0.15s ease;
+  filter: drop-shadow(0 18px 20px rgba(0, 0, 0, 0.22));
+}
+html[data-theme="dark"] .mascot.is-dragging .mascot-btn img {
+  filter: drop-shadow(0 20px 24px rgba(0, 0, 0, 0.6));
+}
 .mascot-btn.hop img {
   animation: mascot-hop 0.45s cubic-bezier(0.28, 0.84, 0.42, 1);
+}
+.mascot-btn.land img {
+  animation: mascot-land 0.42s cubic-bezier(0.25, 0.9, 0.3, 1);
 }
 .mascot-btn.shake img {
   animation: mascot-shake 0.48s ease-in-out;
 }
 .mascot-btn.stretch img {
   animation: mascot-stretch 0.65s ease;
+}
+@keyframes mascot-land {
+  0% { transform: translateY(-6px) scale(0.96, 1.05); }
+  45% { transform: translateY(0) scale(1.08, 0.92); }
+  75% { transform: translateY(-3px) scale(0.98, 1.02); }
+  100% { transform: translateY(0) scale(1, 1); }
 }
 @keyframes mascot-float {
   0%, 100% { transform: translateY(0); }
@@ -1122,11 +1172,19 @@ html[data-theme="dark"] .mascot-btn img {
   display: none;
 }
 
+@media (max-width: 1100px) {
+  .mascot { right: 18px; bottom: 16px; }
+  .mascot-btn, .mascot-btn img { width: 116px; height: 116px; }
+  .mascot-bubble::after { right: 44px; }
+  .mascot.is-left .mascot-bubble::after { left: 44px; right: auto; }
+}
+
 @media (max-width: 700px) {
   .mascot { right: 10px; bottom: 10px; }
-  .mascot-btn, .mascot-btn img { width: 64px; height: 64px; }
+  .mascot-btn, .mascot-btn img { width: 78px; height: 78px; }
   .mascot-bubble { width: 226px; }
-  .mascot-bubble::after { right: 20px; }
+  .mascot-bubble::after { right: 26px; }
+  .mascot.is-left .mascot-bubble::after { left: 26px; right: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1136,6 +1194,7 @@ html[data-theme="dark"] .mascot-btn img {
   .mascot-btn img,
   .mascot-btn:hover img,
   .mascot-btn.hop img,
+  .mascot-btn.land img,
   .mascot-btn.shake img,
   .mascot-btn.stretch img,
   .mascot-fx,
