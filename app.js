@@ -697,7 +697,9 @@
     if (pose) setMascotPose(pose, revertMs || 0);
   }
 
-  // Dragging with collar-lifted pose & spring pendulum sway
+  // Dragging with exact waist-lift anchor (cursor pins right at her apron waistband: 44.8%, 61.4%)
+  const WAIST_X = 0.448;
+  const WAIST_Y = 0.614;
   let dragStart = null;
   let lastX = 0;
   let sway = 0;
@@ -717,17 +719,17 @@
 
   $("mascotBtn").addEventListener("pointerdown", (e) => {
     if (e.button !== 0 && e.pointerType === "mouse") return;
-    const btnRect = $("mascotBtn").getBoundingClientRect();
+    const btn = $("mascotBtn");
     dragStart = {
       pointerId: e.pointerId,
       sx: e.clientX,
       sy: e.clientY,
-      ox: e.clientX - btnRect.left,
-      oy: e.clientY - btnRect.top,
+      ox: (btn.offsetWidth || 136) * WAIST_X,
+      oy: (btn.offsetHeight || 136) * WAIST_Y,
       moved: false
     };
     lastX = e.clientX;
-    $("mascotBtn").setPointerCapture(e.pointerId);
+    btn.setPointerCapture(e.pointerId);
   });
 
   $("mascotBtn").addEventListener("pointermove", (e) => {

@@ -1029,7 +1029,7 @@ html[data-theme="dark"] .mascot-btn img {
 .mascot.is-dragging .mascot-btn img,
 .mascot.is-dragging .mascot-btn:hover img {
   animation: none;
-  transform-origin: 50% 8%;
+  transform-origin: 44.8% 61.4%;
   transform: rotate(var(--sway, 0deg)) scale(1.03);
   transition: transform 0.08s ease-out, filter 0.15s ease;
   filter: drop-shadow(0 18px 20px rgba(0, 0, 0, 0.22));
