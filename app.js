@@ -10,11 +10,10 @@
       navStack: "Stack",
       navPapers: "Papers",
       heroTitle: "KV-Cache systems, distilled.",
-      heroLead: "Research notes tracking disaggregated serving, tiered KV offloading, sparse attention, durable indexing, and agentic stability—high signal, zero hype.",
+      heroLead: "Notes on memory, routing, and throughput in LLM serving.",
       curatedPrefix: "Curated by",
       curatorName: "Zhang Hengyuan",
       dispatchTitle: "Frontier Dispatch",
-      dispatchSub: "Curated milestones with verified primary links and brief engineering notes.",
       searchPlaceholder: "Filter dispatches...",
       searchAria: "Filter dispatches",
       clearSearchAria: "Clear search",
@@ -28,13 +27,10 @@
       autoFeedUpdated: (dateStr, count) => `${count} unreviewed · synced ${dateStr}`,
       autoFeedNote: "Automatically fetched weekly from arXiv (cs.DC / cs.LG / cs.CL / cs.AI). Unreviewed automated signals—separate from curated dispatch above.",
       reposTitle: "Open-Source Radar",
-      reposSub: "Core repositories across disaggregation, middleware, engines, routing, and kernels.",
       stackTitle: "Five-Layer Systems Stack",
-      stackSub: "One coordinate system mapping bottlenecks, open-source code, and essential papers.",
       stackReposLabel: "Open-Source Projects",
       stackPapersLabel: "Essential Papers",
       papersTitle: "Paper Archive",
-      papersSub: "Verified 2023–2026 taxonomy across OSDI, SOSP, FAST, EuroSys, SIGCOMM, ICML, NeurIPS, ICLR, and ACL.",
       paperCount: (n) => `${n} papers`,
       expandLabel: "Notes +",
       collapseLabel: "Hide −",
@@ -69,11 +65,10 @@
       navStack: "系统栈",
       navPapers: "论文档案",
       heroTitle: "KV-Cache 系统前沿札记",
-      heroLead: "追踪 PD 分离、多级 KV 卸载、稀疏注意力、持久化索引与 Agentic 稳定性——只留高信号与可核验链接。",
+      heroLead: "关于大模型推理显存、路由与吞吐的持续笔记。",
       curatedPrefix: "策展人",
       curatorName: "张恒远",
       dispatchTitle: "前沿动态",
-      dispatchSub: "按时间倒序记录关键里程碑，附带可核验原链与简短工程评注。",
       searchPlaceholder: "搜索动态…",
       searchAria: "搜索前沿动态",
       clearSearchAria: "清空搜索",
@@ -87,13 +82,10 @@
       autoFeedUpdated: (dateStr, count) => `${count} 篇未人工筛选 · 同步于 ${dateStr}`,
       autoFeedNote: "每周由 GitHub Actions 自动从 arXiv（cs.DC / cs.LG / cs.CL / cs.AI）抓取，尚未经人工审阅，与上方精选动态分开展示。",
       reposTitle: "开源仓库雷达",
-      reposSub: "覆盖 PD 分离、缓存中间件、推理引擎、集群路由与底层算子。",
       stackTitle: "五层系统栈",
-      stackSub: "用同一套坐标系串联瓶颈、开源实现与代表论文。",
       stackReposLabel: "代表开源项目",
       stackPapersLabel: "必读论文",
       papersTitle: "论文档案",
-      papersSub: "2023–2026 已核验技术谱系，涵盖 OSDI / SOSP / FAST / EuroSys / SIGCOMM / ICML / NeurIPS / ICLR / ACL。",
       paperCount: (n) => `${n} 篇`,
       expandLabel: "展开 +",
       collapseLabel: "收起 −",
@@ -379,40 +371,44 @@
       </button>
     `).join("");
 
-    const cur = layers[state.activeLayer];
-    const linkedRepos = (cur.repoIds || []).map((id) => repoMap.get(id)).filter(Boolean);
-    const linkedPapers = (cur.paperRefs || []).map((ref) => paperMap.get(ref)).filter(Boolean);
-
     $("stackPanel").setAttribute("aria-labelledby", `stack-tab-${state.activeLayer}`);
-    $("stackPanel").innerHTML = `
-      <div class="stack-panel-eyebrow mono">${esc(cur.code)} · ${esc(cur.sub[state.lang])}</div>
-      <h3>${esc(cur.name[state.lang])}</h3>
-      <p>${esc(cur.desc[state.lang])}</p>
-      <div class="stack-cols">
-        <div class="stack-col">
-          <h4>${esc(dict.stackReposLabel)}</h4>
-          <div class="stack-links">
-            ${linkedRepos.map((r) => `
-              <a class="stack-link" href="${safeUrl(r.githubUrl)}" target="_blank" rel="noopener noreferrer">
-                <span>${esc(r.name)}</span>
-                <span class="mono">${esc(r.slug.split("/")[0])} ↗</span>
-              </a>
-            `).join("")}
+    $("stackPanel").innerHTML = layers.map((l, idx) => {
+      const active = state.activeLayer === idx;
+      const linkedRepos = (l.repoIds || []).map((id) => repoMap.get(id)).filter(Boolean);
+      const linkedPapers = (l.paperRefs || []).map((ref) => paperMap.get(ref)).filter(Boolean);
+      const tabAttr = active ? "" : ' tabindex="-1"';
+      return `
+        <div class="stack-pane ${active ? "active" : ""}"${active ? "" : ' aria-hidden="true"'}>
+          <div class="stack-panel-eyebrow mono">${esc(l.code)} · ${esc(l.sub[state.lang])}</div>
+          <h3>${esc(l.name[state.lang])}</h3>
+          <p>${esc(l.desc[state.lang])}</p>
+          <div class="stack-cols">
+            <div class="stack-col">
+              <h4>${esc(dict.stackReposLabel)}</h4>
+              <div class="stack-links">
+                ${linkedRepos.map((r) => `
+                  <a class="stack-link" href="${safeUrl(r.githubUrl)}" target="_blank" rel="noopener noreferrer"${tabAttr}>
+                    <span>${esc(r.name)}</span>
+                    <span class="mono">${esc(r.slug.split("/")[0])} ↗</span>
+                  </a>
+                `).join("")}
+              </div>
+            </div>
+            <div class="stack-col">
+              <h4>${esc(dict.stackPapersLabel)}</h4>
+              <div class="stack-links">
+                ${linkedPapers.map((p) => `
+                  <a class="stack-link" href="${safeUrl(p.url)}" target="_blank" rel="noopener noreferrer"${tabAttr}>
+                    <span>${esc(p.name)}</span>
+                    <span class="mono">${esc(p.venue)} ↗</span>
+                  </a>
+                `).join("")}
+              </div>
+            </div>
           </div>
         </div>
-        <div class="stack-col">
-          <h4>${esc(dict.stackPapersLabel)}</h4>
-          <div class="stack-links">
-            ${linkedPapers.map((p) => `
-              <a class="stack-link" href="${safeUrl(p.url)}" target="_blank" rel="noopener noreferrer">
-                <span>${esc(p.name)}</span>
-                <span class="mono">${esc(p.venue)} ↗</span>
-              </a>
-            `).join("")}
-          </div>
-        </div>
-      </div>
-    `;
+      `;
+    }).join("");
   }
 
   function renderPaperTabs() {

@@ -223,7 +223,7 @@ button { font-family: inherit; cursor: pointer; }
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px 24px;
-  margin-bottom: 30px;
+  margin-bottom: 26px;
 }
 .section-head > div {
   display: flex;
@@ -241,11 +241,6 @@ button { font-family: inherit; cursor: pointer; }
   font-weight: 650;
   letter-spacing: -0.025em;
   line-height: 1.25;
-}
-.section-sub {
-  margin: 0;
-  font-size: 14px;
-  color: var(--muted);
 }
 
 /* ============ TOOLBAR & UNDERLINE TABS ============ */
@@ -665,7 +660,18 @@ button { font-family: inherit; cursor: pointer; }
 .stack-btn.active .stack-code { color: var(--accent); }
 
 .stack-panel {
+  display: grid;
   padding-top: 2px;
+}
+.stack-pane {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+}
+.stack-pane:not(.active) {
+  visibility: hidden;
+  pointer-events: none;
 }
 .stack-panel-eyebrow {
   font-size: 11.5px;
@@ -673,13 +679,13 @@ button { font-family: inherit; cursor: pointer; }
   font-weight: 600;
   margin-bottom: 6px;
 }
-.stack-panel h3 {
+.stack-pane h3 {
   margin: 0 0 10px;
   font-size: 20px;
   font-weight: 650;
   letter-spacing: -0.02em;
 }
-.stack-panel > p {
+.stack-pane > p {
   margin: 0 0 24px;
   font-size: 14.5px;
   line-height: 1.7;
@@ -854,6 +860,7 @@ button { font-family: inherit; cursor: pointer; }
   .eco-row { grid-template-columns: 1fr; gap: 6px; }
   .eco-row-meta { flex-direction: row; align-items: center; gap: 14px; text-align: left; }
   .stack-grid { grid-template-columns: 1fr; gap: 24px; }
+  .stack-pane:not(.active) { display: none; }
   .paper-head { grid-template-columns: 92px minmax(0, 1fr) 74px; }
   .paper-takeaway { grid-column: 1 / -1; }
   .paper-drawer { padding-left: 0; }
