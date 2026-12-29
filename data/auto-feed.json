@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-29T02:53:33Z",
+  "updatedAt": "2026-12-29T02:59:23Z",
   "repos": {
     "kvcache-ai/Mooncake": {
       "slug": "kvcache-ai/Mooncake",
       "stars": 7383,
-      "pushedAt": "2026-12-29T02:23:17Z",
+      "pushedAt": "2026-12-29T02:54:17Z",
       "latestRelease": {
         "tag": "v0.3.14",
         "name": "v0.3.14",
@@ -37,7 +37,7 @@
     "vllm-project/vllm": {
       "slug": "vllm-project/vllm",
       "stars": 99787,
-      "pushedAt": "2026-12-29T02:32:33Z",
+      "pushedAt": "2026-12-29T02:57:43Z",
       "latestRelease": {
         "tag": "v0.36.0",
         "name": "v0.36.0",
@@ -47,7 +47,7 @@
     },
     "sgl-project/sglang": {
       "slug": "sgl-project/sglang",
-      "stars": 40279,
+      "stars": 40280,
       "pushedAt": "2026-12-29T02:47:50Z",
       "latestRelease": {
         "tag": "v1.0.1",
@@ -92,7 +92,7 @@
     "NVIDIA/TensorRT-LLM": {
       "slug": "NVIDIA/TensorRT-LLM",
       "stars": 15415,
-      "pushedAt": "2026-12-29T02:52:27Z",
+      "pushedAt": "2026-12-29T02:54:28Z",
       "latestRelease": {
         "tag": "v1.3.0",
         "name": "v1.3.0",
