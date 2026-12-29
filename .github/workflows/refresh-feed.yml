@@ -65,6 +65,8 @@ jobs:
           cp index.html styles.css app.js 404.html _headers robots.txt sitemap.xml rss.xml og-image.png _site/
           cp data/content.json data/auto-feed.json _site/data/
           cp assets/*.png _site/assets/
+          VER=$(git rev-parse --short HEAD)
+          python3 -c "import re,pathlib; v='${VER}'; [p.write_text(re.sub(r'(styles\.css|app\.js)(\?v=[A-Za-z0-9_-]+)?', r'\1?v='+v, p.read_text('utf-8')),'utf-8') for p in [pathlib.Path('_site/index.html'), pathlib.Path('_site/404.html')]]"
 
       - name: Deploy to Cloudflare Pages
         env:
