@@ -3,8 +3,8 @@
     "siteName": "KVCACHE.AI",
     "siteUrl": "https://kvcache-ai.com",
     "edition": {
-      "zh": "2026 年 12 月",
-      "en": "December 2026"
+      "en": "December 2026",
+      "zh": "2026 年 12 月"
     },
     "curator": {
       "name": {
@@ -22,6 +22,87 @@
     }
   },
   "wire": [
+    {
+      "id": "auto-arxiv-2612-41918",
+      "date": "2026.12",
+      "category": "paper",
+      "badge": "arXiv:2612.41918",
+      "source": "auto",
+      "title": {
+        "en": "Who Moved My Decode Memory? Recovering Lost KV Cache in Disaggregated LLM Serving",
+        "zh": "Who Moved My Decode Memory？在分离式 LLM 服务中回收丢失的 KV Cache"
+      },
+      "summary": {
+        "en": "The paper examines how decode-side KV capacity is wasted during prefill-to-decode handoff in disaggregated serving. It identifies head-of-line blocking from FIFO admission when the queue head exceeds available memory, plus decode blocks eagerly reserved during prefill and transfer without yet generating tokens.",
+        "zh": "该文分析分离式服务在 prefill 到 decode 交接阶段浪费 decode 侧 KV 容量的两类窗口。其一是队首请求需求超过可用显存时，FIFO 准入会阻塞后续请求并留下空闲块；其二是过早预留的 decode 块在 prefill 与 KV 传输期间占位却不产生 token。"
+      },
+      "curatorNote": {
+        "en": "The bottleneck is allocator policy as much as HBM capacity: FIFO admission and eager reservation strand free decode blocks during handoff.",
+        "zh": "瓶颈不仅在 HBM 容量，也在分配策略：FIFO 准入与过早预留会让空闲 decode 块在交接期被搁置。"
+      },
+      "tags": [
+        "PD-disaggregation",
+        "KV-cache",
+        "decode",
+        "serving"
+      ],
+      "url": "https://arxiv.org/abs/2612.41918",
+      "sourceLabel": "arXiv ↗"
+    },
+    {
+      "id": "auto-arxiv-2612-41967",
+      "date": "2026.12",
+      "category": "paper",
+      "badge": "arXiv:2612.41967",
+      "source": "auto",
+      "title": {
+        "en": "ReFrame: Elastic Expert-KV Memory Sharing for Mixture-of-Experts Serving",
+        "zh": "ReFrame：面向 MoE 服务的弹性 Expert-KV 内存共享"
+      },
+      "summary": {
+        "en": "ReFrame targets MoE serving where expert weights and KV cache share limited GPU memory under a static partition. Because only a subset of resident experts is active per token, unused expert capacity can sit idle while KV demand stalls requests; the work proposes elastic sharing between the two pools.",
+        "zh": "ReFrame 针对 MoE 服务中专家权重与 KV Cache 在静态分区下争用有限 GPU 显存的问题。由于每个 token 只激活部分常驻专家，闲置的专家容量无法被 KV 需求利用，导致请求等待；该工作提出两者间的弹性共享。"
+      },
+      "curatorNote": {
+        "en": "Static expert/KV partitioning is a capacity-allocation mismatch under spiky routing; the runtime should trade expert residency against KV capacity instead of fixing the split.",
+        "zh": "在路由负载波动下，静态 Expert/KV 分区是容量配置错配；运行时应在专家常驻量与 KV 容量之间动态置换，而非固定切分。"
+      },
+      "tags": [
+        "MoE",
+        "KV-cache",
+        "memory-sharing",
+        "serving"
+      ],
+      "url": "https://arxiv.org/abs/2612.41967",
+      "sourceLabel": "arXiv ↗"
+    },
+    {
+      "id": "auto-dynamo-v1-8-0",
+      "date": "2026.12",
+      "category": "opensource",
+      "badge": "dynamo v1.8.0",
+      "source": "auto",
+      "title": {
+        "en": "Dynamo v1.8.0",
+        "zh": "Dynamo v1.8.0"
+      },
+      "summary": {
+        "en": "Dynamo v1.8.0 graduates the Sidecar from experimental status for vLLM, SGLang, and TensorRT-LLM, adds routing that favors workers holding a prefix in CPU memory, and lets Planner replay recorded traffic to retune live deployments. The release spans 746 merged PRs from 152 contributors.",
+        "zh": "Dynamo v1.8.0 将面向 vLLM、SGLang 与 TensorRT-LLM 的 Sidecar 转为正式可用，加入优先选择在 CPU 内存中持有前缀的 worker 的路由能力，并支持 Planner 回放记录流量以重新调优在线部署。该版本包含来自 152 位贡献者的 746 个已合并 PR。"
+      },
+      "curatorNote": {
+        "en": "Prefix-aware routing plus replay-based planning turns KV locality into a deployment-level scheduling input; validate CPU-prefix hit rates and replay fidelity before trusting the planner.",
+        "zh": "前缀感知路由与基于回放的规划把 KV 局部性提升为部署级调度输入；落地前应验证 CPU 前缀命中率与回放保真度。"
+      },
+      "tags": [
+        "opensource",
+        "distributed-inference",
+        "prefix-cache",
+        "serving"
+      ],
+      "url": "https://github.com/ai-dynamo/dynamo/releases/tag/v1.8.0",
+      "sourceLabel": "Release ↗"
+    },
     {
       "id": "rampmeter",
       "date": "2026.12",
@@ -541,6 +622,24 @@
     }
   ],
   "papers": [
+    {
+      "id": "2612-41702",
+      "year": "2026.12",
+      "venue": "arXiv '26",
+      "track": "offload",
+      "name": "Beyond-PCIe",
+      "ref": "2612.41702",
+      "url": "https://arxiv.org/abs/2612.41702",
+      "source": "auto",
+      "takeaway": {
+        "en": "A KV capacity tier is only useful if its ingress bandwidth scales with it; attaching the pool to the scale-up fabric can bypass the shared PCIe path that throttles prefix reloads and sparse-decode retrieval.",
+        "zh": "KV 容量层只有在入口带宽同步扩展时才有价值；将内存池接入 scale-up fabric 可绕开限制前缀重载与稀疏 decode 取数的共享 PCIe 路径。"
+      },
+      "detail": {
+        "en": "The paper frames KV offload gains as data-path-bound: concurrent prefix reloads contend on the host path, and an HBM hot buffer reduces retrieval traffic only by sacrificing freed capacity. It targets a KV memory pool attached to the scale-up fabric rather than behind the same fixed-bandwidth path.",
+        "zh": "该文将 KV offload 的收益归因于数据通路带宽：并发前缀重载会争用主机路径，而 HBM 热缓冲只能以牺牲已释放容量为代价降低取数流量。文章提出把 KV 内存池接到 scale-up fabric 上，以获得更宽且独立的入口，而不是继续挂在同一固定带宽路径之后。"
+      }
+    },
     {
       "id": "2612-38927",
       "year": "2026.12",

@@ -24,8 +24,8 @@
       autoFeedTitle: "Recent arXiv signals",
       autoFeedShow: "Show",
       autoFeedHide: "Hide",
-      autoFeedUpdated: (dateStr, count) => `${count} unreviewed · synced ${dateStr}`,
-      autoFeedNote: "Automatically fetched weekly from arXiv (cs.DC / cs.LG / cs.CL / cs.AI). Unreviewed automated signals—separate from curated dispatch above.",
+      autoFeedUpdated: (dateStr, count) => `${count} signals · synced ${dateStr}`,
+      autoFeedNote: "Automatically fetched daily from arXiv (cs.DC / cs.LG / cs.CL / cs.AI). Unreviewed automated signals.",
       reposTitle: "Open-Source Radar",
       stackTitle: "Five-Layer Systems Stack",
       stackReposLabel: "Open-Source Projects",
@@ -79,8 +79,8 @@
       autoFeedTitle: "arXiv 最新自动信号",
       autoFeedShow: "展开",
       autoFeedHide: "收起",
-      autoFeedUpdated: (dateStr, count) => `${count} 篇未人工筛选 · 同步于 ${dateStr}`,
-      autoFeedNote: "每周由 GitHub Actions 自动从 arXiv（cs.DC / cs.LG / cs.CL / cs.AI）抓取，尚未经人工审阅，与上方精选动态分开展示。",
+      autoFeedUpdated: (dateStr, count) => `${count} 条 · 同步于 ${dateStr}`,
+      autoFeedNote: "每日由 GitHub Actions 自动从 arXiv（cs.DC / cs.LG / cs.CL / cs.AI）抓取，未人工筛选。",
       reposTitle: "开源仓库雷达",
       stackTitle: "五层系统栈",
       stackReposLabel: "代表开源项目",
@@ -220,7 +220,10 @@
       if (typeof dict[key] === "string") el.textContent = dict[key];
     });
 
-    if (state.content?.meta?.edition) {
+    if (state.autoFeed?.updatedAt) {
+      const prefix = state.lang === "zh" ? "更新于 " : "Updated ";
+      $("editionLine").textContent = `kvcache-ai.com · ${prefix}${shortDate(state.autoFeed.updatedAt)}`;
+    } else if (state.content?.meta?.edition) {
       $("editionLine").textContent = `kvcache-ai.com · ${state.content.meta.edition[state.lang]}`;
     }
   }
@@ -257,7 +260,7 @@
       <article class="wire-item" id="wire-${esc(w.id)}">
         <div class="wire-meta">
           <span class="wire-date mono">${esc(w.date)}</span>
-          <span class="wire-cat">${esc(dict.catLabel[w.category] || w.category)}</span>
+          <span class="wire-cat">${esc(dict.catLabel[w.category] || w.category)}${w.source === "auto" ? (state.lang === "zh" ? " · 每日简报" : " · Daily") : ""}</span>
         </div>
         <div>
           <h3 class="wire-title">
