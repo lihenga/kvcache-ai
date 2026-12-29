@@ -1,10 +1,11 @@
 {
-  "updatedAt": "2026-12-29T07:44:57Z",
+  "updatedAt": "2026-12-29T11:12:26Z",
+  "siteRepoStars": 0,
   "repos": {
     "kvcache-ai/Mooncake": {
       "slug": "kvcache-ai/Mooncake",
-      "stars": 7386,
-      "pushedAt": "2026-12-29T06:25:42Z",
+      "stars": 7388,
+      "pushedAt": "2026-12-29T11:07:47Z",
       "latestRelease": {
         "tag": "v0.3.14",
         "name": "v0.3.14",
@@ -14,8 +15,8 @@
     },
     "LMCache/LMCache": {
       "slug": "LMCache/LMCache",
-      "stars": 12712,
-      "pushedAt": "2026-12-29T07:14:15Z",
+      "stars": 12711,
+      "pushedAt": "2026-12-29T09:23:26Z",
       "latestRelease": {
         "tag": "v0.5.9",
         "name": "v0.5.9",
@@ -36,8 +37,8 @@
     },
     "vllm-project/vllm": {
       "slug": "vllm-project/vllm",
-      "stars": 99805,
-      "pushedAt": "2026-12-29T07:34:07Z",
+      "stars": 99819,
+      "pushedAt": "2026-12-29T11:09:04Z",
       "latestRelease": {
         "tag": "v0.36.0",
         "name": "v0.36.0",
@@ -47,8 +48,8 @@
     },
     "sgl-project/sglang": {
       "slug": "sgl-project/sglang",
-      "stars": 40291,
-      "pushedAt": "2026-12-29T07:42:25Z",
+      "stars": 40303,
+      "pushedAt": "2026-12-29T11:11:03Z",
       "latestRelease": {
         "tag": "v1.0.1",
         "name": "v1.0.1",
@@ -59,7 +60,7 @@
     "ai-dynamo/dynamo": {
       "slug": "ai-dynamo/dynamo",
       "stars": 8787,
-      "pushedAt": "2026-12-29T07:40:59Z",
+      "pushedAt": "2026-12-29T09:49:33Z",
       "latestRelease": {
         "tag": "v1.8.0",
         "name": "Dynamo v1.8.0",
@@ -69,7 +70,7 @@
     },
     "llm-d/llm-d": {
       "slug": "llm-d/llm-d",
-      "stars": 5559,
+      "stars": 5560,
       "pushedAt": "2026-12-29T03:30:20Z",
       "latestRelease": {
         "tag": "v1.1.0",
@@ -81,7 +82,7 @@
     "flashinfer-ai/flashinfer": {
       "slug": "flashinfer-ai/flashinfer",
       "stars": 7192,
-      "pushedAt": "2026-12-29T04:11:08Z",
+      "pushedAt": "2026-12-29T08:29:43Z",
       "latestRelease": {
         "tag": "v0.7.8",
         "name": "Release v0.7.8",
@@ -91,8 +92,8 @@
     },
     "NVIDIA/TensorRT-LLM": {
       "slug": "NVIDIA/TensorRT-LLM",
-      "stars": 15417,
-      "pushedAt": "2026-12-29T07:34:15Z",
+      "stars": 15418,
+      "pushedAt": "2026-12-29T10:45:38Z",
       "latestRelease": {
         "tag": "v1.3.0",
         "name": "v1.3.0",
@@ -102,6 +103,120 @@
     }
   },
   "arxiv": [
+    {
+      "id": "2612.45354",
+      "title": "DSparse: Long-Context KV Retrieval for Parallel Speculative Decoding",
+      "authors": [
+        "Jiakun Fan",
+        "Min Xiao",
+        "Jiahao Liu",
+        "Zhichao Liu"
+      ],
+      "publishedAt": "2026-12-28T18:48:13Z",
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "summary": "Parallel speculative drafters condition on target hidden states to propose multiple tokens in a single forward pass. As sequences grow longer, caching and attending to the full history of hidden states becomes increasingly expensive. Restricting the drafter to a local window bounds both costs but can exclude earlier passages that recur later in generation. We show that a small subset of target attention heads preferentially attends to positions whose subsequent tokens match the upcoming continuation. This signal is...",
+      "url": "https://arxiv.org/abs/2612.45354"
+    },
+    {
+      "id": "2612.45239",
+      "title": "OmniRUA: A Unified Model for Real-Time and Full-Duplex Robot-Use Agents",
+      "authors": [
+        "Yixiang Zhu",
+        "Chenxi Xu",
+        "Jiangtao Xu",
+        "Yonghan Jiang"
+      ],
+      "publishedAt": "2026-12-28T17:47:35Z",
+      "categories": [
+        "cs.RO",
+        "cs.AI"
+      ],
+      "summary": "Multimodal foundation models still operate in a stop-and-wait, half-duplex cycle, staying blind and deaf between requests. Chaining separate speech, vision, and planning models fragments shared context and compounds noisy transcription errors, whereas running every layer on every frame is too slow and grows key-value (KV) caches linearly. Unifying continuous monitoring, native speech interruption, and bounded memory inside one model causes three failures: unstable speech training from mismatched modality scales, in...",
+      "url": "https://arxiv.org/abs/2612.45239"
+    },
+    {
+      "id": "2612.45137",
+      "title": "Thrashing in the KV Cache: Load Control for Multi-Agent LLM Serving",
+      "authors": [
+        "Reza Sajjadinasab",
+        "Xiteng Yao",
+        "Martin Herbordt"
+      ],
+      "publishedAt": "2026-12-28T16:50:47Z",
+      "categories": [
+        "cs.DC",
+        "cs.OS",
+        "cs.PF"
+      ],
+      "summary": "Within a year, agentic traffic has grown from a minority to most of the tokens served on large language model (LLM) platforms. A client handles each user request by sending several calls to an LLM. Together, these calls form a multi-agent task. A planner call divides the work among parallel worker calls, and a final call combines their outputs. The serving engine, vLLM, stores each call's attention keys and values in GPU memory. These form the key-value (KV) cache. When the KV cache runs out, vLLM preempts a runnin...",
+      "url": "https://arxiv.org/abs/2612.45137"
+    },
+    {
+      "id": "2612.45125",
+      "title": "SpliceServe: Making Position-Independent KV Caching Pay Off for Concurrent Reasoning",
+      "authors": [
+        "Shuxiao Xie",
+        "Shuyang Xie",
+        "Dezhi Ran",
+        "Wei Yang"
+      ],
+      "publishedAt": "2026-12-28T16:39:53Z",
+      "categories": [
+        "cs.DC"
+      ],
+      "summary": "Retrieved documents recur across reasoning requests in changing combinations and orders, so a prefix cache misses most reuse. Under concurrent long reasoning, batching amortizes decoding but not repeated prefill, which often dominates GPU time. Position-independent caching (PIC) reuses each document's key--value (KV) cache anywhere, recomputing selected tokens to repair cross-document attention. Yet tested PIC servers target short-output latency and can stall concurrent decoding for over a second. We present Splice...",
+      "url": "https://arxiv.org/abs/2612.45125"
+    },
+    {
+      "id": "2612.45079",
+      "title": "LEND: Ultra-Long-Context Speculative Decoding Needs Only One Reader",
+      "authors": [
+        "Xiaolin Lin",
+        "Jingcun Wang",
+        "Kai-Chiang Wu",
+        "Bing Li"
+      ],
+      "publishedAt": "2026-12-28T16:05:45Z",
+      "categories": [
+        "cs.CL"
+      ],
+      "summary": "In speculative decoding, a small drafter predicts several tokens ahead, and the target model checks them in one pass. On long inputs, attending to the whole input needs long-context training and a growing KV cache, while a sliding window drops the text before it. We find that the target, which has already read the whole input, can read for the drafter with one group of its attention heads: from 4K to 1M tokens, this group attends mostly to the sentence that holds the answer while the target writes it. From this fin...",
+      "url": "https://arxiv.org/abs/2612.45079"
+    },
+    {
+      "id": "2612.44916",
+      "title": "Same Text, Different Cache: Characterizing KV Cache Interventions in LLM Agents",
+      "authors": [
+        "Arya Raeesi",
+        "Isak Olav Sjøberg",
+        "Einar Nævdal"
+      ],
+      "publishedAt": "2026-12-28T14:28:35Z",
+      "categories": [
+        "cs.OS",
+        "cs.CL",
+        "cs.DC"
+      ],
+      "summary": "The context of a large language model (LLM) agent grows with every tool response. A serving system can free memory by removing the responses the agent has acted on from the key-value (KV) cache. The cache entries of the agent's own messages stay, and they still depend on what was removed. We introduce a method that replays single LLM calls with different cache contents and measures how the agent's next action changes, and apply it to three open-weight LLMs on a coding and a search benchmark. Removing up to 81.4% of...",
+      "url": "https://arxiv.org/abs/2612.44916"
+    },
+    {
+      "id": "2612.44913",
+      "title": "KV-Kashin: Codebook-Free Two-Bit KV-Cache Compression",
+      "authors": [
+        "Talgat Daulbaev",
+        "Ivan Oseledets"
+      ],
+      "publishedAt": "2026-12-28T14:27:55Z",
+      "categories": [
+        "cs.LG"
+      ],
+      "summary": "Most two-bit KV-cache key quantizers either choose rotations under a white-noise assumption, which degrades sharply on hard two-bit retrieval, or rely on vector-quantization codebooks that add decode-time table lookups. We introduce KV-Kashin, a decode-lookup-free two-bit key quantizer that represents each key as two sign vectors plus packed scalar gains in fixed randomized-DCT bases (2.125 bits/element at head dimension d=128, extending to 3-4 bits). It combines a query-weighted sign-refinement encoder, which shar...",
+      "url": "https://arxiv.org/abs/2612.44913"
+    },
     {
       "id": "2612.44181",
       "title": "mdx-MaaS: A Scalable AI Inference Service on the Academic Cloud mdx",
@@ -118,117 +233,6 @@
       ],
       "summary": "Universities and national computing centers increasingly run their own large language model (LLM) inference services so that research data stays on premises and open, locally developed models are available to every researcher. We present mdx-MaaS, a model-as-a-service platform for open-weight models, built on mdx, a virtualized academic IaaS cloud jointly operated by universities and research institutes in Japan. mdx-MaaS runs vLLM and llama.cpp on Kubernetes with Knative scale-to-zero and a VM tier driven by the c...",
       "url": "https://arxiv.org/abs/2612.44181"
-    },
-    {
-      "id": "2612.44062",
-      "title": "Characterizing and Exploiting Dispatch Regimes in Heterogeneous On-Device LLM Inference",
-      "authors": [
-        "Seongjin Yun",
-        "Gunju Park",
-        "Seungtae Hong",
-        "Youjin Kim"
-      ],
-      "publishedAt": "2026-12-28T00:37:26Z",
-      "categories": [
-        "cs.DC",
-        "cs.AR",
-        "cs.PF"
-      ],
-      "summary": "As embedded systems such as robots and field equipment run language models on heterogeneous on-device platforms, it is difficult to decide which processors execute each request. The optimal execution path changes with request length, energy-delay preference, and operating conditions. However, the existing dispatchers select processors from input length alone or predict output length by a fixed rule. This causes the platform to use unsuitable processors or spend latency and energy on predictions that do not change t...",
-      "url": "https://arxiv.org/abs/2612.44062"
-    },
-    {
-      "id": "2612.43682",
-      "title": "You Can't Read My Mind: Non-interactive Secure Autoregressive LLM Inference",
-      "authors": [
-        "Jiahao Zhong",
-        "Xiangning Wang",
-        "Linru Zhang",
-        "Yongsen Zheng"
-      ],
-      "publishedAt": "2026-12-27T15:18:11Z",
-      "categories": [
-        "cs.CR",
-        "cs.AI"
-      ],
-      "summary": "Large Language Models (LLMs) excel at autoregressive generation but typically require server-side deployment, raising the risk of sensitive-data leakage. Fully Homomorphic Encryption (FHE) enables secure LLM inference directly over ciphertexts. However, autoregressive inference under FHE remains underexplored and faces challenges in both efficiency and generation quality. Token-by-token generation requires expensive vocabulary-wide operations, while approximate token selection over the vocabulary introduces semanti...",
-      "url": "https://arxiv.org/abs/2612.43682"
-    },
-    {
-      "id": "2612.43487",
-      "title": "Learning to Correct Attention Output for Key-Value Cache Merging",
-      "authors": [
-        "Yiping Ji",
-        "Jiahao Zhang",
-        "Anton van den Hengel",
-        "Stephen Gould"
-      ],
-      "publishedAt": "2026-12-27T12:11:07Z",
-      "categories": [
-        "cs.LG",
-        "cs.CV"
-      ],
-      "summary": "Merging multiple similar tokens of the key-value (KV) cache into a single slot reduces the memory requirements of large language models and their multimodal counterparts (MLLMs). However, a merged slot represents many tokens, and naively scoring it by its mean key and returning its mean value changes the attention output of the model. Previous work derives exact closed-form corrections of the score and the value when two tokens are merged, but these corrections degrade as more tokens are merged. Starting from these...",
-      "url": "https://arxiv.org/abs/2612.43487"
-    },
-    {
-      "id": "2612.43476",
-      "title": "The Convexity Law of Prefix Caching: The Price of Prefix-Closure, Throughput-Tail-Latency Tradeoffs, and Competitive Eviction",
-      "authors": [
-        "Yuyang Zhang"
-      ],
-      "publishedAt": "2026-12-27T11:47:36Z",
-      "categories": [
-        "cs.DC",
-        "cs.PF"
-      ],
-      "summary": "In LLM prefix caching, recomputing a missing KV block at depth d incurs prefill cost c(d) = alpha + beta*d: cumulative prefix cost F(s) = alpha*s + (beta/2)*s^2 is strictly convex in s, making missing-suffix recomputation F(L) - F(s) strictly concave in s and evicted tail length x = L - s. Governed by rho(L) = beta*L/(2*alpha), this duality raises a core question: even for an omniscient offline oracle, how much unavoidable recomputation does prefix-closure impose? First, we prove a tight Offline-Optimal Price of Pr...",
-      "url": "https://arxiv.org/abs/2612.43476"
-    },
-    {
-      "id": "2612.43473",
-      "title": "Shallow-Recompute, Deep-Offload: The Telescoping Value Law and Contiguous Split Architecture for Multi-Tier LLM Prefix Caching",
-      "authors": [
-        "Yuyang Zhang"
-      ],
-      "publishedAt": "2026-12-27T11:46:49Z",
-      "categories": [
-        "cs.DC",
-        "cs.PF"
-      ],
-      "summary": "Multi-tier KV-cache hierarchies (HBM, DRAM/RDMA, NVMe SSDs) extend prefix reuse across multi-turn LLM workloads, yet uniform offloading baselines (Blind-PC+PC) treat shallow and deep blocks identically. Under depth-linear prefill cost c(d) = alpha + beta*d, we prove two multi-tier pathologies: (i) unbounded negative utility of blind Tier-2 offloading (Theorem 1, collapsing to -49.52% and -30.78% NetLSR on Mooncake NVMe and -34.5 pp below HBM-only on chutes 604M); and (ii) failure of uncapped single-tier Landlord in...",
-      "url": "https://arxiv.org/abs/2612.43473"
-    },
-    {
-      "id": "2612.43420",
-      "title": "FloodGate: Request Reordering and Throttled Admission for Offline LLM Batch Inference",
-      "authors": [
-        "Huibing Dong",
-        "David H. C. Du"
-      ],
-      "publishedAt": "2026-12-27T10:09:21Z",
-      "categories": [
-        "cs.AI"
-      ],
-      "summary": "Offline LLM batch jobs, such as synthetic data generation, model evaluation, and distillation, submit all their requests at once and care only about throughput, yet engines such as vLLM schedule them with mechanisms built for online serving: first-come-first-served admission, latency-tuned scheduler knobs, and preemption only after the KV cache overflows. We uncover two costs of this mismatch. The admission order leaves sparse pure-decode steps whose arithmetic intensity (AI) is two orders of magnitude below the GP...",
-      "url": "https://arxiv.org/abs/2612.43420"
-    },
-    {
-      "id": "2612.43371",
-      "title": "Knock! Knock! Nobody Home: KV Pages Evicted for Good, Revealing Only Length",
-      "authors": [
-        "Shreyan Ghosh",
-        "Priyanshu Tyagi",
-        "Sparsh Mittal"
-      ],
-      "publishedAt": "2026-12-27T08:51:11Z",
-      "categories": [
-        "cs.AR",
-        "cs.CR",
-        "cs.LG"
-      ],
-      "summary": "Serving systems store the key-value (KV) cache of a large language model in fixed-size pages, and memory is reclaimed only when a whole page is empty and will never be read again. Eviction methods, however, are compared by how many tokens they keep. This paper connects the two via a single property of the eviction score. If the score of a page is computed from that page's keys alone, then a policy that decides online with a fixed capacity keeps exactly the set that a policy with full hindsight would keep. Each deci...",
-      "url": "https://arxiv.org/abs/2612.43371"
     }
   ]
 }
