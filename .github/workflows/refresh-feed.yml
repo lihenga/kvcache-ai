@@ -61,9 +61,10 @@ jobs:
       - name: Build public site bundle
         run: |
           rm -rf _site
-          mkdir -p _site/data
+          mkdir -p _site/data _site/assets
           cp index.html styles.css app.js 404.html _headers robots.txt sitemap.xml rss.xml og-image.png _site/
           cp data/content.json data/auto-feed.json _site/data/
+          cp assets/*.png _site/assets/
 
       - name: Deploy to Cloudflare Pages
         env:

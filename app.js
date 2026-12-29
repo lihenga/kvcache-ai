@@ -41,6 +41,34 @@
       langToggleText: "中文",
       langToggleAria: "切换为中文",
       themeToggleAria: "Toggle color theme",
+      mascotLatest: "Latest update",
+      mascotRandom: "Random paper",
+      mascotSearch: (kw) => `Find ${kw}`,
+      mascotTop: "Back to top",
+      mascotHideAria: "Hide assistant",
+      mascotShowAria: "Show Whale-chan assistant",
+      mascotGreet: (d, n) => `Synced ${d}. ${n} verified papers ready—need a quick jump?`,
+      mascotGreetMorning: (d) => `Morning! Fresh KV notes synced (${d}).`,
+      mascotGreetAfternoon: (n) => `Afternoon—${n} verified papers ready for a break read.`,
+      mascotGreetEvening: "Evening—calm hour for one good OSDI paper.",
+      mascotGreetNight: "Late-night systems reading? Rest soon.",
+      mascotDark: "Dark mode feels cozy… poke me if you want a paper.",
+      mascotWake: "Morning again—back on watch.",
+      mascotReading: "Checking notes… click any paper row to expand its breakdown.",
+      mascotDozed: "Got quiet, so I drifted off… tap to wake me.",
+      mascotFooter: "Made it to the bottom! RSS stays updated daily.",
+      mascotOverpat: [
+        "Eep—stop poking my fin, I'm not a fat whale!",
+        "Hey! Keep patting and I'll evict your KV blocks!"
+      ],
+      mascotHopLines: [
+        "No token burn—100% local static guide.",
+        "Daily briefings sync at 02:00 UTC.",
+        "Tip: Pre-RoPE K quantization preserves per-channel consistency.",
+        "Tip: Fragmented paged I/O—not raw PCIe—often bottlenecks offload.",
+        "Tip: Uncontrolled agentic bursts can trigger KV re-prefill collapse.",
+        "Press / to search, T for theme, L for EN/中文."
+      ],
       wireTabs: [
         { id: "all", label: "All" },
         { id: "opensource", label: "Open Source" },
@@ -96,6 +124,34 @@
       langToggleText: "EN",
       langToggleAria: "Switch language to English",
       themeToggleAria: "切换明暗主题",
+      mascotLatest: "今日更新",
+      mascotRandom: "随机翻论文",
+      mascotSearch: (kw) => `查 ${kw}`,
+      mascotTop: "回顶部",
+      mascotHideAria: "收起小鲸鱼",
+      mascotShowAria: "展开小鲸鱼助手",
+      mascotGreet: (d, n) => `今日已同步（${d}），已收录 ${n} 篇论文，要去哪逛逛？`,
+      mascotGreetMorning: (d) => `早安～今日份 KV 情报已同步（${d}）。`,
+      mascotGreetAfternoon: (n) => `下午好，已整理 ${n} 篇论文，喝口水慢读吧。`,
+      mascotGreetEvening: "晚上好，适合安静翻一篇 OSDI / FAST。",
+      mascotGreetNight: "这么晚还在看推理系统？记得早点休息。",
+      mascotDark: "深色模式好舒服，要我帮你翻篇论文吗？",
+      mascotWake: "早呀，我继续帮你盯着新论文～",
+      mascotReading: "认真翻笔记中…点任意论文行可展开拆解。",
+      mascotDozed: "好安静，我先打个盹…点我就能叫醒。",
+      mascotFooter: "翻到底啦～RSS 每天都会自动更新。",
+      mascotOverpat: [
+        "呜——别戳鱼鳍啦，我才不是大肥鱼！",
+        "再连续摸下去，就要把你的 KV 块全部驱逐咯！"
+      ],
+      mascotHopLines: [
+        "不用担心额度，我是零成本纯本地版～",
+        "每日北京时间 10:00 自动抓新论文与 Release。",
+        "小记：RoPE 前量化 Key 才能保住通道一致性。",
+        "小记：分页卸载跑不满带宽，往往卡在小块 I/O 碎片化。",
+        "小记：多轮 Agent 突发流量容易引发 KV 重算雪崩。",
+        "快捷键：/ 搜索 · T 主题 · L 切中英文。"
+      ],
       wireTabs: [
         { id: "all", label: "全部" },
         { id: "opensource", label: "开源" },
@@ -459,7 +515,297 @@
     renderStack();
     renderPaperTabs();
     renderPapers();
+    syncMascotUI();
   }
+
+  /* ============ MASCOT COMPANION (V1 LOCAL, ZERO API COST) ============ */
+  const MASCOT_POSES = {
+    idle: "./assets/mascot-idle.png",
+    happy: "./assets/mascot-happy.png",
+    reading: "./assets/mascot-reading.png",
+    sleepy: "./assets/mascot-sleepy.png"
+  };
+  const SEARCH_PICKS = ["Mooncake", "LMCache", "KTransformers", "Strata", "Dynamo"];
+  const mascotState = {
+    open: false,
+    hidden: readStorage("kvai_mascot_hidden") === "1",
+    pose: "idle",
+    searchIdx: 0,
+    hopIdx: 0,
+    patTimes: [],
+    overpatIdx: 0,
+    inPapers: false,
+    seenFooter: false,
+    dozing: false,
+    idleTimer: null,
+    revertTimer: null,
+    sayText: ""
+  };
+
+  function timeGreeting() {
+    const dict = I18N[state.lang];
+    const d = shortDate(state.autoFeed?.updatedAt) || "2026-12";
+    const n = state.content?.papers?.length || 0;
+    if (state.theme === "dark") return dict.mascotDark;
+    const h = new Date().getHours();
+    if (h >= 5 && h < 12) return dict.mascotGreetMorning(d);
+    if (h >= 12 && h < 18) return dict.mascotGreetAfternoon(n);
+    if (h >= 18 && h < 23) return dict.mascotGreetEvening;
+    return dict.mascotGreetNight;
+  }
+
+  function defaultMascotPose() {
+    if (mascotState.dozing) return "sleepy";
+    if (document.activeElement === $("wireSearch") || state.autoFeedOpen || state.openPapers.size > 0 || mascotState.inPapers) return "reading";
+    return state.theme === "dark" ? "sleepy" : "idle";
+  }
+
+  function spawnMascotFx(symbol) {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const stage = $("mascot").querySelector(".mascot-stage");
+    const el = document.createElement("span");
+    el.className = "mascot-fx mono";
+    el.textContent = symbol;
+    el.style.setProperty("--fx-x", `${Math.round((Math.random() - 0.5) * 38)}px`);
+    stage.appendChild(el);
+    setTimeout(() => el.remove(), 980);
+  }
+
+  function animateMascot(cls) {
+    const btn = $("mascotBtn");
+    btn.classList.remove("hop", "shake", "stretch");
+    void btn.offsetWidth;
+    btn.classList.add(cls);
+  }
+
+  function resetIdleTimer() {
+    clearTimeout(mascotState.idleTimer);
+    if (mascotState.dozing) {
+      mascotState.dozing = false;
+      setMascotPose(defaultMascotPose(), 0);
+    }
+    if (mascotState.hidden || state.theme === "dark") return;
+    mascotState.idleTimer = setTimeout(() => {
+      if (!mascotState.open && !mascotState.hidden) {
+        mascotState.dozing = true;
+        mascotState.sayText = I18N[state.lang].mascotDozed;
+        setMascotPose("sleepy", 0);
+      }
+    }, 45000);
+  }
+
+  function setMascotPose(pose, tempMs) {
+    clearTimeout(mascotState.revertTimer);
+    mascotState.pose = pose;
+    const img = $("mascotImg");
+    const targetSrc = MASCOT_POSES[pose] || MASCOT_POSES.idle;
+    if (img && img.getAttribute("src") !== targetSrc) img.setAttribute("src", targetSrc);
+    $("mascot").classList.toggle("is-sleepy", pose === "sleepy");
+    if (tempMs) {
+      mascotState.revertTimer = setTimeout(() => {
+        setMascotPose(defaultMascotPose(), 0);
+      }, tempMs);
+    }
+  }
+
+  function triggerMascotHop() {
+    animateMascot("hop");
+  }
+
+  function syncMascotUI() {
+    const dict = I18N[state.lang];
+    const root = $("mascot");
+    root.classList.toggle("is-hidden", mascotState.hidden);
+    $("mascotRestore").hidden = !mascotState.hidden;
+    $("mascotBubble").hidden = !mascotState.open || mascotState.hidden;
+    $("mascotBtn").setAttribute("aria-expanded", String(mascotState.open));
+    $("mascotHide").setAttribute("aria-label", dict.mascotHideAria);
+    $("mascotRestore").setAttribute("aria-label", dict.mascotShowAria);
+    $("mascotActLatest").textContent = dict.mascotLatest;
+    $("mascotActRandom").textContent = dict.mascotRandom;
+    $("mascotActSearch").textContent = dict.mascotSearch(SEARCH_PICKS[mascotState.searchIdx % SEARCH_PICKS.length]);
+    $("mascotActTop").textContent = dict.mascotTop;
+
+    if (!mascotState.sayText) {
+      mascotState.sayText = timeGreeting();
+    }
+    $("mascotSay").textContent = mascotState.sayText;
+    setMascotPose(defaultMascotPose(), 0);
+  }
+
+  function mascotSay(text, pose, revertMs) {
+    mascotState.sayText = text;
+    mascotState.open = true;
+    $("mascotSay").textContent = text;
+    $("mascotBubble").hidden = false;
+    $("mascotBtn").setAttribute("aria-expanded", "true");
+    if (pose) setMascotPose(pose, revertMs || 0);
+  }
+
+  $("mascotBtn").addEventListener("click", () => {
+    const dict = I18N[state.lang];
+    const now = Date.now();
+    mascotState.dozing = false;
+    mascotState.patTimes = mascotState.patTimes.filter((t) => now - t < 2600);
+    mascotState.patTimes.push(now);
+    resetIdleTimer();
+
+    // 5-pat headpat overload easter egg
+    if (mascotState.patTimes.length >= 5) {
+      mascotState.patTimes = [];
+      animateMascot("shake");
+      spawnMascotFx("!");
+      const line = dict.mascotOverpat[mascotState.overpatIdx % dict.mascotOverpat.length];
+      mascotState.overpatIdx += 1;
+      mascotSay(line, "happy", 2200);
+      return;
+    }
+
+    triggerMascotHop();
+    spawnMascotFx(state.theme === "dark" ? "♪" : "✦");
+
+    if (mascotState.open) {
+      mascotState.open = false;
+      $("mascotBubble").hidden = true;
+      $("mascotBtn").setAttribute("aria-expanded", "false");
+      setMascotPose(defaultMascotPose(), 0);
+    } else {
+      const line = mascotState.hopIdx === 0
+        ? timeGreeting()
+        : dict.mascotHopLines[(mascotState.hopIdx - 1) % dict.mascotHopLines.length];
+      mascotState.hopIdx += 1;
+      mascotSay(line, "happy", 2200);
+    }
+  });
+
+  $("mascotHide").addEventListener("click", (e) => {
+    e.stopPropagation();
+    mascotState.hidden = true;
+    mascotState.open = false;
+    writeStorage("kvai_mascot_hidden", "1");
+    syncMascotUI();
+  });
+
+  $("mascotRestore").addEventListener("click", () => {
+    mascotState.hidden = false;
+    writeStorage("kvai_mascot_hidden", "0");
+    mascotState.sayText = "";
+    syncMascotUI();
+    triggerMascotHop();
+  });
+
+  $("mascot").addEventListener("click", (e) => {
+    const actBtn = e.target.closest("[data-mascot-act]");
+    if (!actBtn || !state.content) return;
+    const act = actBtn.getAttribute("data-mascot-act");
+    const dict = I18N[state.lang];
+    triggerMascotHop();
+
+    if (act === "latest") {
+      state.wireCat = "all";
+      state.wireQuery = "";
+      $("wireSearch").value = "";
+      $("wireSearchBox").classList.remove("has-value");
+      syncUrl();
+      renderWireTabs();
+      renderWire();
+      const first = state.content.wire[0];
+      if (first) {
+        const el = document.getElementById("wire-" + first.id);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+          el.classList.remove("flash");
+          void el.offsetWidth;
+          el.classList.add("flash");
+        }
+        mascotSay(first.title[state.lang], "happy", 2600);
+      }
+    } else if (act === "random") {
+      const papers = state.content.papers;
+      if (!papers.length) return;
+      const pick = papers[Math.floor(Math.random() * papers.length)];
+      state.paperTrack = "all";
+      state.openPapers.clear();
+      state.openPapers.add(pick.ref);
+      syncUrl();
+      renderPaperTabs();
+      renderPapers();
+      const drawerId = "paper-drawer-" + pick.ref.replace(/[^a-zA-Z0-9_-]/g, "-");
+      const row = document.getElementById(drawerId)?.closest(".paper-row");
+      if (row) row.scrollIntoView({ behavior: "smooth", block: "center" });
+      mascotSay(`${pick.name}: ${pick.takeaway[state.lang]}`, "reading", 0);
+    } else if (act === "search") {
+      const kw = SEARCH_PICKS[mascotState.searchIdx % SEARCH_PICKS.length];
+      mascotState.searchIdx += 1;
+      $("mascotActSearch").textContent = dict.mascotSearch(SEARCH_PICKS[mascotState.searchIdx % SEARCH_PICKS.length]);
+      state.wireCat = "all";
+      state.wireQuery = kw;
+      $("wireSearch").value = kw;
+      $("wireSearchBox").classList.add("has-value");
+      syncUrl();
+      renderWireTabs();
+      renderWire();
+      $("dispatch").scrollIntoView({ behavior: "smooth", block: "start" });
+      mascotSay(dict.mascotReading, "reading", 0);
+    } else if (act === "top") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setMascotPose("happy", 1600);
+    }
+  });
+
+  $("wireSearch").addEventListener("focus", () => {
+    if (!mascotState.hidden) setMascotPose("reading", 0);
+  });
+  $("wireSearch").addEventListener("blur", () => {
+    if (!mascotState.hidden) setMascotPose(defaultMascotPose(), 0);
+  });
+
+  function preloadMascotPoses() {
+    Object.values(MASCOT_POSES).forEach((src) => {
+      const im = new Image();
+      im.src = src;
+    });
+  }
+
+  // Close speech bubble when clicking outside
+  document.addEventListener("click", (e) => {
+    if (!mascotState.open) return;
+    if (!$("mascot").contains(e.target)) {
+      mascotState.open = false;
+      $("mascotBubble").hidden = true;
+      $("mascotBtn").setAttribute("aria-expanded", "false");
+      setMascotPose(defaultMascotPose(), 0);
+    }
+  });
+
+  // React to scrolling into Papers / Footer
+  if ("IntersectionObserver" in window) {
+    const paperObs = new IntersectionObserver((entries) => {
+      mascotState.inPapers = entries[0].isIntersecting;
+      if (!mascotState.hidden && mascotState.pose !== "happy") {
+        setMascotPose(defaultMascotPose(), 0);
+      }
+    }, { threshold: 0.15 });
+    const papersEl = $("papers");
+    if (papersEl) paperObs.observe(papersEl);
+
+    const footObs = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting && !mascotState.seenFooter && !mascotState.hidden) {
+        mascotState.seenFooter = true;
+        spawnMascotFx("♡");
+        animateMascot("stretch");
+        mascotSay(I18N[state.lang].mascotFooter, "happy", 2200);
+      }
+    }, { threshold: 0.6 });
+    const footerEl = document.querySelector(".footer");
+    if (footerEl) footObs.observe(footerEl);
+  }
+
+  // Subtle idle doze detector
+  ["pointermove", "scroll", "keydown"].forEach((evt) => {
+    window.addEventListener(evt, resetIdleTimer, { passive: true });
+  });
+  resetIdleTimer();
 
   function jumpToHashWire() {
     if (!window.location.hash.startsWith("#wire-")) return;
@@ -483,13 +829,24 @@
   $("themeToggle").addEventListener("click", () => {
     state.theme = state.theme === "dark" ? "light" : "dark";
     applyTheme();
+    mascotState.dozing = false;
+    mascotState.sayText = state.theme === "dark" ? I18N[state.lang].mascotDark : I18N[state.lang].mascotWake;
+    animateMascot("stretch");
+    if (state.theme === "light") spawnMascotFx("☀");
+    syncMascotUI();
+    resetIdleTimer();
   });
 
   $("langToggle").addEventListener("click", () => {
     state.lang = state.lang === "en" ? "zh" : "en";
     writeStorage("kvai_lang", state.lang);
+    mascotState.sayText = "";
     syncUrl();
     renderAll();
+    if (!mascotState.hidden) {
+      triggerMascotHop();
+      spawnMascotFx("♪");
+    }
   });
 
   $("wireTabs").addEventListener("click", (e) => {
@@ -520,6 +877,7 @@
   $("autoFeedToggle").addEventListener("click", () => {
     state.autoFeedOpen = !state.autoFeedOpen;
     renderAutoFeed();
+    setMascotPose(defaultMascotPose(), 0);
   });
 
   $("stackTabs").addEventListener("click", (e) => {
@@ -567,6 +925,8 @@
     } else if (!typing && (e.key === "t" || e.key === "T")) {
       state.theme = state.theme === "dark" ? "light" : "dark";
       applyTheme();
+      mascotState.sayText = "";
+      syncMascotUI();
     } else if (!typing && (e.key === "l" || e.key === "L")) {
       state.lang = state.lang === "en" ? "zh" : "en";
       writeStorage("kvai_lang", state.lang);
@@ -590,6 +950,7 @@
       }
       renderAll();
       requestAnimationFrame(jumpToHashWire);
+      setTimeout(preloadMascotPoses, 600);
     } catch (err) {
       console.error(err);
       $("wireList").innerHTML = `<div class="empty-state">${esc(I18N[state.lang].loadError)}</div>`;

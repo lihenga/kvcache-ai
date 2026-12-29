@@ -232,6 +232,30 @@
     </div>
   </footer>
 
+  <aside id="mascot" class="mascot" aria-label="Whale-chan assistant">
+    <div id="mascotBubble" class="mascot-bubble" role="dialog" aria-live="polite" hidden>
+      <button type="button" id="mascotHide" class="mascot-hide" aria-label="Hide assistant" title="Hide">×</button>
+      <p id="mascotSay" class="mascot-say"></p>
+      <div class="mascot-actions">
+        <button type="button" data-mascot-act="latest" id="mascotActLatest">Latest update</button>
+        <button type="button" data-mascot-act="random" id="mascotActRandom">Random paper</button>
+        <button type="button" data-mascot-act="search" id="mascotActSearch">Search Mooncake</button>
+        <button type="button" data-mascot-act="top" id="mascotActTop">Back to top</button>
+      </div>
+    </div>
+
+    <div class="mascot-stage">
+      <span id="mascotZzz" class="mascot-zzz mono" aria-hidden="true">zZz</span>
+      <button type="button" id="mascotBtn" class="mascot-btn" aria-expanded="false" aria-controls="mascotBubble" aria-label="Open assistant menu">
+        <img id="mascotImg" src="./assets/mascot-idle.png" alt="Whale-chan chibi mascot" width="96" height="96" decoding="async" />
+      </button>
+    </div>
+
+    <button type="button" id="mascotRestore" class="mascot-restore" hidden aria-label="Show Whale-chan assistant" title="Show assistant">
+      <img src="./assets/mascot-idle.png" alt="" width="28" height="28" />
+    </button>
+  </aside>
+
   <script src="./app.js" defer></script>
 </body>
 </html>
