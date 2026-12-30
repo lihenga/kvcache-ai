@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-29T11:12:26Z",
-  "siteRepoStars": 0,
+  "updatedAt": "2026-12-30T08:55:45Z",
+  "siteRepoStars": 1,
   "repos": {
     "kvcache-ai/Mooncake": {
       "slug": "kvcache-ai/Mooncake",
-      "stars": 7388,
-      "pushedAt": "2026-12-29T11:07:47Z",
+      "stars": 7392,
+      "pushedAt": "2026-12-30T08:21:52Z",
       "latestRelease": {
         "tag": "v0.3.14",
         "name": "v0.3.14",
@@ -15,19 +15,19 @@
     },
     "LMCache/LMCache": {
       "slug": "LMCache/LMCache",
-      "stars": 12711,
-      "pushedAt": "2026-12-29T09:23:26Z",
+      "stars": 12718,
+      "pushedAt": "2026-12-30T08:14:43Z",
       "latestRelease": {
-        "tag": "v0.5.9",
-        "name": "v0.5.9",
-        "publishedAt": "2026-12-02T12:05:42Z",
-        "url": "https://github.com/LMCache/LMCache/releases/tag/v0.5.9"
+        "tag": "v0.6.0",
+        "name": "v0.6.0",
+        "publishedAt": "2026-12-30T01:59:40Z",
+        "url": "https://github.com/LMCache/LMCache/releases/tag/v0.6.0"
       }
     },
     "kvcache-ai/ktransformers": {
       "slug": "kvcache-ai/ktransformers",
-      "stars": 19829,
-      "pushedAt": "2026-12-22T08:09:17Z",
+      "stars": 19830,
+      "pushedAt": "2026-12-30T08:28:30Z",
       "latestRelease": {
         "tag": "v0.7.3",
         "name": "KTransformers v0.7.3 ",
@@ -37,8 +37,8 @@
     },
     "vllm-project/vllm": {
       "slug": "vllm-project/vllm",
-      "stars": 99819,
-      "pushedAt": "2026-12-29T11:09:04Z",
+      "stars": 99874,
+      "pushedAt": "2026-12-30T08:13:43Z",
       "latestRelease": {
         "tag": "v0.36.0",
         "name": "v0.36.0",
@@ -48,8 +48,8 @@
     },
     "sgl-project/sglang": {
       "slug": "sgl-project/sglang",
-      "stars": 40303,
-      "pushedAt": "2026-12-29T11:11:03Z",
+      "stars": 40321,
+      "pushedAt": "2026-12-30T08:46:17Z",
       "latestRelease": {
         "tag": "v1.0.1",
         "name": "v1.0.1",
@@ -59,8 +59,8 @@
     },
     "ai-dynamo/dynamo": {
       "slug": "ai-dynamo/dynamo",
-      "stars": 8787,
-      "pushedAt": "2026-12-29T09:49:33Z",
+      "stars": 8793,
+      "pushedAt": "2026-12-30T08:52:48Z",
       "latestRelease": {
         "tag": "v1.8.0",
         "name": "Dynamo v1.8.0",
@@ -70,8 +70,8 @@
     },
     "llm-d/llm-d": {
       "slug": "llm-d/llm-d",
-      "stars": 5560,
-      "pushedAt": "2026-12-29T03:30:20Z",
+      "stars": 5566,
+      "pushedAt": "2026-12-30T03:46:41Z",
       "latestRelease": {
         "tag": "v1.1.0",
         "name": "Release v1.1.0",
@@ -81,19 +81,19 @@
     },
     "flashinfer-ai/flashinfer": {
       "slug": "flashinfer-ai/flashinfer",
-      "stars": 7192,
-      "pushedAt": "2026-12-29T08:29:43Z",
+      "stars": 7197,
+      "pushedAt": "2026-12-30T03:09:30Z",
       "latestRelease": {
-        "tag": "v0.7.8",
-        "name": "Release v0.7.8",
-        "publishedAt": "2026-12-16T19:04:09Z",
-        "url": "https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.7.8"
+        "tag": "v0.7.8.post1",
+        "name": "Release v0.7.8.post1",
+        "publishedAt": "2026-12-29T19:32:29Z",
+        "url": "https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.7.8.post1"
       }
     },
     "NVIDIA/TensorRT-LLM": {
       "slug": "NVIDIA/TensorRT-LLM",
-      "stars": 15418,
-      "pushedAt": "2026-12-29T10:45:38Z",
+      "stars": 15423,
+      "pushedAt": "2026-12-30T08:55:40Z",
       "latestRelease": {
         "tag": "v1.3.0",
         "name": "v1.3.0",
@@ -104,135 +104,137 @@
   },
   "arxiv": [
     {
-      "id": "2612.45354",
-      "title": "DSparse: Long-Context KV Retrieval for Parallel Speculative Decoding",
+      "id": "2612.47152",
+      "title": "ARISE: AI-RAN Infrastructure Sharing and Elastic Orchestration",
       "authors": [
-        "Jiakun Fan",
-        "Min Xiao",
-        "Jiahao Liu",
-        "Zhichao Liu"
+        "Niloofar Mohamadi",
+        "Reshma Prasad",
+        "Alessandro Vacca",
+        "Stefano Maxenti"
       ],
-      "publishedAt": "2026-12-28T18:48:13Z",
-      "categories": [
-        "cs.CL",
-        "cs.LG"
-      ],
-      "summary": "Parallel speculative drafters condition on target hidden states to propose multiple tokens in a single forward pass. As sequences grow longer, caching and attending to the full history of hidden states becomes increasingly expensive. Restricting the drafter to a local window bounds both costs but can exclude earlier passages that recur later in generation. We show that a small subset of target attention heads preferentially attends to positions whose subsequent tokens match the upcoming continuation. This signal is...",
-      "url": "https://arxiv.org/abs/2612.45354"
-    },
-    {
-      "id": "2612.45239",
-      "title": "OmniRUA: A Unified Model for Real-Time and Full-Duplex Robot-Use Agents",
-      "authors": [
-        "Yixiang Zhu",
-        "Chenxi Xu",
-        "Jiangtao Xu",
-        "Yonghan Jiang"
-      ],
-      "publishedAt": "2026-12-28T17:47:35Z",
-      "categories": [
-        "cs.RO",
-        "cs.AI"
-      ],
-      "summary": "Multimodal foundation models still operate in a stop-and-wait, half-duplex cycle, staying blind and deaf between requests. Chaining separate speech, vision, and planning models fragments shared context and compounds noisy transcription errors, whereas running every layer on every frame is too slow and grows key-value (KV) caches linearly. Unifying continuous monitoring, native speech interruption, and bounded memory inside one model causes three failures: unstable speech training from mismatched modality scales, in...",
-      "url": "https://arxiv.org/abs/2612.45239"
-    },
-    {
-      "id": "2612.45137",
-      "title": "Thrashing in the KV Cache: Load Control for Multi-Agent LLM Serving",
-      "authors": [
-        "Reza Sajjadinasab",
-        "Xiteng Yao",
-        "Martin Herbordt"
-      ],
-      "publishedAt": "2026-12-28T16:50:47Z",
+      "publishedAt": "2026-12-29T18:45:40Z",
       "categories": [
         "cs.DC",
-        "cs.OS",
-        "cs.PF"
+        "cs.NI"
       ],
-      "summary": "Within a year, agentic traffic has grown from a minority to most of the tokens served on large language model (LLM) platforms. A client handles each user request by sending several calls to an LLM. Together, these calls form a multi-agent task. A planner call divides the work among parallel worker calls, and a final call combines their outputs. The serving engine, vLLM, stores each call's attention keys and values in GPU memory. These form the key-value (KV) cache. When the KV cache runs out, vLLM preempts a runnin...",
-      "url": "https://arxiv.org/abs/2612.45137"
+      "summary": "The AI-RAN paradigm envisions shared \\gpu infrastructure concurrently serving \\gls{ran} and \\gls{ai} workloads, unlocking new revenue streams and improving resource utilization. However, unregulated \\gpu sharing can compromise \\gls{ran} reliability, while strict partitioning wastes resources. To address this challenge, we present \\name, a full-stack resource management framework for AI-RAN that jointly addresses flexible workload placement and \\gpu resource allocation across heterogeneous edge clusters. \\name spans...",
+      "url": "https://arxiv.org/abs/2612.47152"
     },
     {
-      "id": "2612.45125",
-      "title": "SpliceServe: Making Position-Independent KV Caching Pay Off for Concurrent Reasoning",
+      "id": "2612.47059",
+      "title": "Bifocal: Decoupled Near-Private and Far-Shared KV Drafting for Long-Context Speculative Decoding",
       "authors": [
-        "Shuxiao Xie",
-        "Shuyang Xie",
-        "Dezhi Ran",
-        "Wei Yang"
+        "Jikai Wang",
+        "Mingliang Zhang",
+        "Haolin Chu",
+        "Zixv Jiang"
       ],
-      "publishedAt": "2026-12-28T16:39:53Z",
-      "categories": [
-        "cs.DC"
-      ],
-      "summary": "Retrieved documents recur across reasoning requests in changing combinations and orders, so a prefix cache misses most reuse. Under concurrent long reasoning, batching amortizes decoding but not repeated prefill, which often dominates GPU time. Position-independent caching (PIC) reuses each document's key--value (KV) cache anywhere, recomputing selected tokens to repair cross-document attention. Yet tested PIC servers target short-output latency and can stall concurrent decoding for over a second. We present Splice...",
-      "url": "https://arxiv.org/abs/2612.45125"
-    },
-    {
-      "id": "2612.45079",
-      "title": "LEND: Ultra-Long-Context Speculative Decoding Needs Only One Reader",
-      "authors": [
-        "Xiaolin Lin",
-        "Jingcun Wang",
-        "Kai-Chiang Wu",
-        "Bing Li"
-      ],
-      "publishedAt": "2026-12-28T16:05:45Z",
+      "publishedAt": "2026-12-29T17:56:38Z",
       "categories": [
         "cs.CL"
       ],
-      "summary": "In speculative decoding, a small drafter predicts several tokens ahead, and the target model checks them in one pass. On long inputs, attending to the whole input needs long-context training and a growing KV cache, while a sliding window drops the text before it. We find that the target, which has already read the whole input, can read for the drafter with one group of its attention heads: from 4K to 1M tokens, this group attends mostly to the sentence that holds the answer while the target writes it. From this fin...",
-      "url": "https://arxiv.org/abs/2612.45079"
+      "summary": "Speculative decoding accelerates large language model inference by pairing a lightweight drafter with parallel target verification. In long-context scenarios, high acceptance depends on distant context, creating a memory-context trade-off: O(1) sliding-window drafters discard long-range evidence, whereas full-history drafters maintain an O(L) key-value (KV) cache that crowds out concurrent GPU requests or requires host offloading. To resolve this trade-off, we introduce BIFOCAL, which keeps an O(1) private ring for...",
+      "url": "https://arxiv.org/abs/2612.47059"
     },
     {
-      "id": "2612.44916",
-      "title": "Same Text, Different Cache: Characterizing KV Cache Interventions in LLM Agents",
+      "id": "2612.47041",
+      "title": "ZeroLattice: Running a 95B Language Model at 2M Context on a Single 32 GB RTX 5090",
       "authors": [
-        "Arya Raeesi",
-        "Isak Olav Sjøberg",
-        "Einar Nævdal"
+        "Chafik Moucharaf",
+        "Ashish Gupta",
+        "Prayush Adhikari"
       ],
-      "publishedAt": "2026-12-28T14:28:35Z",
+      "publishedAt": "2026-12-29T17:50:29Z",
       "categories": [
-        "cs.OS",
+        "cs.NE",
         "cs.CL",
         "cs.DC"
       ],
-      "summary": "The context of a large language model (LLM) agent grows with every tool response. A serving system can free memory by removing the responses the agent has acted on from the key-value (KV) cache. The cache entries of the agent's own messages stay, and they still depend on what was removed. We introduce a method that replays single LLM calls with different cache contents and measures how the agent's next action changes, and apply it to three open-weight LLMs on a coding and a search benchmark. Removing up to 81.4% of...",
-      "url": "https://arxiv.org/abs/2612.44916"
+      "summary": "Mistral 5 Nano is a 95.2B-parameter language model that needs 58 GB in native 4-bit precision--nearly twice the 32 GB memory of a consumer RTX 5090. Spilling weights to system RAM collapses speed to 3.3 tok/s. Yet shrinking the routed Mixture-of-Experts weights alone misses the bigger problem: 87.7% of the bytes read per token are non-MoE, while Python overhead, KV-cache growth, and recurrent-state rollback keep the GPU waiting. We present ZeroLattice, a standalone C++20 and CUDA engine that keeps the entire 95B mo...",
+      "url": "https://arxiv.org/abs/2612.47041"
     },
     {
-      "id": "2612.44913",
-      "title": "KV-Kashin: Codebook-Free Two-Bit KV-Cache Compression",
+      "id": "2612.46644",
+      "title": "Draft Sparse Attention for Parallel Speculative Decoding",
       "authors": [
-        "Talgat Daulbaev",
-        "Ivan Oseledets"
+        "Ze Feng",
+        "Sen Yang",
+        "Tengfei Yu",
+        "Lei Xiong"
       ],
-      "publishedAt": "2026-12-28T14:27:55Z",
+      "publishedAt": "2026-12-29T14:05:02Z",
       "categories": [
-        "cs.LG"
+        "cs.CV",
+        "cs.AI"
       ],
-      "summary": "Most two-bit KV-cache key quantizers either choose rotations under a white-noise assumption, which degrades sharply on hard two-bit retrieval, or rely on vector-quantization codebooks that add decode-time table lookups. We introduce KV-Kashin, a decode-lookup-free two-bit key quantizer that represents each key as two sign vectors plus packed scalar gains in fixed randomized-DCT bases (2.125 bits/element at head dimension d=128, extending to 3-4 bits). It combines a query-weighted sign-refinement encoder, which shar...",
-      "url": "https://arxiv.org/abs/2612.44913"
+      "summary": "Parallel speculative decoding accelerates autoregressive generation through drafting and verification. However, the drafting latency still increases with context length. Although the common solution, Sliding Window Attention, could address this computational overhead, it may discard long-range information and reduce the acceptance length. In this work, we propose DSparse, a target-aligned sparse attention mechanism for efficient parallel drafting. With our designed Attention Reconstruction strategy, DSparse accurat...",
+      "url": "https://arxiv.org/abs/2612.46644"
     },
     {
-      "id": "2612.44181",
-      "title": "mdx-MaaS: A Scalable AI Inference Service on the Academic Cloud mdx",
+      "id": "2612.46294",
+      "title": "LegatoServe: Goodput-Optimized Serving for Real-Time Streaming Text-to-Speech",
       "authors": [
-        "Toyotaro Suzumura",
-        "Atsushi Fukuda",
-        "Yuta Kanzawa",
-        "Hiroki Kanezashi"
+        "Fei Fang",
+        "Yuchu Luo",
+        "Yuhan Zhou",
+        "Bokai Xu"
       ],
-      "publishedAt": "2026-12-28T03:28:46Z",
+      "publishedAt": "2026-12-29T09:41:01Z",
+      "categories": [
+        "cs.DC"
+      ],
+      "summary": "Streaming text-to-speech (TTS) and speech-output omni-modal serving balances time-to-first-audio (TTFA) and playback-continuity service-level objectives (SLOs) against per-GPU goodput. Unlike text generation, where prefill produces the first token, typical streaming TTS runs several autoregressive (AR) decode steps before the vocoder emits the first audio chunk, whereas subsequent decode steps only need to keep pace with playback. Prefill-decode disaggregation still places all decode steps on the same GPUs, trading...",
+      "url": "https://arxiv.org/abs/2612.46294"
+    },
+    {
+      "id": "2612.46264",
+      "title": "CapsuleGQA: Group-Adaptive Attention Decoding on Multi-HBM Arm SME Servers",
+      "authors": [
+        "Chenyang Huang",
+        "Hang Cao",
+        "Hualun Zhu",
+        "Qinghua Yu"
+      ],
+      "publishedAt": "2026-12-29T09:14:35Z",
+      "categories": [
+        "cs.DC"
+      ],
+      "summary": "Grouped-query attention (GQA) decoding is the core computational stage of large language model (LLM) inference serving. Generating each token requires rescanning the growing key-value (KV) cache, placing high demands on memory bandwidth and matrix computation efficiency. Servers equipped with the Arm Scalable Matrix Extension (SME) and multiple high-bandwidth memory (HBM) domains combine high bandwidth with outer-product compute capability to accelerate decoding. However, existing implementations use fixed tile lay...",
+      "url": "https://arxiv.org/abs/2612.46264"
+    },
+    {
+      "id": "2612.45943",
+      "title": "MemGist: Towards Autonomous Hybrid Memory for Large Language Models",
+      "authors": [
+        "Kaining Liu",
+        "Wuqiang Zheng",
+        "Xiang Yu",
+        "Wenjie Wang"
+      ],
+      "publishedAt": "2026-12-29T04:55:20Z",
+      "categories": [
+        "cs.CL"
+      ],
+      "summary": "The growing use of large language models (LLMs) in long-term interactions and long-horizon agentic tasks calls for efficient and reliable memory mechanisms. Recent work has explored native memory architectures that integrate memory operations into the LLM's own computation, enabling efficient and end-to-end trainable memory management. However, existing native memory architectures often suffer from information loss due to latent compression and limited adaptability due to predefined memory management strategies. To...",
+      "url": "https://arxiv.org/abs/2612.45943"
+    },
+    {
+      "id": "2612.45583",
+      "title": "CacheSplice: An Efficient Self-Speculative System for Long-Context Large Language Model Inference",
+      "authors": [
+        "Cunyang Wei",
+        "Prajwal Singhania",
+        "Abhinav Bhatele",
+        "Yafan Huang"
+      ],
+      "publishedAt": "2026-12-28T21:32:48Z",
       "categories": [
         "cs.DC",
+        "cs.AI",
         "cs.LG"
       ],
-      "summary": "Universities and national computing centers increasingly run their own large language model (LLM) inference services so that research data stays on premises and open, locally developed models are available to every researcher. We present mdx-MaaS, a model-as-a-service platform for open-weight models, built on mdx, a virtualized academic IaaS cloud jointly operated by universities and research institutes in Japan. mdx-MaaS runs vLLM and llama.cpp on Kubernetes with Knative scale-to-zero and a VM tier driven by the c...",
-      "url": "https://arxiv.org/abs/2612.44181"
+      "summary": "Large language models (LLMs) are increasingly used in long-context applications, such as code understanding, document analysis, and agents. In long-context inference, the key-value (KV) cache becomes the bottleneck of both GPU memory and decoding speed. Existing optimizations for long-context inference cannot achieve low GPU memory, high speed, and high accuracy at the same time. We present CacheSplice, an efficient self-speculative inference system that tackles these challenges. We introduce an efficient KV repres...",
+      "url": "https://arxiv.org/abs/2612.45583"
     }
   ]
 }
