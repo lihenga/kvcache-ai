@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-30T08:55:45Z",
+  "updatedAt": "2026-12-31T08:54:33Z",
   "siteRepoStars": 1,
   "repos": {
     "kvcache-ai/Mooncake": {
       "slug": "kvcache-ai/Mooncake",
-      "stars": 7392,
-      "pushedAt": "2026-12-30T08:21:52Z",
+      "stars": 7402,
+      "pushedAt": "2026-12-31T08:25:08Z",
       "latestRelease": {
         "tag": "v0.3.14",
         "name": "v0.3.14",
@@ -15,8 +15,8 @@
     },
     "LMCache/LMCache": {
       "slug": "LMCache/LMCache",
-      "stars": 12718,
-      "pushedAt": "2026-12-30T08:14:43Z",
+      "stars": 12729,
+      "pushedAt": "2026-12-31T08:04:42Z",
       "latestRelease": {
         "tag": "v0.6.0",
         "name": "v0.6.0",
@@ -26,8 +26,8 @@
     },
     "kvcache-ai/ktransformers": {
       "slug": "kvcache-ai/ktransformers",
-      "stars": 19830,
-      "pushedAt": "2026-12-30T08:28:30Z",
+      "stars": 19832,
+      "pushedAt": "2026-12-31T08:13:53Z",
       "latestRelease": {
         "tag": "v0.7.3",
         "name": "KTransformers v0.7.3 ",
@@ -37,8 +37,8 @@
     },
     "vllm-project/vllm": {
       "slug": "vllm-project/vllm",
-      "stars": 99874,
-      "pushedAt": "2026-12-30T08:13:43Z",
+      "stars": 99952,
+      "pushedAt": "2026-12-31T08:35:06Z",
       "latestRelease": {
         "tag": "v0.36.0",
         "name": "v0.36.0",
@@ -48,8 +48,8 @@
     },
     "sgl-project/sglang": {
       "slug": "sgl-project/sglang",
-      "stars": 40321,
-      "pushedAt": "2026-12-30T08:46:17Z",
+      "stars": 40348,
+      "pushedAt": "2026-12-31T08:54:29Z",
       "latestRelease": {
         "tag": "v1.0.1",
         "name": "v1.0.1",
@@ -59,8 +59,8 @@
     },
     "ai-dynamo/dynamo": {
       "slug": "ai-dynamo/dynamo",
-      "stars": 8793,
-      "pushedAt": "2026-12-30T08:52:48Z",
+      "stars": 8807,
+      "pushedAt": "2026-12-31T07:56:09Z",
       "latestRelease": {
         "tag": "v1.8.0",
         "name": "Dynamo v1.8.0",
@@ -70,8 +70,8 @@
     },
     "llm-d/llm-d": {
       "slug": "llm-d/llm-d",
-      "stars": 5566,
-      "pushedAt": "2026-12-30T03:46:41Z",
+      "stars": 5575,
+      "pushedAt": "2026-12-30T21:53:47Z",
       "latestRelease": {
         "tag": "v1.1.0",
         "name": "Release v1.1.0",
@@ -81,8 +81,8 @@
     },
     "flashinfer-ai/flashinfer": {
       "slug": "flashinfer-ai/flashinfer",
-      "stars": 7197,
-      "pushedAt": "2026-12-30T03:09:30Z",
+      "stars": 7202,
+      "pushedAt": "2026-12-31T08:41:23Z",
       "latestRelease": {
         "tag": "v0.7.8.post1",
         "name": "Release v0.7.8.post1",
@@ -92,8 +92,8 @@
     },
     "NVIDIA/TensorRT-LLM": {
       "slug": "NVIDIA/TensorRT-LLM",
-      "stars": 15423,
-      "pushedAt": "2026-12-30T08:55:40Z",
+      "stars": 15426,
+      "pushedAt": "2026-12-31T08:20:38Z",
       "latestRelease": {
         "tag": "v1.3.0",
         "name": "v1.3.0",
@@ -104,137 +104,130 @@
   },
   "arxiv": [
     {
-      "id": "2612.47152",
-      "title": "ARISE: AI-RAN Infrastructure Sharing and Elastic Orchestration",
+      "id": "2612.48955",
+      "title": "ResAR: Efficient Residual-Centric Inference for Spacetime Autoregressive Video Generation",
       "authors": [
-        "Niloofar Mohamadi",
-        "Reshma Prasad",
-        "Alessandro Vacca",
-        "Stefano Maxenti"
+        "Minghe Li",
+        "Yang Sui",
+        "Xiao Jin",
+        "Yu Cheng"
       ],
-      "publishedAt": "2026-12-29T18:45:40Z",
-      "categories": [
-        "cs.DC",
-        "cs.NI"
-      ],
-      "summary": "The AI-RAN paradigm envisions shared \\gpu infrastructure concurrently serving \\gls{ran} and \\gls{ai} workloads, unlocking new revenue streams and improving resource utilization. However, unregulated \\gpu sharing can compromise \\gls{ran} reliability, while strict partitioning wastes resources. To address this challenge, we present \\name, a full-stack resource management framework for AI-RAN that jointly addresses flexible workload placement and \\gpu resource allocation across heterogeneous edge clusters. \\name spans...",
-      "url": "https://arxiv.org/abs/2612.47152"
-    },
-    {
-      "id": "2612.47059",
-      "title": "Bifocal: Decoupled Near-Private and Far-Shared KV Drafting for Long-Context Speculative Decoding",
-      "authors": [
-        "Jikai Wang",
-        "Mingliang Zhang",
-        "Haolin Chu",
-        "Zixv Jiang"
-      ],
-      "publishedAt": "2026-12-29T17:56:38Z",
-      "categories": [
-        "cs.CL"
-      ],
-      "summary": "Speculative decoding accelerates large language model inference by pairing a lightweight drafter with parallel target verification. In long-context scenarios, high acceptance depends on distant context, creating a memory-context trade-off: O(1) sliding-window drafters discard long-range evidence, whereas full-history drafters maintain an O(L) key-value (KV) cache that crowds out concurrent GPU requests or requires host offloading. To resolve this trade-off, we introduce BIFOCAL, which keeps an O(1) private ring for...",
-      "url": "https://arxiv.org/abs/2612.47059"
-    },
-    {
-      "id": "2612.47041",
-      "title": "ZeroLattice: Running a 95B Language Model at 2M Context on a Single 32 GB RTX 5090",
-      "authors": [
-        "Chafik Moucharaf",
-        "Ashish Gupta",
-        "Prayush Adhikari"
-      ],
-      "publishedAt": "2026-12-29T17:50:29Z",
-      "categories": [
-        "cs.NE",
-        "cs.CL",
-        "cs.DC"
-      ],
-      "summary": "Mistral 5 Nano is a 95.2B-parameter language model that needs 58 GB in native 4-bit precision--nearly twice the 32 GB memory of a consumer RTX 5090. Spilling weights to system RAM collapses speed to 3.3 tok/s. Yet shrinking the routed Mixture-of-Experts weights alone misses the bigger problem: 87.7% of the bytes read per token are non-MoE, while Python overhead, KV-cache growth, and recurrent-state rollback keep the GPU waiting. We present ZeroLattice, a standalone C++20 and CUDA engine that keeps the entire 95B mo...",
-      "url": "https://arxiv.org/abs/2612.47041"
-    },
-    {
-      "id": "2612.46644",
-      "title": "Draft Sparse Attention for Parallel Speculative Decoding",
-      "authors": [
-        "Ze Feng",
-        "Sen Yang",
-        "Tengfei Yu",
-        "Lei Xiong"
-      ],
-      "publishedAt": "2026-12-29T14:05:02Z",
+      "publishedAt": "2026-12-30T17:42:32Z",
       "categories": [
         "cs.CV",
-        "cs.AI"
+        "cs.LG"
       ],
-      "summary": "Parallel speculative decoding accelerates autoregressive generation through drafting and verification. However, the drafting latency still increases with context length. Although the common solution, Sliding Window Attention, could address this computational overhead, it may discard long-range information and reduce the acceptance length. In this work, we propose DSparse, a target-aligned sparse attention mechanism for efficient parallel drafting. With our designed Attention Reconstruction strategy, DSparse accurat...",
-      "url": "https://arxiv.org/abs/2612.46644"
+      "summary": "Spacetime autoregressive video models combine multiscale spatial generation within each clip with temporal autoregression across clips, avoiding repeated full-resolution denoising while enabling previously generated visual states to be reused as context. This design, however, introduces two complementary inference bottlenecks: attention computation becomes concentrated at late, high-resolution scales, while reusable history creates a persistent KV cache. A natural solution is to sparsify attention and compress hist...",
+      "url": "https://arxiv.org/abs/2612.48955"
     },
     {
-      "id": "2612.46294",
-      "title": "LegatoServe: Goodput-Optimized Serving for Real-Time Streaming Text-to-Speech",
+      "id": "2612.48839",
+      "title": "InvariKV: A Fast, Bit-Reproducible Inference System for Long Reasoning Chains",
       "authors": [
-        "Fei Fang",
-        "Yuchu Luo",
-        "Yuhan Zhou",
-        "Bokai Xu"
+        "Shankai Chen",
+        "Jun Ouyang",
+        "Zixiao Jin",
+        "Xin Dong"
       ],
-      "publishedAt": "2026-12-29T09:41:01Z",
+      "publishedAt": "2026-12-30T16:48:42Z",
       "categories": [
-        "cs.DC"
+        "cs.LG"
       ],
-      "summary": "Streaming text-to-speech (TTS) and speech-output omni-modal serving balances time-to-first-audio (TTFA) and playback-continuity service-level objectives (SLOs) against per-GPU goodput. Unlike text generation, where prefill produces the first token, typical streaming TTS runs several autoregressive (AR) decode steps before the vocoder emits the first audio chunk, whereas subsequent decode steps only need to keep pace with playback. Prefill-decode disaggregation still places all decode steps on the same GPUs, trading...",
-      "url": "https://arxiv.org/abs/2612.46294"
+      "summary": "Serving engines now offer reproducible inference: a request and seed give the same output at any load. It matters most on long reasoning chains, where load alone moves a 4B model's AIME score in vLLM between 38 and 47 of 60, but it costs speed: there vLLM's and SGLang's reproducible modes hold only if concurrency is capped to avoid preemption, and are then 8-10x slower than vLLM's fastest mode. Compressed KV caches, speculative decoding and dynamic scheduling would win the speed back, but together make outputs depe...",
+      "url": "https://arxiv.org/abs/2612.48839"
     },
     {
-      "id": "2612.46264",
-      "title": "CapsuleGQA: Group-Adaptive Attention Decoding on Multi-HBM Arm SME Servers",
+      "id": "2612.48579",
+      "title": "MambaMolt: Low-Rank Recurrent State Truncation with Iterative SVD Update for Memory-Efficient Hybrid Mamba Inference",
       "authors": [
-        "Chenyang Huang",
-        "Hang Cao",
-        "Hualun Zhu",
-        "Qinghua Yu"
+        "Woojin Hyun",
+        "Yongwoo Lee",
+        "Sangjin Kim"
       ],
-      "publishedAt": "2026-12-29T09:14:35Z",
+      "publishedAt": "2026-12-30T14:53:54Z",
       "categories": [
-        "cs.DC"
+        "cs.LG",
+        "cs.CL"
       ],
-      "summary": "Grouped-query attention (GQA) decoding is the core computational stage of large language model (LLM) inference serving. Generating each token requires rescanning the growing key-value (KV) cache, placing high demands on memory bandwidth and matrix computation efficiency. Servers equipped with the Arm Scalable Matrix Extension (SME) and multiple high-bandwidth memory (HBM) domains combine high bandwidth with outer-product compute capability to accelerate decoding. However, existing implementations use fixed tile lay...",
-      "url": "https://arxiv.org/abs/2612.46264"
+      "summary": "Hybrid language models reduce KV cache growth through recurrent layers, yet per-request recurrent states can dominate GPU memory in large-batch serving. State quantization reduces storage but can discard small updates through repeated rounding. We observe that recurrent state energy concentrates in a few singular directions that evolve during decoding, and that singular values alone do not fully capture their importance for future outputs. We propose MambaMolt, which exploits scalar decay and rank-one writes to upd...",
+      "url": "https://arxiv.org/abs/2612.48579"
     },
     {
-      "id": "2612.45943",
-      "title": "MemGist: Towards Autonomous Hybrid Memory for Large Language Models",
+      "id": "2612.48564",
+      "title": "Can LLMs Really Reason on Large Graphs? Capabilities, Bottlenecks, and Limits",
       "authors": [
-        "Kaining Liu",
-        "Wuqiang Zheng",
-        "Xiang Yu",
-        "Wenjie Wang"
+        "Rongzheng Wang",
+        "Shihao He",
+        "Yunqiao Zhang",
+        "Jiakai Li"
       ],
-      "publishedAt": "2026-12-29T04:55:20Z",
+      "publishedAt": "2026-12-30T14:48:27Z",
       "categories": [
         "cs.CL"
       ],
-      "summary": "The growing use of large language models (LLMs) in long-term interactions and long-horizon agentic tasks calls for efficient and reliable memory mechanisms. Recent work has explored native memory architectures that integrate memory operations into the LLM's own computation, enabling efficient and end-to-end trainable memory management. However, existing native memory architectures often suffer from information loss due to latent compression and limited adaptability due to predefined memory management strategies. To...",
-      "url": "https://arxiv.org/abs/2612.45943"
+      "summary": "Large language models (LLMs) have been demonstrated to solve many graph problems on small-scale inputs, yet accuracy drops rapidly as graphs grow. Existing LLM-based systems sidestep this barrier with external tools or multi-agent workflows, leaving open where reasoning fails inside the model. Investigating LLMs across scales and architectures, we identify two bottlenecks: (1) information access in attention and long-context KV readout, and (2) state maintenance in tracking intermediate states via next-token genera...",
+      "url": "https://arxiv.org/abs/2612.48564"
     },
     {
-      "id": "2612.45583",
-      "title": "CacheSplice: An Efficient Self-Speculative System for Long-Context Large Language Model Inference",
+      "id": "2612.48432",
+      "title": "PhysCache: Training-Free Physics-Aware KV Cache Compression for Spatiotemporal Forecasting",
       "authors": [
-        "Cunyang Wei",
-        "Prajwal Singhania",
-        "Abhinav Bhatele",
-        "Yafan Huang"
+        "Keonvin Park",
+        "Yeonseok Lee"
       ],
-      "publishedAt": "2026-12-28T21:32:48Z",
+      "publishedAt": "2026-12-30T13:21:03Z",
       "categories": [
-        "cs.DC",
-        "cs.AI",
         "cs.LG"
       ],
-      "summary": "Large language models (LLMs) are increasingly used in long-context applications, such as code understanding, document analysis, and agents. In long-context inference, the key-value (KV) cache becomes the bottleneck of both GPU memory and decoding speed. Existing optimizations for long-context inference cannot achieve low GPU memory, high speed, and high accuracy at the same time. We present CacheSplice, an efficient self-speculative inference system that tackles these challenges. We introduce an efficient KV repres...",
-      "url": "https://arxiv.org/abs/2612.45583"
+      "summary": "Transformer-based spatiotemporal forecasting models have demonstrated substantial potential for learning complex physical dynamics, yet their deployment remains constrained by the growing memory and computational costs of key-value (KV) caches during long-horizon autoregressive inference. Existing KV cache compression methods predominantly rely on attention statistics, token recency, or representation redundancy, without explicitly considering underlying physical dynamics. Consequently, they may discard physically ...",
+      "url": "https://arxiv.org/abs/2612.48432"
+    },
+    {
+      "id": "2612.48034",
+      "title": "WaveFit: Wave-Aware Split Selection for INT4 KV-Cache Decode Attention",
+      "authors": [
+        "Hung-Wei Lai",
+        "Chih-Chung Hsu"
+      ],
+      "publishedAt": "2026-12-30T08:57:38Z",
+      "categories": [
+        "cs.LG",
+        "cs.DC",
+        "cs.PF"
+      ],
+      "summary": "Quantizing the key-value (KV) cache to 4 bits substantially reduces memory traffic during large language model decoding. However, the resulting speedup depends on how the GPU distributes work across sequences. In large batches with mixed sequence lengths, existing attention kernels often restrict thread blocks to a single execution wave. This limits the parallelism available to long sequences and leaves much of the GPU idle once shorter sequences finish. We present WaveFit, an INT4 decode attention kernel that adap...",
+      "url": "https://arxiv.org/abs/2612.48034"
+    },
+    {
+      "id": "2612.48021",
+      "title": "Closed-Loop Routing and Reuse-Value KV Cache Management for Disaggregated Agentic LLM Serving",
+      "authors": [
+        "Chaofan Ling"
+      ],
+      "publishedAt": "2026-12-30T08:49:40Z",
+      "categories": [
+        "cs.DC"
+      ],
+      "summary": "Multi-turn agentic workloads send long, prefix-reusable prompts separated by heavy-tailed tool execution delays. In prefill-decode (PD) disaggregated clusters with distributed DRAM and SSD key-value (KV) cache pools, routing and retention are coupled: routing determines where KV state is produced and fetched, while retention determines future prefix accessibility. Optimizing them separately causes hotspot queueing under session affinity, excessive cross-node transfers under load balancing, or premature demotion of ...",
+      "url": "https://arxiv.org/abs/2612.48021"
+    },
+    {
+      "id": "2612.47797",
+      "title": "BrowSA: Semantic Aware Sparse Attention for Web Agents with KV cache packing",
+      "authors": [
+        "Jiaheng Lu",
+        "Shiqi He",
+        "Xian Wang",
+        "Xuting Liu"
+      ],
+      "publishedAt": "2026-12-30T05:31:46Z",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.DC"
+      ],
+      "summary": "Browser agents re-read tens of thousands of tokens of serialized DOM at every step, yet only a small fraction of that context influences the next action. Sparse attention can skip the rest, but existing methods drag in irrelevant neighbors and/or put substantial pressure on the hardware. We observe that web pages, system prompts, and action histories already carry semantic boundaries through HTML and other structured formats. BrowSA exploits these boundaries twice. It selects among chunks defined by the prompt's se...",
+      "url": "https://arxiv.org/abs/2612.47797"
     }
   ]
 }

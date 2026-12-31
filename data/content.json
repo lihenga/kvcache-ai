@@ -23,6 +23,87 @@
   },
   "wire": [
     {
+      "id": "auto-lmcache-v0-6-0",
+      "date": "2026.12",
+      "category": "opensource",
+      "badge": "LMCache v0.6.0",
+      "source": "auto",
+      "title": {
+        "en": "LMCache v0.6.0: gRPC-only transport and direct-storage KV tiering",
+        "zh": "LMCache v0.6.0：全面转向 gRPC 传输并扩展直接存储支持"
+      },
+      "summary": {
+        "en": "LMCache v0.6.0 removes the ZMQ transport, making gRPC the only MP transport, and expands hardware and direct-storage support. It also separates unfull chunks into their own L1 path; existing tcp:// URLs now resolve to gRPC, so ZMQ clients and servers must upgrade together and save_unfull_chunk users must revisit tiering.",
+        "zh": "LMCache v0.6.0 移除 ZMQ 传输，将 gRPC 作为唯一 MP 传输，并扩展硬件兼容性与直接存储支持。未满 chunk 被放入独立 L1 路径；既有 tcp:// 地址虽保留，但会解析到 gRPC，ZMQ 客户端与服务端需同步升级，使用 save_unfull_chunk 的部署也需复核分层策略。"
+      },
+      "curatorNote": {
+        "en": "The transport simplification is operationally useful, but this is a breaking release: pin client and server versions together and audit unfull-chunk placement before rollout.",
+        "zh": "传输栈收敛有利于运维，但这是一次破坏性升级：上线前应锁定客户端与服务端版本，并核查未满 chunk 的放置策略。"
+      },
+      "tags": [
+        "KV cache",
+        "tiered storage",
+        "LMCache",
+        "gRPC"
+      ],
+      "url": "https://github.com/LMCache/LMCache/releases/tag/v0.6.0",
+      "sourceLabel": "Release ↗"
+    },
+    {
+      "id": "auto-arxiv-2612-48021",
+      "date": "2026.12",
+      "category": "paper",
+      "badge": "arXiv:2612.48021",
+      "source": "auto",
+      "title": {
+        "en": "Closed-Loop Routing and Reuse-Value KV Cache Management for Disaggregated Agentic LLM Serving",
+        "zh": "分离式 Agentic LLM 服务的闭环路由与复用价值 KV 缓存管理"
+      },
+      "summary": {
+        "en": "The paper studies multi-turn agentic workloads with long prefix-reusable prompts and heavy-tailed tool delays on PD-disaggregated clusters backed by distributed DRAM and SSD KV pools. It argues routing and retention are coupled: routing decides where KV is produced and fetched, while retention decides future prefix accessibility, so hotspots, cross-node transfers, and premature demotion must be handled jointly.",
+        "zh": "论文面向多轮 Agentic 负载：提示词长且前缀可复用，工具调用延迟呈重尾分布，底层为 PD 分离集群与分布式 DRAM/SSD KV 池。其核心论点是路由与保留策略相互耦合：路由决定 KV 的生成和读取位置，保留决定未来前缀可命中性，因此需联合处理热点排队、跨节点传输与过早降级。"
+      },
+      "curatorNote": {
+        "en": "Prefix hit rate is not a standalone optimization in disaggregated clusters: treat KV placement and eviction as part of the routing objective, or load balancing will silently destroy reuse.",
+        "zh": "在分离式集群中，前缀命中率不能作为独立优化目标：应把 KV 放置与淘汰纳入路由目标，否则负载均衡会在无形中破坏复用价值。"
+      },
+      "tags": [
+        "PD disaggregation",
+        "prefix caching",
+        "KV retention",
+        "agentic serving"
+      ],
+      "url": "https://arxiv.org/abs/2612.48021",
+      "sourceLabel": "arXiv ↗"
+    },
+    {
+      "id": "auto-arxiv-2612-48839",
+      "date": "2026.12",
+      "category": "paper",
+      "badge": "arXiv:2612.48839",
+      "source": "auto",
+      "title": {
+        "en": "InvariKV: A Fast, Bit-Reproducible Inference System for Long Reasoning Chains",
+        "zh": "InvariKV：面向长推理链的快速位级可复现推理系统"
+      },
+      "summary": {
+        "en": "InvariKV targets bit-reproducible inference for long reasoning chains, where load alone can move a 4B model's AIME score in vLLM from 38 to 47 out of 60. Existing reproducible modes cap concurrency to avoid preemption and run 8–10x slower than vLLM's fastest mode; the paper addresses compressed KV caches, speculative decoding, and dynamic scheduling without breaking deterministic outputs.",
+        "zh": "InvariKV 面向长推理链的位级可复现推理：仅负载变化就能让 4B 模型在 vLLM 上的 AIME 得分在 38 至 47 分（满分 60）之间波动。现有可复现模式需限制并发以避免抢占，速度比 vLLM 最快模式慢 8–10 倍；论文试图让压缩 KV 缓存、投机解码与动态调度兼容确定性输出。"
+      },
+      "curatorNote": {
+        "en": "Reproducibility cannot be bolted on by disabling preemption and accepting an 8–10x slowdown; it must be built into compressed KV, speculative decoding, and dynamic scheduling.",
+        "zh": "可复现性不能靠禁用抢占并接受 8–10 倍降速来外挂实现，而必须内建于压缩 KV、投机解码与动态调度之中。"
+      },
+      "tags": [
+        "reproducible inference",
+        "KV cache compression",
+        "speculative decoding",
+        "dynamic scheduling"
+      ],
+      "url": "https://arxiv.org/abs/2612.48839",
+      "sourceLabel": "arXiv ↗"
+    },
+    {
       "id": "auto-vllm-v0-36-0",
       "date": "2026.12",
       "category": "opensource",
@@ -784,6 +865,24 @@
     }
   ],
   "papers": [
+    {
+      "id": "2612-49014",
+      "year": "2026.12",
+      "venue": "arXiv '26",
+      "track": "compression",
+      "name": "FaP",
+      "ref": "2612.49014",
+      "url": "https://arxiv.org/abs/2612.49014",
+      "source": "auto",
+      "takeaway": {
+        "en": "FaP shows 3-bit KV cache coding does not need a single basis: learning several per-layer PCA bases and selecting by token type can handle attention sinks, delimiters, and content better than a uniform transform.",
+        "zh": "FaP 表明约 3 bit 的 KV 缓存编码不必依赖单一基：按 token 类型在每层多组 PCA 基中选择误差最小者，比统一变换更能兼顾注意力汇、分隔符与正文。"
+      },
+      "detail": {
+        "en": "The method is training-free and learns multiple principal-component bases per layer, then codes each token in the basis with the least reconstruction error. It exploits the distinct statistics of attention sinks, delimiters, and ordinary content for long-context KV memory reduction across tiers.",
+        "zh": "该方法无需训练，在每层学习多组主成分基，并为每个 token 选择重构误差最小的基进行编码。它利用注意力汇、分隔符与普通内容的统计差异，面向长上下文并在多级存储中降低 KV 内存占用。"
+      }
+    },
     {
       "id": "2612-40477",
       "year": "2026.12",

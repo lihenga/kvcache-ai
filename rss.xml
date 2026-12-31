@@ -6,7 +6,31 @@
     <atom:link href="https://kvcache-ai.com/rss.xml" rel="self" type="application/rss+xml" />
     <description>Notes on memory, routing, and throughput in LLM serving — curated by Zhang Hengyuan.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 30 Dec 2026 08:55:45 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 08:54:33 +0000</lastBuildDate>
+    <item>
+      <title>LMCache v0.6.0: gRPC-only transport and direct-storage KV tiering</title>
+      <link>https://kvcache-ai.com/#wire-auto-lmcache-v0-6-0</link>
+      <guid isPermaLink="true">https://kvcache-ai.com/#wire-auto-lmcache-v0-6-0</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <category>opensource</category>
+      <description>[LMCache v0.6.0] LMCache v0.6.0 removes the ZMQ transport, making gRPC the only MP transport, and expands hardware and direct-storage support. It also separates unfull chunks into their own L1 path; existing tcp:// URLs now resolve to gRPC, so ZMQ clients and servers must upgrade together and save_unfull_chunk users must revisit tiering. — Note: The transport simplification is operationally useful, but this is a breaking release: pin client and server versions together and audit unfull-chunk placement before rollout. Source: https://github.com/LMCache/LMCache/releases/tag/v0.6.0</description>
+    </item>
+    <item>
+      <title>Closed-Loop Routing and Reuse-Value KV Cache Management for Disaggregated Agentic LLM Serving</title>
+      <link>https://kvcache-ai.com/#wire-auto-arxiv-2612-48021</link>
+      <guid isPermaLink="true">https://kvcache-ai.com/#wire-auto-arxiv-2612-48021</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <category>paper</category>
+      <description>[arXiv:2612.48021] The paper studies multi-turn agentic workloads with long prefix-reusable prompts and heavy-tailed tool delays on PD-disaggregated clusters backed by distributed DRAM and SSD KV pools. It argues routing and retention are coupled: routing decides where KV is produced and fetched, while retention decides future prefix accessibility, so hotspots, cross-node transfers, and premature demotion must be handled jointly. — Note: Prefix hit rate is not a standalone optimization in disaggregated clusters: treat KV placement and eviction as part of the routing objective, or load balancing will silently destroy reuse. Source: https://arxiv.org/abs/2612.48021</description>
+    </item>
+    <item>
+      <title>InvariKV: A Fast, Bit-Reproducible Inference System for Long Reasoning Chains</title>
+      <link>https://kvcache-ai.com/#wire-auto-arxiv-2612-48839</link>
+      <guid isPermaLink="true">https://kvcache-ai.com/#wire-auto-arxiv-2612-48839</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <category>paper</category>
+      <description>[arXiv:2612.48839] InvariKV targets bit-reproducible inference for long reasoning chains, where load alone can move a 4B model&#x27;s AIME score in vLLM from 38 to 47 out of 60. Existing reproducible modes cap concurrency to avoid preemption and run 8–10x slower than vLLM&#x27;s fastest mode; the paper addresses compressed KV caches, speculative decoding, and dynamic scheduling without breaking deterministic outputs. — Note: Reproducibility cannot be bolted on by disabling preemption and accepting an 8–10x slowdown; it must be built into compressed KV, speculative decoding, and dynamic scheduling. Source: https://arxiv.org/abs/2612.48839</description>
+    </item>
     <item>
       <title>vLLM v0.36.0</title>
       <link>https://kvcache-ai.com/#wire-auto-vllm-v0-36-0</link>
