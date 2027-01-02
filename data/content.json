@@ -23,6 +23,60 @@
   },
   "wire": [
     {
+      "id": "auto-arxiv-2612-49771",
+      "date": "2026.12",
+      "category": "paper",
+      "badge": "arXiv:2612.49771",
+      "source": "auto",
+      "title": {
+        "en": "Timetable: Serving LLM Agents with Efficiency Contexts",
+        "zh": "Timetable：为 LLM 智能体提供效率上下文的 Serving"
+      },
+      "summary": {
+        "en": "Timetable targets long-horizon LLM agent sessions where idle KV caches occupy GPU memory between turns and contend with waiting requests. It argues that pause duration creates a hard trade-off between prefix hit rate and concurrency, and uses action-aware pause visibility instead of recency-only cache eviction.",
+        "zh": "Timetable 面向长程 LLM 智能体会话：轮次之间的空闲 KV cache 占用 GPU 显存，并与其他等待请求竞争资源。论文指出停顿时长会造成前缀命中率与并发度之间的硬性权衡，并通过动作感知的停顿可见性替代仅按最近使用淘汰缓存。"
+      },
+      "curatorNote": {
+        "en": "Agent serving needs pause-aware KV residency; recency-only eviction is the wrong policy when think/tool gaps are predictable.",
+        "zh": "Agent serving 需要感知停顿的 KV 驻留策略；当思考或工具等待可预测时，仅按 recency 淘汰会系统性损失前缀命中率。"
+      },
+      "tags": [
+        "LLM serving",
+        "agent",
+        "KV cache",
+        "prefix caching"
+      ],
+      "url": "https://arxiv.org/abs/2612.49771",
+      "sourceLabel": "arXiv ↗"
+    },
+    {
+      "id": "auto-llm-d-v1-1-0",
+      "date": "2026.12",
+      "category": "opensource",
+      "badge": "llm-d v1.1.0",
+      "source": "auto",
+      "title": {
+        "en": "llm-d v1.1.0",
+        "zh": "llm-d v1.1.0"
+      },
+      "summary": {
+        "en": "llm-d v1.1.0 adds fairer flow control under load with per-flow queue bounds by count and bytes and Retry-After on capacity rejections. It also moves toward active-active routing and improves Day 2 operations and observability across clusters and accelerators.",
+        "zh": "llm-d v1.1.0 在高负载下加入更公平的流控：按请求数和字节数限制每流队列，并在容量拒绝时返回 Retry-After。该版本还推进 active-active 路由，并改善跨集群、加速器的 Day 2 运维与可观测性。"
+      },
+      "curatorNote": {
+        "en": "Queue bounds plus Retry-After make overload behavior explicit; for KV-aware routing, backpressure semantics are as important as cache placement.",
+        "zh": "队列上限与 Retry-After 让过载行为可预期；对 KV 感知路由而言，背压语义与缓存放置同样重要。"
+      },
+      "tags": [
+        "LLM serving",
+        "routing",
+        "flow control",
+        "open source"
+      ],
+      "url": "https://github.com/llm-d/llm-d/releases/tag/v1.1.0",
+      "sourceLabel": "Release ↗"
+    },
+    {
       "id": "auto-lmcache-v0-6-0",
       "date": "2026.12",
       "category": "opensource",
@@ -370,6 +424,33 @@
       ],
       "url": "https://arxiv.org/abs/2612.38927",
       "sourceLabel": "arXiv ↗"
+    },
+    {
+      "id": "auto-mooncake-v0-3-14",
+      "date": "2026.11",
+      "category": "opensource",
+      "badge": "Mooncake v0.3.14",
+      "source": "auto",
+      "title": {
+        "en": "Mooncake v0.3.14",
+        "zh": "Mooncake v0.3.14"
+      },
+      "summary": {
+        "en": "Mooncake v0.3.14 is a large release spanning Store, Transfer Engine, TENT, expert parallelism, process groups, ecosystem integrations, and hardware support, with 689 commits and 99 new contributors. It adds POSIX shared-memory transport for intra-node DRAM transfers and expands TENT with async TCP, multi-rail routing, and load-aware lane selection.",
+        "zh": "Mooncake v0.3.14 是一次覆盖 Store、Transfer Engine、TENT、专家并行、进程组、生态集成与硬件支持的大版本更新，包含 689 个提交和 99 位新贡献者。它新增面向节点内 DRAM 传输的 POSIX 共享内存传输，并为 TENT 增加异步 TCP、多路径路由与负载感知的线路选择。"
+      },
+      "curatorNote": {
+        "en": "The POSIX shared-memory path and TENT multi-rail changes matter for tiered KV transfer latency; treat this as infrastructure, not just a storage release.",
+        "zh": "POSIX 共享内存路径与 TENT 多轨改造直接关系到分级 KV 传输延迟；应把它视为 KV 基础设施升级，而非普通存储版本。"
+      },
+      "tags": [
+        "KV cache",
+        "transfer engine",
+        "disaggregated serving",
+        "open source"
+      ],
+      "url": "https://github.com/kvcache-ai/Mooncake/releases/tag/v0.3.14",
+      "sourceLabel": "Release ↗"
     },
     {
       "id": "sarp",
@@ -865,6 +946,24 @@
     }
   ],
   "papers": [
+    {
+      "id": "2612-50393",
+      "year": "2026.12",
+      "venue": "arXiv '26",
+      "track": "serving",
+      "name": "Share the Cache",
+      "ref": "2612.50393",
+      "url": "https://arxiv.org/abs/2612.50393",
+      "source": "auto",
+      "takeaway": {
+        "en": "Cross-layer cache sharing can enable early-exit prefill for hybrid linear-attention LLMs, but recurrent states cannot be shared naively; the state rewrite is the key correctness and quality constraint.",
+        "zh": "跨层缓存共享可在混合线性注意力 LLM 上实现提前退出 prefill，但循环状态不能直接共享；状态重写是保证质量的关键约束。"
+      },
+      "detail": {
+        "en": "The paper examines early-exit prefill for hybrid linear-attention models, where most layers use linear attention and only a few retain full attention. It argues that directly sharing recurrent states degrades quality and targets the full-attention bilinear readout path for cross-layer cache sharing.",
+        "zh": "论文研究混合线性注意力模型的提前退出 prefill：多数层为线性注意力，仅少数层保留全注意力。作者指出直接共享循环状态会损伤质量，转而针对全注意力的双线性读出路径设计跨层缓存共享。"
+      }
+    },
     {
       "id": "2612-49014",
       "year": "2026.12",

@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2027-01-01T09:12:29Z",
+  "updatedAt": "2027-01-02T08:44:43Z",
   "siteRepoStars": 1,
   "repos": {
     "kvcache-ai/Mooncake": {
       "slug": "kvcache-ai/Mooncake",
-      "stars": 7408,
+      "stars": 7414,
       "pushedAt": "2027-01-01T07:27:02Z",
       "latestRelease": {
         "tag": "v0.3.14",
@@ -15,8 +15,8 @@
     },
     "LMCache/LMCache": {
       "slug": "LMCache/LMCache",
-      "stars": 12732,
-      "pushedAt": "2027-01-01T08:16:28Z",
+      "stars": 12735,
+      "pushedAt": "2027-01-02T07:52:12Z",
       "latestRelease": {
         "tag": "v0.6.0",
         "name": "v0.6.0",
@@ -26,7 +26,7 @@
     },
     "kvcache-ai/ktransformers": {
       "slug": "kvcache-ai/ktransformers",
-      "stars": 19836,
+      "stars": 19840,
       "pushedAt": "2026-12-31T08:13:53Z",
       "latestRelease": {
         "tag": "v0.7.3",
@@ -37,8 +37,8 @@
     },
     "vllm-project/vllm": {
       "slug": "vllm-project/vllm",
-      "stars": 99989,
-      "pushedAt": "2027-01-01T08:11:46Z",
+      "stars": 100062,
+      "pushedAt": "2027-01-02T05:25:34Z",
       "latestRelease": {
         "tag": "v0.36.0",
         "name": "v0.36.0",
@@ -48,8 +48,8 @@
     },
     "sgl-project/sglang": {
       "slug": "sgl-project/sglang",
-      "stars": 40361,
-      "pushedAt": "2027-01-01T09:06:35Z",
+      "stars": 40388,
+      "pushedAt": "2027-01-02T08:15:28Z",
       "latestRelease": {
         "tag": "v1.0.1",
         "name": "v1.0.1",
@@ -59,8 +59,8 @@
     },
     "ai-dynamo/dynamo": {
       "slug": "ai-dynamo/dynamo",
-      "stars": 8811,
-      "pushedAt": "2027-01-01T09:01:51Z",
+      "stars": 8815,
+      "pushedAt": "2027-01-02T08:23:44Z",
       "latestRelease": {
         "tag": "v1.8.0",
         "name": "Dynamo v1.8.0",
@@ -70,8 +70,8 @@
     },
     "llm-d/llm-d": {
       "slug": "llm-d/llm-d",
-      "stars": 5579,
-      "pushedAt": "2027-01-01T05:47:56Z",
+      "stars": 5583,
+      "pushedAt": "2027-01-02T05:34:09Z",
       "latestRelease": {
         "tag": "v1.1.0",
         "name": "Release v1.1.0",
@@ -81,8 +81,8 @@
     },
     "flashinfer-ai/flashinfer": {
       "slug": "flashinfer-ai/flashinfer",
-      "stars": 7209,
-      "pushedAt": "2027-01-01T00:25:32Z",
+      "stars": 7217,
+      "pushedAt": "2027-01-01T20:52:48Z",
       "latestRelease": {
         "tag": "v0.7.8.post1",
         "name": "Release v0.7.8.post1",
@@ -92,8 +92,8 @@
     },
     "NVIDIA/TensorRT-LLM": {
       "slug": "NVIDIA/TensorRT-LLM",
-      "stars": 15430,
-      "pushedAt": "2027-01-01T07:19:38Z",
+      "stars": 15439,
+      "pushedAt": "2027-01-02T03:10:39Z",
       "latestRelease": {
         "tag": "v1.3.0",
         "name": "v1.3.0",
@@ -146,21 +146,6 @@
       ],
       "summary": "Hybrid language models keep a KV cache in only a few attention layers and summarise the rest of the context in a fixed-size recurrent state, which makes it tempting to evict old tokens, including the system prompt, from the attention cache and rely on the state. We ask which system-prompt rules a hybrid actually reads from that state. Swapping states between prompts cannot by itself tell whether the state is sufficient, merely necessary, or useful only together with attention. We introduce a factorial form of posit...",
       "url": "https://arxiv.org/abs/2612.50760"
-    },
-    {
-      "id": "2612.50393",
-      "title": "Share the Cache, Rewrite the State: Early-Exit Prefill for Hybrid Linear-Attention LLMs",
-      "authors": [
-        "Yunjia Xi",
-        "Di Yin",
-        "Qiang Lin"
-      ],
-      "publishedAt": "2026-12-31T12:43:18Z",
-      "categories": [
-        "cs.CL"
-      ],
-      "summary": "Hybrid linear-attention models replace most full-attention layers with linear attention to cut decoding KV-cache memory, yet long-context prefill still propagates every prompt token through all layers. Cross-layer cache sharing enables early-exit prefill at an intermediate layer, but existing designs target only full-attention or sparse-attention models. On hybrid linear-attention backbones, directly sharing their recurrent states degrades quality. Full attention has a bilinear readout whose query and output projec...",
-      "url": "https://arxiv.org/abs/2612.50393"
     },
     {
       "id": "2612.50328",
@@ -224,6 +209,24 @@
       ],
       "summary": "LLM agents have shifted from short, fixed-tool workflows to long-horizon sessions that synthesize arbitrary actions over large contexts. Between turns, actions leave idle KV caches in GPU memory while other sessions wait. This forces a hard trade-off between prefix hit rate and concurrency that depends on pause duration. Popular serving systems lack pause visibility and prioritize admitting waiting requests by evicting caches by recency, achieving high concurrency but sacrificing hit rate and latency. Action-aware ...",
       "url": "https://arxiv.org/abs/2612.49771"
+    },
+    {
+      "id": "2612.49614",
+      "title": "PanAgretti: A Panel-Scale Computing Substrate for Agentic AI Serving",
+      "authors": [
+        "Tianqi Zhang",
+        "Jason Kong",
+        "Ryan Baum",
+        "Benjamin Scott"
+      ],
+      "publishedAt": "2026-12-31T02:32:17Z",
+      "categories": [
+        "cs.AR",
+        "cs.AI",
+        "cs.ET"
+      ],
+      "summary": "Agentic large language model (LLM) serving requires growing capacity for model weights and persistent session state while maintaining low response latency. Meeting these demands requires both a larger integration footprint and efficient communication across it. We propose PanAgretti, a heterogeneous architecture that integrates compute and memory resources on a $600~\\mathrm{mm} \\times 600~\\mathrm{mm}$ glass panel, with specialized nodes for prefill and decoding. We co-design a switch-free all-to-all optical datalin...",
+      "url": "https://arxiv.org/abs/2612.49614"
     }
   ]
 }

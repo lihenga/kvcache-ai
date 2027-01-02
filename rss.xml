@@ -6,7 +6,23 @@
     <atom:link href="https://kvcache-ai.com/rss.xml" rel="self" type="application/rss+xml" />
     <description>Notes on memory, routing, and throughput in LLM serving — curated by Zhang Hengyuan.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 01 Jan 2027 09:12:29 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 08:44:43 +0000</lastBuildDate>
+    <item>
+      <title>Timetable: Serving LLM Agents with Efficiency Contexts</title>
+      <link>https://kvcache-ai.com/#wire-auto-arxiv-2612-49771</link>
+      <guid isPermaLink="true">https://kvcache-ai.com/#wire-auto-arxiv-2612-49771</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <category>paper</category>
+      <description>[arXiv:2612.49771] Timetable targets long-horizon LLM agent sessions where idle KV caches occupy GPU memory between turns and contend with waiting requests. It argues that pause duration creates a hard trade-off between prefix hit rate and concurrency, and uses action-aware pause visibility instead of recency-only cache eviction. — Note: Agent serving needs pause-aware KV residency; recency-only eviction is the wrong policy when think/tool gaps are predictable. Source: https://arxiv.org/abs/2612.49771</description>
+    </item>
+    <item>
+      <title>llm-d v1.1.0</title>
+      <link>https://kvcache-ai.com/#wire-auto-llm-d-v1-1-0</link>
+      <guid isPermaLink="true">https://kvcache-ai.com/#wire-auto-llm-d-v1-1-0</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <category>opensource</category>
+      <description>[llm-d v1.1.0] llm-d v1.1.0 adds fairer flow control under load with per-flow queue bounds by count and bytes and Retry-After on capacity rejections. It also moves toward active-active routing and improves Day 2 operations and observability across clusters and accelerators. — Note: Queue bounds plus Retry-After make overload behavior explicit; for KV-aware routing, backpressure semantics are as important as cache placement. Source: https://github.com/llm-d/llm-d/releases/tag/v1.1.0</description>
+    </item>
     <item>
       <title>LMCache v0.6.0: gRPC-only transport and direct-storage KV tiering</title>
       <link>https://kvcache-ai.com/#wire-auto-lmcache-v0-6-0</link>
@@ -110,6 +126,14 @@
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
       <category>paper</category>
       <description>[arXiv:2612.38927] Identifies a severe failure mode in agentic workloads: a brief burst exhausting KV capacity triggers prefix evictions and repeated re-prefills, locking the server in a self-sustaining collapse even after traffic subsides. RampMeter regulates session admission using expected KV demand. — Note: A deeply realistic production failure mode—in multi-turn agents, uncontrolled admission causes re-prefill amplification far worse than simple queueing. Source: https://arxiv.org/abs/2612.38927</description>
+    </item>
+    <item>
+      <title>Mooncake v0.3.14</title>
+      <link>https://kvcache-ai.com/#wire-auto-mooncake-v0-3-14</link>
+      <guid isPermaLink="true">https://kvcache-ai.com/#wire-auto-mooncake-v0-3-14</guid>
+      <pubDate>Sun, 01 Nov 2026 00:00:00 +0000</pubDate>
+      <category>opensource</category>
+      <description>[Mooncake v0.3.14] Mooncake v0.3.14 is a large release spanning Store, Transfer Engine, TENT, expert parallelism, process groups, ecosystem integrations, and hardware support, with 689 commits and 99 new contributors. It adds POSIX shared-memory transport for intra-node DRAM transfers and expands TENT with async TCP, multi-rail routing, and load-aware lane selection. — Note: The POSIX shared-memory path and TENT multi-rail changes matter for tiered KV transfer latency; treat this as infrastructure, not just a storage release. Source: https://github.com/kvcache-ai/Mooncake/releases/tag/v0.3.14</description>
     </item>
     <item>
       <title>SARP: An On-SSD Index for KVCache with Fast Prefix Matching and 77.5× Faster Recovery</title>
